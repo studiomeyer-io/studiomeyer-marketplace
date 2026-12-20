@@ -20,6 +20,7 @@ import { readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { statedCount } from "./stated-count.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -45,12 +46,6 @@ async function get(url, ms = 12000) {
   } finally {
     clearTimeout(t);
   }
-}
-
-/** Pull "<n> tools" or "<n> personas" out of a server's own llms.txt. */
-function statedCount(text, noun) {
-  const m = text.match(new RegExp(`(\\d+)\\s+(?:MCP\\s+)?${noun}\\b`, "i"));
-  return m ? Number(m[1]) : null;
 }
 
 console.log("StudioMeyer Marketplace, live fact check");
