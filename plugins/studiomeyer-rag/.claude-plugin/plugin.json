@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "studiomeyer-rag",
+  "displayName": "StudioMeyer RAG",
+  "version": "1.0.0",
+  "description": "Document archive and citation-verified RAG via MCP. 18 tools to search text, PDFs and images, compare document revisions and cite the exact passage, version and PDF page. OAuth 2.1 with PKCE (Google, Discord, Email), hosted in Germany (EU), free tier for 10 active documents.",
+  "author": {
+    "name": "StudioMeyer",
+    "email": "hello@studiomeyer.io",
+    "url": "https://studiomeyer.io"
+  },
+  "homepage": "https://studiomeyer.io/en/services/rag",
+  "repository": "https://github.com/studiomeyer-io/studiomeyer-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "rag",
+    "documents",
+    "pdf",
+    "citations",
+    "search",
+    "ocr",
+    "hosted",
+    "oauth"
+  ]
+}

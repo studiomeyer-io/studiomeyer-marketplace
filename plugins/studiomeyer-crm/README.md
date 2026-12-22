@@ -9,7 +9,7 @@ MCP-native CRM for Claude Code. 37 tools covering companies, contacts, deals, pi
 /plugin install studiomeyer-crm@studiomeyer
 ```
 
-First tool call triggers OAuth 2.1 + Magic Link.
+First tool call triggers OAuth 2.1 with PKCE (Google, GitHub, Discord, or email magic link). Hosted on dedicated PostgreSQL in Germany (EU).
 
 ## What you get
 

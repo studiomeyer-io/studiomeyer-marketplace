@@ -3,7 +3,7 @@
   "name": "studiomeyer-crm",
   "displayName": "StudioMeyer CRM",
   "version": "1.2.0",
-  "description": "Headless MCP-native CRM. 37 tools for companies, contacts, deals, pipeline, leads, follow-ups, notes, health scores and Stripe sync. Looks up the customer behind every prompt without any setup. Zero-Knowledge credential storage, Magic Link auth, EU Frankfurt hosting, free tier.",
+  "description": "Headless MCP-native CRM. 37 tools for companies, contacts, deals, pipeline, leads, follow-ups, notes, health scores and Stripe sync. Looks up the customer behind every prompt without any setup. Zero-Knowledge credential storage, OAuth 2.1 (Google, GitHub, Discord, Email), PostgreSQL in Germany (EU), free tier.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
@@ -21,6 +21,6 @@
     "sales",
     "hosted",
     "stripe",
-    "magic-link"
+    "oauth"
   ]
 }

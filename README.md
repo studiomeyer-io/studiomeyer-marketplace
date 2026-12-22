@@ -10,7 +10,7 @@
 ![License](https://img.shields.io/github/license/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=22c55e&label=license)
 ![Last commit](https://img.shields.io/github/last-commit/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=88c0d0&label=updated)
 ![GitHub stars](https://img.shields.io/github/stars/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=ffd700&logo=github&label=stars)
-<!-- /badges -->Five MCP plugins for Claude Code: Memory, CRM, GEO, Crew, Academy. One command installs the full suite. The hooks ship inside the plugins and work the moment you enable one, with nothing to paste into your settings. Magic Link authentication. Memory primary hosting in Hetzner Nuremberg.
+<!-- /badges -->Six MCP plugins for Claude Code: Memory, CRM, RAG, GEO, Crew, Academy. One command installs the full suite. The hooks ship inside the plugins and work the moment you enable one, with nothing to paste into your settings. Magic Link authentication. Memory primary hosting in Hetzner Nuremberg.
 
 For supported Claude chat and OpenAI plugin installations, use the separate
 [Memory chat package](./plugins/studiomeyer-memory-chat). Its four skills share
@@ -34,6 +34,7 @@ From a small studio in Palma de Mallorca.
 /plugin marketplace add studiomeyer-io/studiomeyer-marketplace
 /plugin install studiomeyer-memory@studiomeyer
 /plugin install studiomeyer-crm@studiomeyer
+/plugin install studiomeyer-rag@studiomeyer
 /plugin install studiomeyer-geo@studiomeyer
 /plugin install studiomeyer-crew@studiomeyer
 /plugin install studiomeyer-academy@studiomeyer
@@ -47,6 +48,7 @@ Or install just what you need. Each plugin works standalone.
 |---|---|---|---|---|
 | [studiomeyer-memory](./plugins/studiomeyer-memory) | By profile and permissions | Search past decisions, save project knowledge and resume sessions | Recall on each prompt and close the session at the end | Free EUR 0, Pro EUR 19, Team EUR 59 per month, Custom on request |
 | [studiomeyer-crm](./plugins/studiomeyer-crm) | 37 | Headless CRM: contacts, companies, deals, pipeline, follow-ups, Stripe sync, health scores | 1: look up the customer behind every prompt | Free / 9 EUR / 19 EUR |
+| [studiomeyer-rag](./plugins/studiomeyer-rag) | 18 | Document archive and citation-verified RAG: search text, PDFs and images with exact version and PDF page citations | none | Free / 9 EUR / 19 EUR |
 | [studiomeyer-geo](./plugins/studiomeyer-geo) | 30 | Generative Engine Optimization across 8 LLM platforms: discovery stack audits, schema generator, citation analysis | none, on purpose: an audit costs money, so it stays a command | Free |
 | [studiomeyer-crew](./plugins/studiomeyer-crew) | 13 personas | 8 standard roles (CEO, CFO, CMO, CTO, PM, Analyst, Creative, Support) plus 5 specialists and 3 multi-persona workflows | 1: suggests a persona from your working directory, local only | Free |
 | [studiomeyer-academy](./plugins/studiomeyer-academy) | 29 public | Memory-First AI Operator School: lessons, quizzes, recipes, knowledge graph, certificates, AI tutor. Open source npm: mcp-academy | 1 legacy quiz hook, inactive in the public CLI | Free |

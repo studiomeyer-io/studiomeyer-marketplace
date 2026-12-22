@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "studiomeyer",
   "version": "1.2.1",
-  "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools), GEO (30 tools), Crew (13 personas) and the Academy (29 public tools). Memory tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms. CRM offers Free, Pro EUR 9 and Team EUR 19 per month.",
+  "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools), RAG (18 tools), GEO (30 tools), Crew (13 personas) and the Academy (29 public tools). Memory tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms. CRM offers Free, Pro EUR 9 and Team EUR 19 per month, and RAG offers Free (10 active documents), Pro EUR 9 and Team EUR 19 per month.",
   "owner": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
@@ -40,6 +40,22 @@
         "hooks"
       ],
       "homepage": "https://crm.studiomeyer.io"
+    },
+    {
+      "name": "studiomeyer-rag",
+      "source": "./plugins/studiomeyer-rag",
+      "category": "knowledge-management",
+      "description": "Document archive and citation-verified RAG. 18 tools to search text, PDFs and images, compare document versions and cite the exact passage and physical PDF page. OAuth 2.1 with PKCE. Free (10 active documents), Pro 9 EUR/mo (1,500 documents, PDF OCR), Team 19 EUR/mo (shared archive).",
+      "tags": [
+        "rag",
+        "documents",
+        "pdf",
+        "citations",
+        "search",
+        "ocr",
+        "hosted"
+      ],
+      "homepage": "https://studiomeyer.io/en/services/rag"
     },
     {
       "name": "studiomeyer-geo",

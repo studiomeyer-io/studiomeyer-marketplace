@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "studiomeyer-memory",
+  "version": "1.2.1",
+  "description": "Hosted AI memory and knowledge graph via MCP. Search past decisions, recall project context, detect contradictions and resume sessions across AI clients. Hosted in Nuremberg, Germany (EU). OAuth 2.1, free tier.",
+  "author": {
+    "name": "StudioMeyer",
+    "email": "hello@studiomeyer.io",
+    "url": "https://studiomeyer.io"
+  },
+  "homepage": "https://studiomeyer.io/en/services/memory",
+  "repository": "https://github.com/studiomeyer-io/studiomeyer-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "knowledge-graph",
+    "semantic-search",
+    "ai-memory",
+    "multi-agent",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "StudioMeyer Memory",
+        "shortDescription": "Persistent AI memory and knowledge graph",
+        "longDescription": "Connect your StudioMeyer Memory account with OAuth 2.1 to search past decisions, maintain a persistent knowledge graph, detect contradictions and resume sessions across AI assistants. Available tools depend on your profile and permissions. Primary hosting in Nuremberg, Germany (EU).",
+        "developerName": "StudioMeyer",
+        "category": "Productivity",
+        "websiteURL": "https://studiomeyer.io/en/services/memory",
+        "supportURL": "https://studiomeyer.io/en/contact",
+        "privacyPolicyURL": "https://studiomeyer.io/en/privacy",
+        "termsOfServiceURL": "https://studiomeyer.io/en/terms",
+        "defaultPrompt": [
+          "Start a StudioMeyer Memory session and brief me on my current project.",
+          "What decisions and learnings did I save recently?",
+          "Search my knowledge graph for open tasks and contradictions."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

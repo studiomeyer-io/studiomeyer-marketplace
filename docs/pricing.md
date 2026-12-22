@@ -26,6 +26,16 @@ Connect to `https://memory.studiomeyer.io/mcp` and sign in to your account.
 
 All 37 tools are available in every tier. Stripe checkout live for Pro and Team.
 
+## RAG: rag.studiomeyer.io
+
+| Tier | Price | Active documents | PDF OCR | Optional semantic search | Shared archive |
+|---|---|---|---|---|---|
+| Free | EUR 0 | 10 | No | No (local full-text search) | No |
+| Pro | EUR 9/mo | 1,500 | Yes | Yes (owner consent) | No |
+| Team | EUR 19/mo | 1,500 | Yes | Yes (owner consent) | Yes |
+
+All 18 tools are available across read, write and upload OAuth scopes. Start for free at `https://rag.studiomeyer.io/mcp` without a credit card.
+
 ## GEO: geo.studiomeyer.io
 
 | Tier | Price | What you get |
@@ -53,4 +63,4 @@ at the provider. A tool that spends money should not fire without you asking for
 
 ## How to upgrade
 
-Open [Memory plans](https://studiomeyer.io/en/services/memory#pricing) or [CRM plans](https://studiomeyer.io/en/services/crm#pricing). Choose the service and tier, use the email address linked to your account and check the monthly total before confirming payment on Stripe.
+Open [Memory plans](https://studiomeyer.io/en/services/memory#pricing), [CRM plans](https://studiomeyer.io/en/services/crm#pricing) or [RAG plans](https://studiomeyer.io/en/services/rag). Choose the service and tier, use the email address linked to your account and check the monthly total before confirming payment on Stripe.
