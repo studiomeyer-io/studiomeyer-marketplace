@@ -44,7 +44,7 @@ if "studiomeyer-marketplace" in data:
     raise SystemExit(0)
 data["studiomeyer-marketplace"] = {
     "name": "studiomeyer-marketplace",
-    "description": "StudioMeyer MCP Suite for Claude Code: five plugins (Memory 56 tools, CRM 37, GEO 30, Crew 13 personas, Academy 29 public tools). 31 slash commands, 5 skills, 3 subagents, hooks that ship inside the plugins. Magic Link auth, EU Frankfurt. Free tier.",
+    "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools), GEO (30 tools), Crew (13 personas) and the Academy (29 public tools). Memory tools depend on your profile and permissions. The Memory server and database run in Nuremberg, Germany.",
     "enabled": True,
     "type": "marketplace",
     "repoOwner": "studiomeyer-io",
@@ -67,7 +67,7 @@ Adds the StudioMeyer marketplace to `plugin_repos.json`.
 **Repo:** https://github.com/studiomeyer-io/studiomeyer-marketplace
 
 **Contents:**
-- `studiomeyer-memory`: 56 tools, hosted AI memory with knowledge graph, semantic search, import from ChatGPT/Claude/Gemini/Copilot/Perplexity
+- `studiomeyer-memory`: search your knowledge graph and recall earlier sessions. Memory tools depend on your profile and permissions.
 - `studiomeyer-crm`: 37 tools, MCP-native CRM with companies, deals, pipeline, Stripe sync
 - `studiomeyer-geo`: 30 tools, Generative Engine Optimization across 8 LLM platforms
 - `studiomeyer-crew`: 13 agent personas + 3 multi-persona workflows
@@ -76,7 +76,7 @@ Adds the StudioMeyer marketplace to `plugin_repos.json`.
 **Total:** 31 slash commands, 5 skills, 3 subagents and 5 hooks across 5 plugins. Hooks ship inside the plugins and load when one is enabled, so there is nothing to paste into settings.
 
 **Auth:** OAuth 2.1 + Magic Link (no passwords)
-**Hosting:** Supabase EU Frankfurt
+**Memory hosting** at Hetzner in Nuremberg, Germany.
 **License:** MIT
 **Free tier:** Every plugin has a free tier
 

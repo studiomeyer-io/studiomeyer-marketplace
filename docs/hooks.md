@@ -173,11 +173,7 @@ node tests/smoke.mjs            # the hosted endpoints answer
 node tests/verify-facts-live.mjs  # facts.json against the running servers
 ```
 
-The last one is the answer to an obvious objection: `facts.json` and
-`hooks/tools.json` are transcribed by hand, so what stops them going stale? Every
-hosted server states its own tool count in its `llms.txt`, unauthenticated, and the
-Academy server can be started and asked. The check reads both and fails on a
-mismatch.
+The live check compares Memory prices, account limits and the MCP endpoint with the public service manifest. Memory tools depend on your profile and permissions. The same check reads the published counts for CRM, GEO and Crew and starts the Academy CLI to inspect its public tools.
 
 `selftest-hooks.mjs` is the one that matters. It copies the repository, plants each of the
 six faults above plus ten more of the same shape, and fails if the validator stays green. A

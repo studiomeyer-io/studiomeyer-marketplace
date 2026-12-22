@@ -13,8 +13,7 @@ The first hook sends **every prompt you type** to `memory.studiomeyer.io`, into 
 tenant, isolated from everyone else's. That is what "recall on every prompt" means, and it
 is the whole reason to install a memory plugin. Decide with your eyes open.
 
-Nothing here costs money. Both calls count against your daily quota like any other call,
-and on the free tier's 5,000 a day you will not notice them.
+Both calls count toward the [daily allowance](../../../docs/pricing.md) shared by the clients on your Memory account.
 
 Two more things worth knowing. The result of a `UserPromptSubmit` hook is handed to the
 model as context on every turn, so five recalled memories are five memories the model reads

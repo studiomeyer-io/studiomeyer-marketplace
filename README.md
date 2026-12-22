@@ -45,13 +45,13 @@ Or install just what you need. Each plugin works standalone.
 
 | Plugin | Tools | What it does | Hooks | Pricing |
 |---|---|---|---|---|
-| [studiomeyer-memory](./plugins/studiomeyer-memory) | 56 | Persistent AI memory with knowledge graph, semantic search, multi-agent namespaces, contradiction detection, import from ChatGPT, Claude and Gemini | 2: recall on every prompt, close the session at the end | Free / 9 EUR / 19 EUR |
+| [studiomeyer-memory](./plugins/studiomeyer-memory) | By profile and permissions | Search past decisions, save project knowledge and resume sessions | Recall on each prompt and close the session at the end | Free EUR 0, Pro EUR 19, Team EUR 59 per month, Custom on request |
 | [studiomeyer-crm](./plugins/studiomeyer-crm) | 37 | Headless CRM: contacts, companies, deals, pipeline, follow-ups, Stripe sync, health scores | 1: look up the customer behind every prompt | Free / 9 EUR / 19 EUR |
 | [studiomeyer-geo](./plugins/studiomeyer-geo) | 30 | Generative Engine Optimization across 8 LLM platforms: discovery stack audits, schema generator, citation analysis | none, on purpose: an audit costs money, so it stays a command | Free |
 | [studiomeyer-crew](./plugins/studiomeyer-crew) | 13 personas | 8 standard roles (CEO, CFO, CMO, CTO, PM, Analyst, Creative, Support) plus 5 specialists and 3 multi-persona workflows | 1: suggests a persona from your working directory, local only | Free |
 | [studiomeyer-academy](./plugins/studiomeyer-academy) | 29 public | Memory-First AI Operator School: lessons, quizzes, recipes, knowledge graph, certificates, AI tutor. Open source npm: mcp-academy | 1 legacy quiz hook, inactive in the public CLI | Free |
 
-All hosted plugins use the same StudioMeyer account: one Magic Link authenticates you across the suite. Academy is open source, on npm.
+See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Existing subscriptions and lifetime licenses keep their terms. Each hosted plugin connects to its own service. Academy is available on npm.
 
 ## Hooks
 
@@ -111,7 +111,7 @@ No passwords. No credit card for the free tier. Tokens rotate automatically.
 - **Slash commands:** `/memory-search`, `/crm-dashboard`, `/geo-check`, `/crew-activate`, `/academy-lesson` and more.
 - **Skills:** domain playbooks (Memory workflow, import guide, CRM workflow, GEO optimization, persona usage) that Claude draws on automatically.
 - **Subagents:** specialized helpers (Memory Curator, Lead Qualifier, GEO Auditor) invoked for deeper tasks.
-- **MCP tools:** the full tool set of each hosted server. Memory 56, CRM 37, GEO 30, plus Crew and Academy. Crew's count moves between releases and is not pinned. The Academy CLI serves 29 public tools, including compatibility aliases. Its legacy API-key setting does not add personal tools; personal access requires the hosted OAuth connection and depends on granted scopes.
+- Memory tools depend on your profile and permissions. Use MCP `tools/list` to see what your connection offers. CRM has 37 tools and GEO has 30. The Academy CLI lists 29 public tools, including compatibility aliases. Personal access requires hosted OAuth and the appropriate permissions.
 
 See [docs/pricing.md](./docs/pricing.md) for tier details and [docs/magic-link-setup.md](./docs/magic-link-setup.md) for the auth flow.
 
@@ -129,7 +129,7 @@ The bare MCP URL gives you the tools. The plugin gives you the workflow around t
 
 - **Memory hosting:** Hetzner Nuremberg (Germany) for the primary server and database. Model processing and backup locations are described in the [Memory privacy policy](https://studiomeyer.io/en/privacy).
 - **Auth:** OAuth 2.1 + PKCE S256 + Magic Link email verification (Resend SMTP)
-- **Rate limits:** Per tier, per OAuth token
+- All clients on one Memory account share a default limit of 60 MCP requests per minute.
 - **Uptime:** Monitored via Telegram + auto-heal on Prod
 - **Security:** Zero-Knowledge credential storage (CRM), per-tenant isolation (all plugins), 1.800+ automated tests across the suite
 

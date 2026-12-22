@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "studiomeyer-memory-full",
   "version": "0.3.0",
-  "description": "Use all 56 StudioMeyer Memory tools in your own account for sessions, recall, decisions, knowledge graph, proactive suggestions, and careful maintenance.",
+  "description": "Connect your StudioMeyer Memory account with OAuth. Search past decisions, resume sessions and review your knowledge graph. Available tools depend on your profile and permissions.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
@@ -21,8 +21,8 @@
     "com.openai": {
       "interface": {
         "displayName": "StudioMeyer Memory",
-        "shortDescription": "Full AI memory, 56 tools",
-        "longDescription": "Connect your own StudioMeyer Memory account through OAuth to the full 56-tool MCP server. Work with memory sessions, recall and search, decisions, learnings, knowledge graph entities, proactive suggestions, and maintenance. Import a conversation export only when you explicitly ask. Some tools can update, merge, archive, or delete records, so the bundled skills preview affected items before changes.",
+        "shortDescription": "Recall project decisions",
+        "longDescription": "Connect your StudioMeyer Memory account with OAuth. Search past decisions, resume sessions and review your knowledge graph. Available tools depend on your profile and permissions. Import a conversation export only when you explicitly ask. Some tools can update, merge, archive or delete records. The bundled skills help you review affected items before making changes.",
         "developerName": "StudioMeyer",
         "category": "Productivity",
         "capabilities": [

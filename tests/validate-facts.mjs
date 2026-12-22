@@ -8,7 +8,7 @@
 // which was right. Current default discovery is measured by verify-facts-live.mjs.
 //
 // Two directions, both needed:
-//   1. Positive. Each product's tool count must appear on each of its listed
+//   1. Positive. Each fixed tool or persona count must appear on each of its listed
 //      surfaces. A surface that stopped stating the number is a surface that
 //      quietly lost the fact.
 //   2. Negative. Numbers that were once wrong in public must not come back.
@@ -58,7 +58,7 @@ for (const [product, spec] of Object.entries(facts.products)) {
     const isSharedSurface = !surface.includes("/studiomeyer-");
 
     for (const [label, value] of counts) {
-      // Written as "56", "56 tools", "13 personas" or inside a table cell.
+      // Written as "37", "37 tools", "13 personas" or inside a table cell.
       const present = new RegExp(`(^|[^\\d.,])${value}([^\\d.,%]|$)`, "m").test(text);
       if (present) {
         ok(`${product}.${label} = ${value} appears in ${surface}`);
@@ -67,6 +67,78 @@ for (const [product, spec] of Object.entries(facts.products)) {
       }
     }
   }
+}
+
+// Check Memory in its own section. CRM still lists its own monthly rates.
+const memory = facts.products.memory;
+const prices = memory.pricing;
+const tiers = ["free", "pro", "team"];
+const read = file => readFileSync(join(ROOT, file), "utf8");
+const check = (condition, name) => condition ? ok(name) : fail(name);
+const number = n => n === -1 ? "Unlimited" : n.toLocaleString("en-US");
+const market = JSON.parse(read(".claude-plugin/marketplace.json"));
+const plugin = name => market.plugins.find(entry => entry.name === name).description;
+
+check(!("toolCount" in memory) && memory.toolAccess === "profile_and_permissions",
+  "Memory access depends on the connection");
+check(prices.interval === "month" && prices.scope === "new subscriptions" && prices.custom === "on request",
+  "Memory quotes new monthly subscriptions and handles Custom separately");
+for (const path of memory.surfaces) {
+  const text = read(path);
+  // A duplicated, stale Memory quote must fail even if another row is right.
+  const scoped = path === "docs/pricing.md" ? text.split(/^## CRM/m)[0]
+    : path.startsWith("plugins/") ? text
+    : text.split("\n").filter(line => /memory/i.test(line)).map(line => line.split(" CRM offers ")[0]).join("\n");
+  const retired = /\b(?:Pro\s*(?:[|:] *)?(?:EUR\s*|€\s*)?9|Team\s*(?:[|:] *)?(?:EUR\s*|€\s*)?19)\b|Free\s*\/\s*9(?:\s*EUR)?\s*\/\s*19\b/i;
+  check(!retired.test(scoped), path + " has no retired Memory price");
+  check(/profile and permissions/i.test(text) && !/\b56\b/.test(text), path + " explains Memory tool access");
+}
+for (const file of ["README.md", "ECOSYSTEM.md"]) {
+  const lines = read(file).split("\n");
+  for (const key of ["memory", "crm"]) {
+    const row = lines.find(line => line.startsWith("|") && line.includes("studiomeyer-" + key + ")"));
+    const p = facts.products[key].pricing;
+    const price = key === "memory"
+      ? "Free EUR " + p.free + ", Pro EUR " + p.pro + ", Team EUR " + p.team + " per month, Custom " + p.custom
+      : "Free / " + p.pro + " EUR / " + p.team + " EUR";
+    check(row?.split("|").at(-2).trim() === price, file + " has the correct " + key + " rates");
+  }
+}
+for (const file of ["docs/pricing.md", "plugins/studiomeyer-memory/README.md"]) {
+  const section = read(file).split(/^## (?:Memory|Pricing)$/m).at(-1).split(/^## /m)[0];
+  const rows = section.split("\n").filter(line => /^\| (Free|Pro|Team) \|/.test(line));
+  check(rows.length === tiers.length, file + " shows one row per plan");
+  for (const [i, id] of tiers.entries()) {
+    const limits = memory.limits[id];
+    const label = id[0].toUpperCase() + id.slice(1);
+    const cells = [label, prices.currency + " " + prices[id], ...[
+      limits.maxApiCallsPerDay, limits.maxEntities, limits.maxObservations, limits.maxLearnings
+    ].map(number)];
+    check(rows[i] === "| " + cells.join(" | ") + " |", file + " matches " + label + " price and limits");
+  }
+  check(section.includes("Custom " + prices.custom) && section.includes(memory.defaultRequestsPerMinute + " MCP requests per minute")
+    && !/\d+ API keys?/i.test(section), file + " matches Memory account limits");
+}
+for (const file of ["README.md", "ECOSYSTEM.md", "docs/pricing.md", "plugins/studiomeyer-memory/README.md", "plugins/studiomeyer-memory-chat/README.md"]) {
+  const text = read(file);
+  check(text.includes(memory.pricingUrl) && text.includes(memory.mcpUrl) && text.includes("Existing subscriptions and lifetime licenses keep their terms"),
+    file + " links the offer and endpoint and protects existing plans");
+}
+for (const [name, text] of [
+  ["marketplace", market.description],
+  ["Memory entry", plugin("studiomeyer-memory")],
+  ["Memory manifest", JSON.parse(read("plugins/studiomeyer-memory/.claude-plugin/plugin.json")).description],
+  ["submission", read("SUBMISSIONS.md").split("### Plugin 2/")[0]],
+]) {
+  const expected = "New Memory subscriptions cost EUR " + prices.free + " for Free, EUR " + prices.pro +
+    " for Pro and EUR " + prices.team + " for Team per month. Custom " + prices.custom + ".";
+  check(text.includes(expected) && text.includes("Existing subscriptions and lifetime licenses keep their terms"),
+    name + " states the Memory subscription terms");
+}
+check(/profile and permissions/i.test(plugin("studiomeyer-memory-chat")), "Chat entry explains tool access");
+for (const file of ["plugins/studiomeyer-memory/.mcp.json", "plugins/studiomeyer-memory-chat/.mcp.json", "plugins/studiomeyer-memory-chat/mcp.json"]) {
+  const servers = Object.values(JSON.parse(read(file)).mcpServers);
+  check(servers.length === 1 && servers[0].url === memory.mcpUrl, file + " uses the Memory MCP endpoint");
 }
 
 // ---------------------------------------------------------------------------
@@ -79,6 +151,7 @@ console.log("\n2. Numbers that must stay gone");
 // number: we cannot edit it afterwards. Both carried "4 hosted plugins" and
 // "119 MCP tools" five months after the Academy landed and the counts moved.
 const publicSurfaces = [
+  ...memory.surfaces,
   ".claude-plugin/marketplace.json",
   "README.md",
   "ECOSYSTEM.md",
@@ -92,7 +165,7 @@ const publicSurfaces = [
 
 for (const entry of facts.forbiddenNumbers.entries) {
   let seen = false;
-  for (const surface of publicSurfaces) {
+  for (const surface of new Set(publicSurfaces)) {
     const path = join(ROOT, surface);
     if (!existsSync(path)) continue;
     const text = readFileSync(path, "utf8");

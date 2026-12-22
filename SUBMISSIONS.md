@@ -41,7 +41,7 @@ Copy-Paste Content fuer manuelle Submissions wo CLI/API nicht erlaubt ist.
 ```json
 "studiomeyer-marketplace": {
   "name": "studiomeyer-marketplace",
-  "description": "StudioMeyer MCP Suite for Claude Code: five plugins (Memory 56 tools, CRM 37, GEO 30, Crew 13 personas, Academy 29 public tools). 31 slash commands, 5 skills, 3 subagents, working hooks inside the plugins. Magic Link auth, EU Frankfurt. Free tier.",
+  "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools), GEO (30 tools), Crew (13 personas) and the Academy (29 public tools). Memory tools depend on your profile and permissions. The Memory server and database run in Nuremberg, Germany.",
   "enabled": true,
   "type": "marketplace",
   "repoOwner": "studiomeyer-io",
@@ -71,16 +71,16 @@ Submit **jedes Plugin einzeln**. Anthropic's Form erwartet pro-Plugin Metadaten.
 - **Marketplace Source:** `studiomeyer-io/studiomeyer-marketplace`
 - **Category:** Knowledge Management / AI Memory
 - **Short Description (1 line):**
-  > Hosted AI memory with 56 tools. Knowledge graph, semantic search, import from ChatGPT/Claude/Gemini. Magic Link auth. Free tier.
+  > Search your knowledge graph, remember decisions and return to earlier sessions in Claude Code.
 - **Full Description:**
-  > StudioMeyer Memory is a hosted MCP server that gives Claude persistent, intelligent memory across sessions. 56 tools covering learning, search, entities, sessions, skills, decisions, import, and maintenance. Includes a knowledge graph with typed relations, semantic search via pgvector embeddings, session tracking, multi-agent namespaces, contradiction detection, skill tracking, and import from ChatGPT, Claude, Gemini, Copilot, and Perplexity. Magic Link email verification, no passwords. OAuth 2.1 with PKCE. EU Frankfurt hosting (Supabase Pro, SOC 2 Type II). Free tier (5,000 calls a day), Pro EUR 9/mo (50,000 a day), Team EUR 19/mo (unlimited).
-- **Plugin includes:** 6 slash commands (`/memory-session-start`, `/memory-session-end`, `/memory-search`, `/memory-learn`, `/memory-sprint`, `/memory-import`), 2 skills (memory-workflow decision tree, memory-import-guide with per-platform recipes), 1 subagent (memory-curator for curated learning proposals), full MCP server with 56 tools.
+  > Sign in through OAuth and connect to https://memory.studiomeyer.io/mcp. Your primary data stays on a server in Nuremberg, Germany. Memory tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms.
+- The plugin includes commands for searching and saving project knowledge, skills for Memory workflows and imports, and the memory-curator subagent.
 - **Authentication:** OAuth 2.1 + Magic Link (Resend SMTP)
 - **License:** MIT (plugin manifest + commands + skills + agents)
-- **Homepage:** https://memory.studiomeyer.io
+- [Memory pricing](https://studiomeyer.io/en/services/memory#pricing)
 - **Repository:** https://github.com/studiomeyer-io/studiomeyer-marketplace
 - **Author Email:** hello@studiomeyer.io
-- **Security notes:** Plugin is a thin client. Server code stays proprietary. No credentials in the plugin. Tenant-isolated per-user, rate-limited per tier, all user data in EU Frankfurt.
+- The plugin contains no account credentials. Memory limits apply across the connections on an account.
 
 ---
 
@@ -161,7 +161,7 @@ Reviews dauern laut Issue #997 mehrere Wochen. Nicht blockieren.
 - **Category:** Agent Skills (oder neu: "Plugin Marketplaces" falls verfuegbar)
 - **Primary URL:** https://github.com/studiomeyer-io/studiomeyer-marketplace
 - **Author GitHub:** studiomeyer-io
-- **Short Description:** StudioMeyer MCP Suite: five Claude Code plugins (Memory, CRM, GEO, Crew, Academy). 31 slash commands, 5 skills, 3 subagents, and hooks that ship inside the plugins and need no setup. Magic Link authentication, EU Frankfurt hosting, free tier.
+- **Short Description:** StudioMeyer MCP Suite: five Claude Code plugins (Memory, CRM, GEO, Crew, Academy). 31 slash commands, 5 skills, 3 subagents, and hooks that ship inside the plugins and need no setup. Memory supports Magic Link sign-in and offers a free plan.
 - **Installation instructions:**
   ```bash
   /plugin marketplace add studiomeyer-io/studiomeyer-marketplace
@@ -176,7 +176,7 @@ Reviews dauern laut Issue #997 mehrere Wochen. Nicht blockieren.
 - **Differentiator:** The only hosted multi-tenant MCP suite with Knowledge Graph memory, CRM, GEO, and agent personas bundled as one installable marketplace. Most existing memory plugins (claude-mem, claude-code-buddy, memory-store-plugin, claude-memory-plugin, nowledge-mem) are local-first SQLite/file-based for solo use. Ours is production-grade hosted SaaS with OAuth, import from 5 platforms, contradiction detection, and cross-client support.
 - **Auto-update:** No. Users update with `/plugin marketplace update studiomeyer`.
 - **Elevated permissions:** No.
-- **Security:** Plugin code is MIT-licensed. Server code is proprietary. No credentials ever in the plugin repo. Every server is tenant-isolated per user, rate-limited per tier, hosted in EU Frankfurt on Supabase Pro (SOC 2 Type II). Auth via Magic Link (no passwords).
+- The plugin code is MIT-licensed. Memory uses OAuth, with primary hosting in Nuremberg, Germany.
 
 ---
 
@@ -187,7 +187,7 @@ Reviews dauern laut Issue #997 mehrere Wochen. Nicht blockieren.
 **Best Tag:** "Launch" oder "Resources"
 **Titel-Optionen:**
 1. "Released: StudioMeyer Marketplace, 4 Claude Code plugins (Memory, CRM, GEO, Agent Personas)"
-2. "New Claude Code marketplace: hosted memory with 56 tools, CRM, GEO, and 8 agent personas"
+2. "Search the decisions behind a project with StudioMeyer Memory for Claude Code"
 3. "StudioMeyer Marketplace is live: five Claude Code plugins, and the hooks actually work"
 
 **Body (draft):**
@@ -197,12 +197,12 @@ Hey r/ClaudeAI,
 
 I just published a Claude Code marketplace with four plugins we've been running internally for months:
 
-- **studiomeyer-memory:** 56 tools, knowledge graph, semantic search, import from ChatGPT/Claude/Gemini/Copilot/Perplexity, Magic Link auth
+- **studiomeyer-memory:** search your knowledge graph and recall earlier sessions. Memory tools depend on your profile and permissions.
 - **studiomeyer-crm:** 37 tools, headless CRM for Claude Code (companies, deals, pipeline, Stripe sync, health scores)
 - **studiomeyer-geo:** 30 tools, Generative Engine Optimization across 8 LLM platforms (ChatGPT, Gemini, Perplexity, Claude, Grok, DeepSeek, Meta AI, Copilot), most of which work without any LLM API key
 - **studiomeyer-crew:** 13 expert personas (8 standard roles plus 5 specialists) (CEO, CFO, CMO, CTO, PM, Analyst, Creative, Support) + 3 multi-persona workflows, zero extra API cost
 
-Total: 31 slash commands, 5 skills, 3 subagents (memory-curator, lead-qualifier, geo-auditor) and five hooks that load with the plugins. Tool counts per server: Memory 56, CRM 37, GEO 30, Academy 29 public tools. Crew's count moves between releases and is deliberately not pinned.
+Total: 31 slash commands, 5 skills, 3 subagents (memory-curator, lead-qualifier, geo-auditor) and five hooks that load with the plugins. CRM offers 37 tools, GEO 30 and the Academy CLI 29 public tools. Crew's count moves between releases and is deliberately not pinned.
 
 Install:
 /plugin marketplace add studiomeyer-io/studiomeyer-marketplace
@@ -210,7 +210,7 @@ Install:
 
 Repo: https://github.com/studiomeyer-io/studiomeyer-marketplace
 
-All plugins authenticate with OAuth 2.1 + Magic Link (no passwords). Servers are EU-hosted (Supabase Frankfurt). Free tiers on every plugin. The plugin code itself is MIT. The server implementations stay closed source but the user-facing MCP protocol is fully documented.
+Memory supports OAuth and Magic Link sign-in. Its primary server is in Nuremberg, Germany. Free tiers on every plugin. The plugin code itself is MIT. The server implementations stay closed source but the user-facing MCP protocol is fully documented.
 
 Why I'm posting: Memory plugins exist (claude-mem, claude-code-buddy, memory-store-plugin, claude-memory-plugin, nowledge-mem) but they're all local-first SQLite for solo use. If you want hosted, multi-tenant, with knowledge graph and import-from-other-AIs, there wasn't one before. So I built it.
 

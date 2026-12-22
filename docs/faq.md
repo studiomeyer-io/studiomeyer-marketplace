@@ -28,7 +28,7 @@ The original plugins target Claude Code, including its hooks and subagents. The 
 
 ## Is there rate limiting?
 
-Yes. Per-tier daily quotas on the server, plus per-OAuth-token limits to prevent runaway scripts. Free tiers give you enough to evaluate and run a real workflow; Pro unlocks production usage.
+All clients on one Memory account share a default limit of 60 MCP requests per minute. Available tools depend on your profile and permissions. The [plan comparison](./pricing.md) lists daily requests and storage limits.
 
 ## Which plugin should I start with?
 

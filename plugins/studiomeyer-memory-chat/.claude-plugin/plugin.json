@@ -2,7 +2,7 @@
   "name": "studiomeyer-memory-chat",
   "displayName": "StudioMeyer Memory",
   "version": "0.3.0",
-  "description": "Use all 56 StudioMeyer Memory tools through your own OAuth account, with guided skills for sessions, recall, decisions, knowledge graph, proactive suggestions, and careful maintenance.",
+  "description": "Connect your StudioMeyer Memory account with OAuth. Search past decisions, resume sessions and review your knowledge graph. Available tools depend on your profile and permissions.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",

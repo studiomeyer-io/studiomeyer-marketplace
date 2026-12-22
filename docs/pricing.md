@@ -1,16 +1,20 @@
 # Pricing
 
-All StudioMeyer plugins use one account. Upgrade once, unlock everywhere applicable.
+Choose a subscription for the service you use. Each service has its own plans.
 
-## Memory: memory.studiomeyer.io
+## Memory
 
-| Tier | Price | Limits |
-|---|---|---|
-| Free | EUR 0 | 5.000 calls/day, 1.000 learnings, 100 entities, 1 API key |
-| Pro | EUR 9/mo | 50.000 calls/day, 25.000 learnings, 1.000 entities, 3 API keys |
-| Team | EUR 19/mo | Unlimited calls, unlimited learnings and entities, 20 API keys, team-shared |
+These monthly prices apply to new [Memory plans](https://studiomeyer.io/en/services/memory#pricing). Existing subscriptions and lifetime licenses keep their terms.
 
-All 56 tools are available in every tier. Free tier limits are daily quotas, not feature gates.
+| Plan | Monthly price | Calls per day | Entities | Active facts | Learnings |
+|---|---:|---:|---:|---:|---:|
+| Free | EUR 0 | 5,000 | 100 | 500 | 1,000 |
+| Pro | EUR 19 | 50,000 | 1,000 | 10,000 | 25,000 |
+| Team | EUR 59 | Unlimited | Unlimited | Unlimited | Unlimited |
+
+Custom on request. All clients on one Memory account share a default limit of 60 MCP requests per minute. Available tools depend on your profile and permissions. Use MCP `tools/list` to check your connection.
+
+Connect to `https://memory.studiomeyer.io/mcp` and sign in to your account.
 
 ## CRM: crm.studiomeyer.io
 
@@ -42,18 +46,11 @@ The MCP server behind it is open source (npm `mcp-academy`, MIT), so this one yo
 
 ## What a hook costs you
 
-Nothing here bills per call. The hooks that ship inside the plugins are reads against your
-own tenant and count towards your daily quota like any other call. Memory adds one search
-per prompt and one write at the end of a session. CRM adds one search per prompt. On the
-free tier's 5,000 calls a day that is not the limit you will hit.
+Memory runs one search per prompt and closes the Memory session when Claude Code ends. CRM runs one search per prompt. These requests count toward the applicable quota.
 
 GEO ships no hooks, because `geo_check` in search mode costs 0.30 to 0.50 US dollars a run
 at the provider. A tool that spends money should not fire without you asking for it.
 
 ## How to upgrade
 
-1. Use any plugin until you hit a limit or want Pro features.
-2. Visit [studiomeyer.io/services](https://studiomeyer.io) and open the checkout for the plugin you want to upgrade.
-3. Stripe checkout, same email you used for the Magic Link. Your tier updates automatically.
-
-No per-API-call billing. No credits. No feature gates inside a tier, only usage quotas.
+Open [Memory plans](https://studiomeyer.io/en/services/memory#pricing) or [CRM plans](https://studiomeyer.io/en/services/crm#pricing). Choose the service and tier, use the email address linked to your account and check the monthly total before confirming payment on Stripe.

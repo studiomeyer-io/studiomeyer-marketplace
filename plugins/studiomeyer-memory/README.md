@@ -1,6 +1,6 @@
 # studiomeyer-memory
 
-Hosted AI memory for Claude Code. 56 tools covering learning, search, knowledge graph, sessions, skills, decisions, import, maintenance, and interactive 3D knowledge graph visualization.
+Keep project decisions in a knowledge graph and recall them in later Claude Code sessions.
 
 ## Install
 
@@ -14,7 +14,7 @@ First tool call triggers OAuth 2.1 + Magic Link. Check your inbox, click the lin
 ## What you get
 
 ### MCP server
-56 tools from `https://memory.studiomeyer.io/mcp`, including:
+Connect to `https://memory.studiomeyer.io/mcp`. Available tools depend on your profile and permissions. Here are some examples.
 
 - **Search:** `nex_search` (semantic + trigram + FTS with temporal decay + RRF fusion), `nex_entity_search`, `nex_recall`
 - **Write:** `nex_learn`, `nex_decide`, `nex_entity_create`, `nex_entity_observe`, `nex_entity_relate`
@@ -68,13 +68,17 @@ session on `Stop` would close it after every single answer, not at the end of yo
 
 ## Pricing
 
-| Tier | Price | Limits |
-|---|---|---|
-| Free | 0€ | 5.000 calls/day, 1.000 learnings, 100 entities, 1 API key |
-| Pro | 9€/mo | 50.000 calls/day, 25.000 learnings, 1.000 entities, 3 API keys |
-| Team | 19€/mo | Unlimited, 20 API keys, team-shared |
+These monthly prices apply to new [Memory plans](https://studiomeyer.io/en/services/memory#pricing). Existing subscriptions and lifetime licenses keep their terms.
 
-All 56 tools in every tier. See [../../docs/pricing.md](../../docs/pricing.md).
+| Plan | Monthly price | Calls per day | Entities | Active facts | Learnings |
+|---|---:|---:|---:|---:|---:|
+| Free | EUR 0 | 5,000 | 100 | 500 | 1,000 |
+| Pro | EUR 19 | 50,000 | 1,000 | 10,000 | 25,000 |
+| Team | EUR 59 | Unlimited | Unlimited | Unlimited | Unlimited |
+
+Custom on request. All clients on one Memory account share a default limit of 60 MCP requests per minute. Available tools depend on your profile and permissions. Use MCP `tools/list` to check your connection.
+
+See the [pricing guide](../../docs/pricing.md) for all plugins.
 
 ## Auth
 
@@ -82,6 +86,6 @@ OAuth 2.1 + Magic Link. See [../../docs/magic-link-setup.md](../../docs/magic-li
 
 ## Support
 
-- Docs: https://studiomeyer.io/en/services/memory/
+- Docs: https://studiomeyer.io/en/services/memory#pricing
 - MCP Endpoint: https://memory.studiomeyer.io/mcp
 - Email: hello@studiomeyer.io

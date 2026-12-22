@@ -1,8 +1,8 @@
 # StudioMeyer Memory for Claude chat and OpenAI
 
-This plugin connects the signed-in user's account to the full StudioMeyer Memory MCP server at `https://memory.studiomeyer.io/mcp`. It exposes the server's 56 tools. The separate four-tool `/mcp-directory` interface is not used by this version.
+Connect your account to `https://memory.studiomeyer.io/mcp` through OAuth. Available tools depend on your profile and permissions. Use `tools/list` to see which tools your connection exposes.
 
-## What the 56 tools cover
+## What you can do
 
 - Sessions and continuity: `nex_session_start`, `nex_context`, `nex_proactive`, `nex_sprint`, `nex_summarize`, and `nex_session_end`.
 - Recall and search: `nex_recall`, `nex_search`, learning search, entity search, history, and graph traversal.
@@ -10,7 +10,7 @@ This plugin connects the signed-in user's account to the full StudioMeyer Memory
 - Maintenance and analysis: contradiction review, insights, health, decay, deduplication, consolidation, and archive actions.
 - Other workflows: goals, delegation, agent reports, exports, user-requested conversation import, and interactive graph and timeline tools.
 
-Call `nex_guide` for the complete tool reference. All tools are available to Free and paid accounts, subject to their plan limits. OAuth connects each user to their own account.
+See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Existing subscriptions and lifetime licenses keep their terms.
 
 ## Use in Claude
 

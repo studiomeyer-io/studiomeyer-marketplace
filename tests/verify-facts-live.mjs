@@ -2,9 +2,9 @@
 // StudioMeyer Marketplace, live fact check.
 //
 // tests/validate-facts.mjs holds this repository against facts.json. It cannot
-// tell you whether facts.json is still true. This one can: every hosted server
-// publishes its own tool count in its `llms.txt`, unauthenticated, and the
-// Academy server can simply be started and asked.
+// tell you whether facts.json is still true. Memory publishes prices and quotas.
+// Other services publish counts in their public discovery documents. We can
+// start the Academy server and ask it directly.
 //
 // That closes the gap this release exists to fix. Numbers copied by hand go
 // stale in silence, and the copy nobody measures is the one that ends up in
@@ -20,6 +20,7 @@ import { readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkMemoryManifest } from './memory-manifest.mjs';
 import { statedCount } from "./stated-count.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -51,10 +52,23 @@ async function get(url, ms = 12000) {
 console.log("StudioMeyer Marketplace, live fact check");
 console.log("========================================\n");
 
-console.log("1. Hosted servers, from their own llms.txt");
+console.log("1. Hosted services and their public offers");
+
+const memory = facts.products.memory;
+const memoryUrl = "https://memory.studiomeyer.io/api";
+const response = await get(memoryUrl);
+if (response === null) {
+  skip("Memory public manifest unreachable");
+} else {
+  try {
+    checkMemoryManifest(memory, JSON.parse(response).product);
+    ok("Memory prices, limits and MCP endpoint match the public manifest");
+  } catch (error) {
+    fail("Memory public manifest mismatch: " + error.message);
+  }
+}
 
 const hosted = [
-  ["memory", "https://memory.studiomeyer.io/llms.txt", "toolCount", "tools"],
   ["crm", "https://crm.studiomeyer.io/llms.txt", "toolCount", "tools"],
   ["geo", "https://geo.studiomeyer.io/llms.txt", "toolCount", "tools"],
   ["crew", "https://crew.studiomeyer.io/llms.txt", "personaCount", "personas"],

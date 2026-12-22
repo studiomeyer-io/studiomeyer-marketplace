@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { checkMemoryManifest } from './memory-manifest.mjs';
 import { test } from 'node:test';
 import { healthUrlFor, isMcpAliveStatus, rawManifestTarget } from './smoke.mjs';
 
@@ -20,4 +22,29 @@ test('PR raw manifest checks the immutable PR head instead of public main or mer
   assert.ok(rawManifestTarget({ GITHUB_SHA: merge }, null, local).includes(`/${merge}/`));
   assert.ok(rawManifestTarget({}, null, local).includes(`/${local}/`));
   assert.throws(() => rawManifestTarget({}, null, 'main'), /immutable/);
+});
+
+test('Memory checks monthly prices and account quotas independently of tool count', () => {
+  const { products: { memory } } = JSON.parse(readFileSync(new URL('../facts.json', import.meta.url), 'utf8'));
+  const product = {
+    connection: { endpoint: 'https://memory.studiomeyer.io/mcp' },
+    currency: 'EUR', billingInterval: 'month', burstLimit: { defaultRequestsPerMinute: 60 },
+    plans: {
+      free: { monthlyEur: 0, limits: { maxApiCallsPerDay: 5000, maxEntities: 100, maxObservations: 500, maxLearnings: 1000 } },
+      pro: { monthlyEur: 19, limits: { maxApiCallsPerDay: 50000, maxEntities: 1000, maxObservations: 10000, maxLearnings: 25000 } },
+      team: { monthlyEur: 59, limits: { maxApiCallsPerDay: -1, maxEntities: -1, maxObservations: -1, maxLearnings: -1 } },
+    },
+  };
+  checkMemoryManifest(memory, product);
+  for (const mutation of [
+    p => { p.plans.pro.monthlyEur = 9; },
+    p => { p.plans.team.monthlyEur = 19; },
+    p => { p.plans.pro.limits.maxObservations = 20000; },
+    p => { p.burstLimit.defaultRequestsPerMinute = 300; },
+    p => { p.connection.endpoint += '-directory'; },
+  ]) {
+    const changed = structuredClone(product);
+    mutation(changed);
+    assert.throws(() => checkMemoryManifest(memory, changed), assert.AssertionError);
+  }
 });

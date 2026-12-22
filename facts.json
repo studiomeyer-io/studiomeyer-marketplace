@@ -13,20 +13,53 @@
   ],
   "products": {
     "memory": {
-      "toolCount": 56,
-      "measuredHow": "tools/list against memory.studiomeyer.io/mcp, authenticated",
+      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest. Use tools/list on the authorized connection to see its tools.",
+      "pricingUrl": "https://studiomeyer.io/en/services/memory#pricing",
+      "mcpUrl": "https://memory.studiomeyer.io/mcp",
+      "toolAccess": "profile_and_permissions",
       "pricing": {
         "free": "0",
-        "pro": "9",
-        "team": "19",
-        "currency": "EUR"
+        "pro": "19",
+        "team": "59",
+        "custom": "on request",
+        "currency": "EUR",
+        "interval": "month",
+        "scope": "new subscriptions"
       },
+      "limits": {
+        "free": {
+          "maxApiCallsPerDay": 5000,
+          "maxEntities": 100,
+          "maxObservations": 500,
+          "maxLearnings": 1000
+        },
+        "pro": {
+          "maxApiCallsPerDay": 50000,
+          "maxEntities": 1000,
+          "maxObservations": 10000,
+          "maxLearnings": 25000
+        },
+        "team": {
+          "maxApiCallsPerDay": -1,
+          "maxEntities": -1,
+          "maxObservations": -1,
+          "maxLearnings": -1
+        }
+      },
+      "defaultRequestsPerMinute": 60,
       "surfaces": [
         ".claude-plugin/marketplace.json",
         "plugins/studiomeyer-memory/.claude-plugin/plugin.json",
         "README.md",
         "ECOSYSTEM.md",
-        "docs/pricing.md"
+        "docs/pricing.md",
+        "plugins/studiomeyer-memory/README.md",
+        "plugins/studiomeyer-memory-chat/README.md",
+        "plugins/studiomeyer-memory-chat/.claude-plugin/plugin.json",
+        "plugins/studiomeyer-memory-chat/plugin.json",
+        "docs/faq.md",
+        "SUBMISSIONS.md",
+        "scripts/submit-chat2anyllm.sh"
       ]
     },
     "crm": {
@@ -128,13 +161,13 @@
       {
         "pattern": "29 USD",
         "product": "memory",
-        "why": "Pro is 9 EUR, measured against Stripe in August 2026",
+        "why": "new Memory Pro subscriptions cost EUR 19 per month",
         "foundIn": "marketplace.json"
       },
       {
         "pattern": "49 USD",
         "product": "memory",
-        "why": "Team is 19 EUR, measured against Stripe in August 2026",
+        "why": "new Memory Team subscriptions cost EUR 59 per month",
         "foundIn": "marketplace.json"
       },
       {
