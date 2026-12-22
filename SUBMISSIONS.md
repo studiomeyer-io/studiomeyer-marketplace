@@ -93,7 +93,7 @@ Submit **jedes Plugin einzeln**. Anthropic's Form erwartet pro-Plugin Metadaten.
 - **Short Description (1 line):**
   > Headless MCP-native CRM with 37 tools. Companies, contacts, deals, pipeline, Stripe sync. Free tier.
 - **Full Description:**
-  > StudioMeyer CRM is the first MCP-native headless CRM. 37 tools for companies, contacts, deals, pipeline, leads, follow-ups, notes, timeline, health scores, Stripe sync, audit log, HubSpot/Pipedrive CSV import, and full-text search with German stemming (3-phase cascade with umlaut handling). Zero-Knowledge credential storage (AES-256-GCM) via browser form, so no API keys are pasted in chat. Webhook + Telegram event system for stage changes and won/lost deals. OAuth 2.1 with PKCE, Magic Link verification, Supabase EU Frankfurt. Free (50 companies), Pro EUR 9/mo (500 companies), Team EUR 19/mo (unlimited).
+  > StudioMeyer CRM is the first MCP-native headless CRM. 37 tools for companies, contacts, deals, pipeline, leads, follow-ups, notes, timeline, health scores, Stripe sync, audit log, HubSpot/Pipedrive CSV import, and full-text search with German stemming (3-phase cascade with umlaut handling). Zero-Knowledge credential storage (AES-256-GCM) via browser form, so no API keys are pasted in chat. Webhook + Telegram event system for stage changes and won/lost deals. OAuth 2.1 with DCR and PKCE (Google, GitHub, Discord, Email), dedicated PostgreSQL in Germany (EU). Free (50 companies), Pro EUR 9/mo (500 companies), Team EUR 19/mo (unlimited).
 - **Plugin includes:** 6 slash commands (`/crm-dashboard`, `/crm-contact`, `/crm-deal`, `/crm-pipeline`, `/crm-followups`, `/crm-search`), 1 skill (crm-workflow with Lead→Contact→Deal→Pipeline flow + daily routine), 1 subagent (lead-qualifier that extracts and scores leads from unstructured text), full MCP server with 37 tools.
 - **Authentication:** OAuth 2.1 + Magic Link
 - **License:** MIT
@@ -257,3 +257,16 @@ curl -s "https://raw.githubusercontent.com/Chat2AnyLLM/awesome-claude-plugins/ma
 - dev.to Blog: braucht Account-Login ueber Browser
 
 Alles wofuer Matthias ins Browser muss ist hier oben als Copy-Paste-Draft.
+
+---
+
+## 6. Grok Bot, Cursor & Grok Build (xAI Plugin Marketplace)
+
+- **Web submission (Grok Bot + Cursor / Grok Build):** https://grok.com/marketplace/submit-a-plugin (mirror: https://x.ai/bot/marketplace/submit-a-plugin)
+- **Grok Build GitHub catalog (PR after merge to main):** https://github.com/xai-org/plugin-marketplace (`.grok-plugin/marketplace.json`, supports monorepo `source.path` with a pinned 40-char commit SHA)
+
+### Core plugins for submission
+
+1. **studiomeyer-memory** (`plugins/studiomeyer-memory`, endpoint `https://memory.studiomeyer.io/mcp`, live v3.74.5, OAuth 2.1 + DCR + PKCE, Nuremberg Germany EU, Free / EUR 19 / EUR 59)
+2. **studiomeyer-crm** (`plugins/studiomeyer-crm`, endpoint `https://crm.studiomeyer.io/mcp`, 37 tools, live v2.17.1, OAuth 2.1 + DCR + PKCE, PostgreSQL Germany EU, Free / EUR 9 / EUR 19)
+3. **studiomeyer-rag** (`plugins/studiomeyer-rag`, endpoint `https://rag.studiomeyer.io/mcp`, 18 tools, OAuth 2.1 + DCR + PKCE, Germany EU, Free 10 active documents / EUR 9 / EUR 19)

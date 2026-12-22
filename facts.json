@@ -60,7 +60,8 @@
         "docs/faq.md",
         "SUBMISSIONS.md",
         "scripts/submit-chat2anyllm.sh"
-      ]
+      ],
+      "liveVersion": "3.74.5"
     },
     "crm": {
       "toolCount": 37,
@@ -77,7 +78,8 @@
         "README.md",
         "ECOSYSTEM.md",
         "docs/pricing.md"
-      ]
+      ],
+      "liveVersion": "2.17.1"
     },
     "geo": {
       "toolCount": 30,
@@ -128,6 +130,39 @@
         "SUBMISSIONS.md",
         "scripts/submit-chat2anyllm.sh",
         "plugins/studiomeyer-academy/hooks/README.md"
+      ]
+    },
+    "rag": {
+      "toolCount": 18,
+      "serverVersion": "0.6.0",
+      "measuredHow": "Counted from studiomeyer-rag product-manifest.json (10 documents:read + 5 documents:write + 3 uploads:write = 18 tools) and verified against rag.studiomeyer.io OAuth scopes",
+      "mcpUrl": "https://rag.studiomeyer.io/mcp",
+      "pricing": {
+        "free": "0",
+        "pro": "9",
+        "team": "19",
+        "currency": "EUR"
+      },
+      "limits": {
+        "free": {
+          "activeDocuments": 10
+        },
+        "pro": {
+          "activeDocuments": 1500
+        },
+        "team": {
+          "activeDocuments": 1500
+        }
+      },
+      "surfaces": [
+        ".claude-plugin/marketplace.json",
+        "plugins/studiomeyer-rag/.claude-plugin/plugin.json",
+        "plugins/studiomeyer-rag/plugin.json",
+        "plugins/studiomeyer-rag/README.md",
+        "README.md",
+        "ECOSYSTEM.md",
+        "docs/pricing.md",
+        "SUBMISSIONS.md"
       ]
     }
   },

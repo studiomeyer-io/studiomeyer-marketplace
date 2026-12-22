@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "studiomeyer-crm",
+  "version": "1.2.1",
+  "description": "Headless MCP-native CRM with 37 tools for companies, contacts, deals, pipeline, leads, follow-ups, notes, health scores and Stripe sync. OAuth 2.1 (Google, GitHub, Discord, Email), PostgreSQL in Germany (EU), free tier.",
+  "author": {
+    "name": "StudioMeyer",
+    "email": "hello@studiomeyer.io",
+    "url": "https://studiomeyer.io"
+  },
+  "homepage": "https://studiomeyer.io/en/services/crm",
+  "repository": "https://github.com/studiomeyer-io/studiomeyer-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "crm",
+    "contacts",
+    "pipeline",
+    "deals",
+    "leads",
+    "sales",
+    "stripe",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "StudioMeyer CRM",
+        "shortDescription": "Headless MCP-native CRM with 37 tools",
+        "longDescription": "Manage companies, contacts, deals, pipeline forecasts, leads, follow-ups, notes, health scores and Stripe sync directly from your AI assistant via 37 MCP tools. Zero-Knowledge credential storage, OAuth 2.1 with PKCE, dedicated PostgreSQL hosting in Germany (EU). Free tier included.",
+        "developerName": "StudioMeyer",
+        "category": "Productivity",
+        "websiteURL": "https://studiomeyer.io/en/services/crm",
+        "supportURL": "https://studiomeyer.io/en/contact",
+        "privacyPolicyURL": "https://studiomeyer.io/en/privacy",
+        "termsOfServiceURL": "https://studiomeyer.io/en/terms",
+        "defaultPrompt": [
+          "Show my CRM dashboard with open deals and overdue follow-ups.",
+          "Search my CRM for recent customer interactions.",
+          "Create a new lead from this inquiry and suggest the next follow-up."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

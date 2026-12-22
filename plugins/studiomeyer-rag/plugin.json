@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "studiomeyer-rag",
+  "version": "1.0.0",
+  "description": "Search text, PDFs and images with 18 MCP tools. Cite the exact passage, document version and physical PDF page. OAuth 2.1 with PKCE, hosted in Germany (EU), free plan for 10 active documents.",
+  "author": {
+    "name": "StudioMeyer",
+    "email": "hello@studiomeyer.io",
+    "url": "https://studiomeyer.io"
+  },
+  "homepage": "https://studiomeyer.io/en/services/rag",
+  "repository": "https://github.com/studiomeyer-io/studiomeyer-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "rag",
+    "documents",
+    "pdf",
+    "citations",
+    "search",
+    "ocr",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "StudioMeyer RAG",
+        "shortDescription": "Document archive with exact PDF page citations",
+        "longDescription": "Store and search text reports, PDFs and images in a versioned document archive. StudioMeyer RAG exposes 18 MCP tools across read, write and upload scopes, returning verbatim passages with revision IDs and physical PDF page citations. Sign in with Google, Discord or email via OAuth 2.1 with PKCE. Free plan includes 10 active documents with no credit card required.",
+        "developerName": "StudioMeyer",
+        "category": "Productivity",
+        "websiteURL": "https://studiomeyer.io/en/services/rag",
+        "supportURL": "https://studiomeyer.io/en/contact",
+        "privacyPolicyURL": "https://studiomeyer.io/en/privacy",
+        "termsOfServiceURL": "https://studiomeyer.io/en/terms",
+        "defaultPrompt": [
+          "Show me what I can do with StudioMeyer RAG using rag_guide.",
+          "Search my document archive and cite the exact passage and PDF page.",
+          "Check my current archive usage and list active documents."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

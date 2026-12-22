@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "studiomeyer-rag": {
+      "type": "http",
+      "url": "https://rag.studiomeyer.io/mcp"
+    }
+  }
+}
