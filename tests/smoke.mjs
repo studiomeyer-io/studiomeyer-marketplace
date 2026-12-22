@@ -39,12 +39,18 @@ async function fetchWithTimeout(url, opts = {}, ms = 10000) {
   }
 }
 
+const HEALTH_ROUTE_OVERRIDES = {
+  // rag.studiomeyer.io intentionally exposes only MCP, OAuth discovery, and /docs via nginx
+  "rag.studiomeyer.io": "/.well-known/oauth-protected-resource/mcp",
+};
+
 export function healthUrlFor(mcpUrl) {
   const url = new URL(mcpUrl);
   if (!/\/(?:mcp|mcp-directory)\/?$/.test(url.pathname)) {
     throw new Error(`No known health route for ${url.pathname}`);
   }
-  url.pathname = url.pathname.replace(/\/(?:mcp|mcp-directory)\/?$/, "/health");
+  const override = HEALTH_ROUTE_OVERRIDES[url.hostname];
+  url.pathname = override || url.pathname.replace(/\/(?:mcp|mcp-directory)\/?$/, "/health");
   url.search = "";
   url.hash = "";
   return url.href;

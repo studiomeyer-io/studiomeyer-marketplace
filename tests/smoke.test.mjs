@@ -7,6 +7,7 @@ import { healthUrlFor, isMcpAliveStatus, rawManifestTarget } from './smoke.mjs';
 test('directory and full MCP routes map to the actual sibling health endpoint', () => {
   assert.equal(healthUrlFor('https://memory.studiomeyer.io/mcp-directory'), 'https://memory.studiomeyer.io/health');
   assert.equal(healthUrlFor('https://memory.studiomeyer.io/mcp'), 'https://memory.studiomeyer.io/health');
+  assert.equal(healthUrlFor('https://rag.studiomeyer.io/mcp'), 'https://rag.studiomeyer.io/.well-known/oauth-protected-resource/mcp');
   assert.equal(healthUrlFor('https://example.invalid/base/mcp-directory/?x=1#test'), 'https://example.invalid/base/health');
   assert.throws(() => healthUrlFor('https://example.invalid/missing'), /No known health route/);
 });
