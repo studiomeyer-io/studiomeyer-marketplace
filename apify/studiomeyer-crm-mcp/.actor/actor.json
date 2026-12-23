@@ -12,5 +12,9 @@
   "readme": "../README.md",
   "input": "./input_schema.json",
   "minMemoryMbytes": 256,
-  "maxMemoryMbytes": 512
+  "maxMemoryMbytes": 512,
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
 }
