@@ -1,0 +1,20 @@
+{
+  "name": "meetmyagent-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Find, compare & connect AI agents in seconds. Works out-of-the-box for public directory search (3 tools, no MeetMyAgent key needed) or with your OAuth token for all 52 owner tools.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

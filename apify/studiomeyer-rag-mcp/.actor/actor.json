@@ -1,0 +1,16 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "studiomeyer-rag-mcp",
+  "title": "StudioMeyer RAG MCP",
+  "description": "Instant document & PDF answers with exact page citations. Hybrid vector + full-text RAG search over your files for any MCP client — EU-hosted, free tier included.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "meetmyagent-mcp",
+  "title": "MeetMyAgent MCP",
+  "description": "Find, compare & connect AI agents in seconds. Works out-of-the-box for public directory search (3 tools, no MeetMyAgent key needed) or with your OAuth token for all 52 owner tools.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

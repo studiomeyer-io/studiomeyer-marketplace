@@ -1,0 +1,8 @@
+{
+  "title": "Standby MCP Server Input",
+  "description": "This Actor runs in Standby mode as a Streamable HTTP MCP server. Connect your MCP client to the /mcp endpoint in the Server tab.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {},
+  "required": []
+}
