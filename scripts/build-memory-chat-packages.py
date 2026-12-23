@@ -117,7 +117,7 @@ def verify_archive(blob, kind):
         if len(servers) != 1:
             raise ValueError('Expected one directory MCP server')
         server = next(iter(servers.values()))
-        if server['url'] != 'https://memory.studiomeyer.io/mcp':
+        if server['url'] != 'https://memory.studiomeyer.io/mcp-base':
             raise ValueError('Wrong MCP endpoint')
         if kind == 'openai':
             if manifest['name'] != 'studiomeyer-memory-full' or list(servers) != ['studiomeyer-memory-full']:

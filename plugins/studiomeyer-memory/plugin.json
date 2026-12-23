@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "studiomeyer-memory",
   "version": "1.2.1",
-  "description": "Hosted AI memory and knowledge graph via MCP. Search past decisions, recall project context, detect contradictions and resume sessions across AI clients. Hosted in Nuremberg, Germany (EU). OAuth 2.1, free tier.",
+  "description": "Stop re-explaining your projects, clients, and decisions every time you start a new chat. StudioMeyer Memory gives your AI a living knowledge graph that grows smarter with every conversation, remembering people, projects, and rules, connecting the dots across chats, and replacing outdated facts cleanly instead of piling up messy notes. Hosted in Germany (EU). Connect in seconds via OAuth with a generous free tier (no credit card required).",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
@@ -23,8 +23,8 @@
     "com.openai": {
       "interface": {
         "displayName": "StudioMeyer Memory",
-        "shortDescription": "Persistent AI memory and knowledge graph",
-        "longDescription": "Connect your StudioMeyer Memory account with OAuth 2.1 to search past decisions, maintain a persistent knowledge graph, detect contradictions and resume sessions across AI assistants. Available tools depend on your profile and permissions. Primary hosting in Nuremberg, Germany (EU).",
+        "shortDescription": "Give your AI real long-term memory that actually learns with you.",
+        "longDescription": "Stop re-explaining your projects, clients, and decisions every time you start a new chat. StudioMeyer Memory gives your AI a living knowledge graph that grows smarter with every conversation, remembering people, projects, and rules, connecting the dots across chats, and replacing outdated facts cleanly instead of piling up messy notes. Hosted in Germany (EU). Connect in seconds via OAuth with a generous free tier (no credit card required).",
         "developerName": "StudioMeyer",
         "category": "Productivity",
         "websiteURL": "https://studiomeyer.io/en/services/memory",

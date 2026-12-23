@@ -15,7 +15,7 @@
     "memory": {
       "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest. Use tools/list on the authorized connection to see its tools.",
       "pricingUrl": "https://studiomeyer.io/en/services/memory#pricing",
-      "mcpUrl": "https://memory.studiomeyer.io/mcp",
+      "mcpUrl": "https://memory.studiomeyer.io/mcp-base",
       "toolAccess": "profile_and_permissions",
       "pricing": {
         "free": "0",

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "studiomeyer-rag",
   "version": "1.0.0",
-  "description": "Search text, PDFs and images with 18 MCP tools. Cite the exact passage, document version and physical PDF page. OAuth 2.1 with PKCE, hosted in Germany (EU), free plan for 10 active documents.",
+  "description": "Tired of AI guessing what's in your contracts, manuals, or reports? StudioMeyer RAG turns your text docs, PDFs, and images into a versioned archive with 18 MCP tools your AI uses to search accurately and quote verbatim, complete with exact PDF page numbers and version history. Ask what changed between two contract revisions or where a deadline hides, and get the real passage instead of a hallucination. Hosted in Germany (EU). Start free via OAuth in seconds, no credit card needed.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
@@ -24,8 +24,8 @@
     "com.openai": {
       "interface": {
         "displayName": "StudioMeyer RAG",
-        "shortDescription": "Document archive with exact PDF page citations",
-        "longDescription": "Store and search text reports, PDFs and images in a versioned document archive. StudioMeyer RAG exposes 18 MCP tools across read, write and upload scopes, returning verbatim passages with revision IDs and physical PDF page citations. Sign in with Google, Discord or email via OAuth 2.1 with PKCE. Free plan includes 10 active documents with no credit card required.",
+        "shortDescription": "Turn your PDFs, reports, and docs into an archive your AI can quote to the exact page.",
+        "longDescription": "Tired of AI guessing what's in your contracts, manuals, or reports? StudioMeyer RAG turns your text docs, PDFs, and images into a versioned archive with 18 MCP tools your AI uses to search accurately and quote verbatim, complete with exact PDF page numbers and version history. Ask what changed between two contract revisions or where a deadline hides, and get the real passage instead of a hallucination. Hosted in Germany (EU). Start free via OAuth in seconds, no credit card needed.",
         "developerName": "StudioMeyer",
         "category": "Productivity",
         "websiteURL": "https://studiomeyer.io/en/services/rag",

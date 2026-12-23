@@ -13,7 +13,7 @@
       "name": "studiomeyer-memory",
       "source": "./plugins/studiomeyer-memory",
       "category": "knowledge-management",
-      "description": "Search your knowledge graph, recall earlier decisions and resume work in Claude Code. Available tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms.",
+      "description": "Stop re-explaining your projects, clients, and decisions every time you start a new chat. StudioMeyer Memory gives your AI a living knowledge graph that grows smarter with every conversation, remembering people, projects, and rules, connecting the dots across chats, and replacing outdated facts cleanly instead of piling up messy notes. Hosted in Germany (EU). Available tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms.",
       "tags": [
         "memory",
         "knowledge-graph",
@@ -29,7 +29,7 @@
       "name": "studiomeyer-crm",
       "source": "./plugins/studiomeyer-crm",
       "category": "productivity",
-      "description": "Headless CRM as an MCP server. 37 tools for contacts, companies, deals, pipeline, leads, follow-ups, notes, health scores and Stripe sync. Zero-Knowledge credential storage. Free (50 companies, 5,000 calls/day), Pro 9 EUR/mo, Team 19 EUR/mo. One hook ships inside the plugin: it looks up the customer behind every prompt, read-only.",
+      "description": "Nobody likes clicking through ten CRM tabs after a call. StudioMeyer CRM gives your AI 37 MCP tools to manage companies, contacts, deals, follow-ups, pipeline forecasts, and Stripe sync straight from chat. Drop in a note, import from HubSpot or Pipedrive, or ask who needs a follow-up today. Your AI handles the busywork while your data stays safe on dedicated PostgreSQL in Germany (EU). Connect via OAuth and start free, no credit card required.",
       "tags": [
         "crm",
         "contacts",
@@ -45,7 +45,7 @@
       "name": "studiomeyer-rag",
       "source": "./plugins/studiomeyer-rag",
       "category": "knowledge-management",
-      "description": "Document archive and citation-verified RAG. 18 tools to search text, PDFs and images, compare document versions and cite the exact passage and physical PDF page. OAuth 2.1 with PKCE. Free (10 active documents), Pro 9 EUR/mo (1,500 documents, PDF OCR), Team 19 EUR/mo (shared archive).",
+      "description": "Tired of AI guessing what's in your contracts, manuals, or reports? StudioMeyer RAG turns your text docs, PDFs, and images into a versioned archive with 18 MCP tools your AI uses to search accurately and quote verbatim, complete with exact PDF page numbers and version history. Ask what changed between two contract revisions or where a deadline hides, and get the real passage instead of a hallucination. Hosted in Germany (EU). Start free via OAuth in seconds, no credit card needed.",
       "tags": [
         "rag",
         "documents",

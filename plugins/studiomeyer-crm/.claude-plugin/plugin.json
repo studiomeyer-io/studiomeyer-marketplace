@@ -3,7 +3,7 @@
   "name": "studiomeyer-crm",
   "displayName": "StudioMeyer CRM",
   "version": "1.2.0",
-  "description": "Headless MCP-native CRM. 37 tools for companies, contacts, deals, pipeline, leads, follow-ups, notes, health scores and Stripe sync. Looks up the customer behind every prompt without any setup. Zero-Knowledge credential storage, OAuth 2.1 (Google, GitHub, Discord, Email), PostgreSQL in Germany (EU), free tier.",
+  "description": "Nobody likes clicking through ten CRM tabs after a call. StudioMeyer CRM gives your AI 37 MCP tools to manage companies, contacts, deals, follow-ups, pipeline forecasts, and Stripe sync straight from chat. Drop in a note, import from HubSpot or Pipedrive, or ask who needs a follow-up today. Your AI handles the busywork while your data stays safe on dedicated PostgreSQL in Germany (EU). Connect via OAuth and start free, no credit card required.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",

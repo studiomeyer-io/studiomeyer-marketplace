@@ -3,7 +3,7 @@
   "mcpServers": {
     "studiomeyer-memory-full": {
       "type": "streamable-http",
-      "url": "https://memory.studiomeyer.io/mcp",
+      "url": "https://memory.studiomeyer.io/mcp-base",
       "extensions": {
         "com.openai": {
           "auth": {
@@ -11,7 +11,7 @@
             "client": {
               "mode": "dcr"
             },
-            "resource": "https://memory.studiomeyer.io/mcp",
+            "resource": "https://memory.studiomeyer.io/mcp-base",
             "defaultScopes": [
               "memory"
             ]

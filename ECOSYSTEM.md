@@ -6,7 +6,7 @@ The Marketplace bundles all StudioMeyer MCP products as Claude Code plugins. Six
 
 | Product | Tools | Connect | Hooks | Pricing |
 |---------|-------|---------|-------|---------|
-| **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | By profile and permissions | https://memory.studiomeyer.io/mcp | 2 (UserPromptSubmit recall, SessionEnd close) | Free EUR 0, Pro EUR 19, Team EUR 59 per month, Custom on request |
+| **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | By profile and permissions | https://memory.studiomeyer.io/mcp-base | 2 (UserPromptSubmit recall, SessionEnd close) | Free EUR 0, Pro EUR 19, Team EUR 59 per month, Custom on request |
 | **[CRM](https://github.com/studiomeyer-io/studiomeyer-crm)** | 37 | `crm.studiomeyer.io/mcp` | 1 (UserPromptSubmit lookup) | Free / 9 EUR / 19 EUR |
 | **[RAG](https://github.com/studiomeyer-io/studiomeyer-rag)** | 18 | `rag.studiomeyer.io/mcp` | none | Free / 9 EUR / 19 EUR |
 | **[GEO](https://github.com/studiomeyer-io/studiomeyer-geo)** | 30 | `geo.studiomeyer.io/mcp` | none, on purpose | Free |

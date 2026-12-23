@@ -3,7 +3,7 @@
   "name": "studiomeyer-memory",
   "displayName": "StudioMeyer Memory",
   "version": "1.2.2",
-  "description": "Search your knowledge graph, recall earlier decisions and resume work in Claude Code. Available tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms.",
+  "description": "Stop re-explaining your projects, clients, and decisions every time you start a new chat. StudioMeyer Memory gives your AI a living knowledge graph that grows smarter with every conversation, remembering people, projects, and rules, connecting the dots across chats, and replacing outdated facts cleanly instead of piling up messy notes. Hosted in Germany (EU). Available tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",

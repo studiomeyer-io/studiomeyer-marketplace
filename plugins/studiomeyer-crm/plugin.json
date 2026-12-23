@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "studiomeyer-crm",
   "version": "1.2.1",
-  "description": "Headless MCP-native CRM with 37 tools for companies, contacts, deals, pipeline, leads, follow-ups, notes, health scores and Stripe sync. OAuth 2.1 (Google, GitHub, Discord, Email), PostgreSQL in Germany (EU), free tier.",
+  "description": "Nobody likes clicking through ten CRM tabs after a call. StudioMeyer CRM gives your AI 37 MCP tools to manage companies, contacts, deals, follow-ups, pipeline forecasts, and Stripe sync straight from chat. Drop in a note, import from HubSpot or Pipedrive, or ask who needs a follow-up today. Your AI handles the busywork while your data stays safe on dedicated PostgreSQL in Germany (EU). Connect via OAuth and start free, no credit card required.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
@@ -25,8 +25,8 @@
     "com.openai": {
       "interface": {
         "displayName": "StudioMeyer CRM",
-        "shortDescription": "Headless MCP-native CRM with 37 tools",
-        "longDescription": "Manage companies, contacts, deals, pipeline forecasts, leads, follow-ups, notes, health scores and Stripe sync directly from your AI assistant via 37 MCP tools. Zero-Knowledge credential storage, OAuth 2.1 with PKCE, dedicated PostgreSQL hosting in Germany (EU). Free tier included.",
+        "shortDescription": "Run your whole CRM straight from chat: no dashboards, no manual data entry.",
+        "longDescription": "Nobody likes clicking through ten CRM tabs after a call. StudioMeyer CRM gives your AI 37 MCP tools to manage companies, contacts, deals, follow-ups, pipeline forecasts, and Stripe sync straight from chat. Drop in a note, import from HubSpot or Pipedrive, or ask who needs a follow-up today. Your AI handles the busywork while your data stays safe on dedicated PostgreSQL in Germany (EU). Connect via OAuth and start free, no credit card required.",
         "developerName": "StudioMeyer",
         "category": "Productivity",
         "websiteURL": "https://studiomeyer.io/en/services/crm",

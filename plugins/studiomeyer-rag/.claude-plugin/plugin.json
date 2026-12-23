@@ -3,7 +3,7 @@
   "name": "studiomeyer-rag",
   "displayName": "StudioMeyer RAG",
   "version": "1.0.0",
-  "description": "Document archive and citation-verified RAG via MCP. 18 tools to search text, PDFs and images, compare document revisions and cite the exact passage, version and PDF page. OAuth 2.1 with PKCE (Google, Discord, Email), hosted in Germany (EU), free tier for 10 active documents.",
+  "description": "Tired of AI guessing what's in your contracts, manuals, or reports? StudioMeyer RAG turns your text docs, PDFs, and images into a versioned archive with 18 MCP tools your AI uses to search accurately and quote verbatim, complete with exact PDF page numbers and version history. Ask what changed between two contract revisions or where a deadline hides, and get the real passage instead of a hallucination. Hosted in Germany (EU). Start free via OAuth in seconds, no credit card needed.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",

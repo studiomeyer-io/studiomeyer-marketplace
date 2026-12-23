@@ -1,6 +1,8 @@
 # studiomeyer-crm
 
-MCP-native CRM for Claude Code. 37 tools covering companies, contacts, deals, pipeline, leads, follow-ups, notes, Stripe sync, and health scoring, all through natural language in your terminal.
+Run your whole CRM straight from chat: no dashboards, no manual data entry.
+
+Nobody likes clicking through ten CRM tabs after a call. StudioMeyer CRM gives your AI 37 MCP tools to manage companies, contacts, deals, follow-ups, pipeline forecasts, and Stripe sync straight from chat. Drop in a note, import from HubSpot or Pipedrive, or ask who needs a follow-up today. Your AI handles the busywork while your data stays safe on dedicated PostgreSQL in Germany (EU). Connect via OAuth and start free, no credit card required.
 
 ## Install
 

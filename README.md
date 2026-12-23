@@ -92,7 +92,7 @@ Full detail, including how to verify a hook actually fired: [docs/hooks.md](./do
 
 Each plugin is a thin installer. The actual servers are hosted MCP endpoints on our infrastructure:
 
-- `https://memory.studiomeyer.io/mcp`
+- `https://memory.studiomeyer.io/mcp-base`
 - `https://crm.studiomeyer.io/mcp`
 - `https://geo.studiomeyer.io/mcp`
 - `https://crew.studiomeyer.io/mcp`

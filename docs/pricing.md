@@ -14,7 +14,7 @@ These monthly prices apply to new [Memory plans](https://studiomeyer.io/en/servi
 
 Custom on request. All clients on one Memory account share a default limit of 60 MCP requests per minute. Available tools depend on your profile and permissions. Use MCP `tools/list` to check your connection.
 
-Connect to `https://memory.studiomeyer.io/mcp` and sign in to your account.
+Connect to `https://memory.studiomeyer.io/mcp-base` and sign in to your account.
 
 ## CRM: crm.studiomeyer.io
 

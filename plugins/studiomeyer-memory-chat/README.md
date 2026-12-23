@@ -1,6 +1,6 @@
 # StudioMeyer Memory for Claude chat and OpenAI
 
-Connect your account to `https://memory.studiomeyer.io/mcp` through OAuth. Available tools depend on your profile and permissions. Use `tools/list` to see which tools your connection exposes.
+Connect your account to `https://memory.studiomeyer.io/mcp-base` through OAuth. Available tools depend on your profile and permissions. Use `tools/list` to see which tools your connection exposes.
 
 ## What you can do
 
@@ -20,7 +20,7 @@ The four skills cover tool choice (`use-studiomeyer-memory`), session briefings 
 
 ## Use in OpenAI clients
 
-Use the package's `mcp.json` in a client that supports remote MCP and OAuth, or connect `https://memory.studiomeyer.io/mcp` directly where supported. The OpenAI package retains the `studiomeyer-memory-full` identity; the Claude package uses `studiomeyer-memory-chat`.
+Use the package's `mcp.json` in a client that supports remote MCP and OAuth, or connect `https://memory.studiomeyer.io/mcp-base` directly where supported. The OpenAI package retains the `studiomeyer-memory-full` identity; the Claude package uses `studiomeyer-memory-chat`.
 
 OpenAI's [MCP skill import](https://developers.openai.com/plugins/build/mcp-server#import-skills-from-the-mcp-server) reads a server's skill catalog during plugin submission. The imported files become a fixed snapshot of that plugin version; deploying changed files to the server does not update an already published plugin. A new import and submission are needed for that distribution path. A direct MCP connection alone does not install the skills. Client support determines availability and activation. An uploaded package or repository commit does not by itself mean a directory version is approved or published.
 

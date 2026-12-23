@@ -1,6 +1,8 @@
 # studiomeyer-rag
 
-Document archive and citation-verified RAG for AI assistants. 18 MCP tools to store, version and search text reports, PDFs and images, returning exact passages with document revisions and physical PDF page citations.
+Turn your PDFs, reports, and docs into an archive your AI can quote to the exact page.
+
+Tired of AI guessing what's in your contracts, manuals, or reports? StudioMeyer RAG turns your text docs, PDFs, and images into a versioned archive with 18 MCP tools your AI uses to search accurately and quote verbatim, complete with exact PDF page numbers and version history. Ask what changed between two contract revisions or where a deadline hides, and get the real passage instead of a hallucination. Hosted in Germany (EU). Start free via OAuth in seconds, no credit card needed.
 
 ## Install
 

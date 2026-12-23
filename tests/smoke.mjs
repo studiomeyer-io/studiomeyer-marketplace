@@ -46,11 +46,11 @@ const HEALTH_ROUTE_OVERRIDES = {
 
 export function healthUrlFor(mcpUrl) {
   const url = new URL(mcpUrl);
-  if (!/\/(?:mcp|mcp-directory)\/?$/.test(url.pathname)) {
+  if (!/\/(?:mcp|mcp-base|mcp-directory)\/?$/.test(url.pathname)) {
     throw new Error(`No known health route for ${url.pathname}`);
   }
   const override = HEALTH_ROUTE_OVERRIDES[url.hostname];
-  url.pathname = override || url.pathname.replace(/\/(?:mcp|mcp-directory)\/?$/, "/health");
+  url.pathname = override || url.pathname.replace(/\/(?:mcp|mcp-base|mcp-directory)\/?$/, "/health");
   url.search = "";
   url.hash = "";
   return url.href;

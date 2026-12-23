@@ -6,6 +6,7 @@ import { healthUrlFor, isMcpAliveStatus, rawManifestTarget } from './smoke.mjs';
 
 test('directory and full MCP routes map to the actual sibling health endpoint', () => {
   assert.equal(healthUrlFor('https://memory.studiomeyer.io/mcp-directory'), 'https://memory.studiomeyer.io/health');
+  assert.equal(healthUrlFor('https://memory.studiomeyer.io/mcp-base'), 'https://memory.studiomeyer.io/health');
   assert.equal(healthUrlFor('https://memory.studiomeyer.io/mcp'), 'https://memory.studiomeyer.io/health');
   assert.equal(healthUrlFor('https://rag.studiomeyer.io/mcp'), 'https://rag.studiomeyer.io/.well-known/oauth-protected-resource/mcp');
   assert.equal(healthUrlFor('https://example.invalid/base/mcp-directory/?x=1#test'), 'https://example.invalid/base/health');
@@ -28,7 +29,7 @@ test('PR raw manifest checks the immutable PR head instead of public main or mer
 test('Memory checks monthly prices and account quotas independently of tool count', () => {
   const { products: { memory } } = JSON.parse(readFileSync(new URL('../facts.json', import.meta.url), 'utf8'));
   const product = {
-    connection: { endpoint: 'https://memory.studiomeyer.io/mcp' },
+    connection: { endpoint: 'https://memory.studiomeyer.io/mcp-base' },
     currency: 'EUR', billingInterval: 'month', burstLimit: { defaultRequestsPerMinute: 60 },
     plans: {
       free: { monthlyEur: 0, limits: { maxApiCallsPerDay: 5000, maxEntities: 100, maxObservations: 500, maxLearnings: 1000 } },

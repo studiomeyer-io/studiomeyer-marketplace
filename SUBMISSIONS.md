@@ -73,7 +73,7 @@ Submit **jedes Plugin einzeln**. Anthropic's Form erwartet pro-Plugin Metadaten.
 - **Short Description (1 line):**
   > Search your knowledge graph, remember decisions and return to earlier sessions in Claude Code.
 - **Full Description:**
-  > Sign in through OAuth and connect to https://memory.studiomeyer.io/mcp. Your primary data stays on a server in Nuremberg, Germany. Memory tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms.
+  > Sign in through OAuth and connect to https://memory.studiomeyer.io/mcp-base. Your primary data stays on a server in Nuremberg, Germany. Memory tools depend on your profile and permissions. New Memory subscriptions cost EUR 0 for Free, EUR 19 for Pro and EUR 59 for Team per month. Custom on request. Existing subscriptions and lifetime licenses keep their terms.
 - The plugin includes commands for searching and saving project knowledge, skills for Memory workflows and imports, and the memory-curator subagent.
 - **Authentication:** OAuth 2.1 + Magic Link (Resend SMTP)
 - **License:** MIT (plugin manifest + commands + skills + agents)
@@ -267,6 +267,6 @@ Alles wofuer Matthias ins Browser muss ist hier oben als Copy-Paste-Draft.
 
 ### Core plugins for submission
 
-1. **studiomeyer-memory** (`plugins/studiomeyer-memory`, endpoint `https://memory.studiomeyer.io/mcp`, live v3.74.5, OAuth 2.1 + DCR + PKCE, Nuremberg Germany EU, Free / EUR 19 / EUR 59)
+1. **studiomeyer-memory** (`plugins/studiomeyer-memory`, endpoint `https://memory.studiomeyer.io/mcp-base`, live v3.74.5, OAuth 2.1 + DCR + PKCE, Nuremberg Germany EU, Free / EUR 19 / EUR 59)
 2. **studiomeyer-crm** (`plugins/studiomeyer-crm`, endpoint `https://crm.studiomeyer.io/mcp`, 37 tools, live v2.17.1, OAuth 2.1 + DCR + PKCE, PostgreSQL Germany EU, Free / EUR 9 / EUR 19)
 3. **studiomeyer-rag** (`plugins/studiomeyer-rag`, endpoint `https://rag.studiomeyer.io/mcp`, 18 tools, OAuth 2.1 + DCR + PKCE, Germany EU, Free 10 active documents / EUR 9 / EUR 19)

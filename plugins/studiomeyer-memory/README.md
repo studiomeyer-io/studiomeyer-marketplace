@@ -1,6 +1,8 @@
 # studiomeyer-memory
 
-Keep project decisions in a knowledge graph and recall them in later Claude Code sessions.
+Give your AI real long-term memory that actually learns with you.
+
+Stop re-explaining your projects, clients, and decisions every time you start a new chat. StudioMeyer Memory gives your AI a living knowledge graph that grows smarter with every conversation, remembering people, projects, and rules, connecting the dots across chats, and replacing outdated facts cleanly instead of piling up messy notes. Hosted in Germany (EU). Connect in seconds via OAuth with a generous free tier (no credit card required).
 
 ## Install
 
@@ -14,7 +16,7 @@ First tool call triggers OAuth 2.1 + Magic Link. Check your inbox, click the lin
 ## What you get
 
 ### MCP server
-Connect to `https://memory.studiomeyer.io/mcp`. Available tools depend on your profile and permissions. Here are some examples.
+Connect to `https://memory.studiomeyer.io/mcp-base`. Available tools depend on your profile and permissions. Here are some examples.
 
 - **Search:** `nex_search` (semantic + trigram + FTS with temporal decay + RRF fusion), `nex_entity_search`, `nex_recall`
 - **Write:** `nex_learn`, `nex_decide`, `nex_entity_create`, `nex_entity_observe`, `nex_entity_relate`
@@ -87,5 +89,5 @@ OAuth 2.1 + Magic Link. See [../../docs/magic-link-setup.md](../../docs/magic-li
 ## Support
 
 - Docs: https://studiomeyer.io/en/services/memory#pricing
-- MCP Endpoint: https://memory.studiomeyer.io/mcp
+- MCP Endpoint: https://memory.studiomeyer.io/mcp-base
 - Email: hello@studiomeyer.io
