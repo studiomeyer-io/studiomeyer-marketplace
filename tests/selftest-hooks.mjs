@@ -8,7 +8,7 @@
 //
 // Run with: node tests/selftest-hooks.mjs
 
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, chmodSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, chmodSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -46,6 +46,33 @@ const readHooks = (dir, plugin) => JSON.parse(readFileSync(hooksPath(dir, plugin
 const writeHooks = (dir, plugin, data) =>
   writeFileSync(hooksPath(dir, plugin), JSON.stringify(data, null, 2));
 
+/**
+ * A throwaway plugin with one command hook and no tools.json.
+ *
+ * No shipped plugin carries a command hook since the Crew plugin left the
+ * marketplace in December 2026. The command rules still have to be proven, or
+ * they go quiet the day someone adds a script hook again. So the cases below
+ * plant this fixture into the throwaway copy and break it there.
+ */
+const FIXTURE = "fixture-command-hook";
+function plantCommandPlugin(dir) {
+  const hooksDir = join(dir, "plugins", FIXTURE, "hooks");
+  mkdirSync(hooksDir, { recursive: true });
+  const script = join(hooksDir, "hint.sh");
+  writeFileSync(script, "#!/usr/bin/env bash\nexit 0\n");
+  chmodSync(script, 0o755);
+  writeHooks(dir, FIXTURE, {
+    description: "Fixture: one command hook on SessionStart. Writes nothing, calls no server.",
+    hooks: {
+      SessionStart: [{ hooks: [{
+        type: "command",
+        command: 'bash "${CLAUDE_PLUGIN_ROOT}/hooks/hint.sh"',
+        timeout: 5,
+      }] }],
+    },
+  });
+}
+
 /** Assert that a mutation is caught, and that the message names the cause. */
 function expectCaught(label, expectedFragment, mutate) {
   const { code, out } = runValidator(mutate);
@@ -71,6 +98,13 @@ console.log("0. The tree as committed");
   const { code, out } = runValidator(null);
   if (code === 0) { passed++; console.log("  ✓ clean tree passes"); }
   else { failures.push("clean tree FAILS validation"); console.log(`  ✗ clean tree fails\n${out}`); }
+}
+{
+  // If the untouched fixture were red, every case built on it would go red
+  // for the wrong reason and still count as caught.
+  const { code, out } = runValidator(plantCommandPlugin);
+  if (code === 0) { passed++; console.log("  ✓ command-hook fixture passes untouched"); }
+  else { failures.push("command-hook fixture FAILS validation before any mutation"); console.log(`  ✗ fixture fails\n${out}`); }
 }
 
 console.log("\n1. Bugs that actually shipped");
@@ -169,7 +203,7 @@ expectCaught(
   "a recipe.json left behind as a second source of hook config",
   "second source of hook config",
   (dir) => {
-    writeFileSync(join(dir, "plugins", "studiomeyer-geo", "hooks", "recipe.json"), "{}");
+    writeFileSync(join(dir, "plugins", "studiomeyer-crm", "hooks", "recipe.json"), "{}");
   },
 );
 
@@ -199,17 +233,18 @@ expectCaught(
   "an mcp_tool hook in a plugin with no declared tool schemas",
   "no hooks/tools.json",
   (dir) => {
-    // Crew ships one command hook and no tools.json. Adding an mcp_tool hook
-    // must not silently switch the argument rules off.
-    const h = readHooks(dir, "studiomeyer-crew");
+    // The fixture ships one command hook and no tools.json. Adding an
+    // mcp_tool hook must not silently switch the argument rules off.
+    plantCommandPlugin(dir);
+    const h = readHooks(dir, FIXTURE);
     h.hooks.UserPromptSubmit = [{ hooks: [{
       type: "mcp_tool",
-      server: "plugin:studiomeyer-crew:studiomeyer-crew",
-      tool: "crew_status",
+      server: `plugin:${FIXTURE}:${FIXTURE}`,
+      tool: "fixture_status",
       input: {},
       timeout: 10,
     }] }];
-    writeHooks(dir, "studiomeyer-crew", h);
+    writeHooks(dir, FIXTURE, h);
   },
 );
 
@@ -227,9 +262,10 @@ expectCaught(
   "a plugin script referenced by an absolute home path",
   "machine-specific path",
   (dir) => {
-    const h = readHooks(dir, "studiomeyer-crew");
-    h.hooks.SessionStart[0].hooks[0].command = "bash /home/me/.claude/hooks/crew-auto-persona.sh";
-    writeHooks(dir, "studiomeyer-crew", h);
+    plantCommandPlugin(dir);
+    const h = readHooks(dir, FIXTURE);
+    h.hooks.SessionStart[0].hooks[0].command = "bash /home/me/.claude/hooks/hint.sh";
+    writeHooks(dir, FIXTURE, h);
   },
 );
 
@@ -237,7 +273,8 @@ expectCaught(
   "a plugin script that lost its executable bit",
   "is not executable",
   (dir) => {
-    chmodSync(join(dir, "plugins", "studiomeyer-crew", "hooks", "crew-auto-persona.sh"), 0o644);
+    plantCommandPlugin(dir);
+    chmodSync(join(dir, "plugins", FIXTURE, "hooks", "hint.sh"), 0o644);
   },
 );
 
@@ -245,9 +282,10 @@ expectCaught(
   "a prompt hook on SessionStart, which accepts only command and mcp_tool",
   "accepts only command and mcp_tool",
   (dir) => {
-    const h = readHooks(dir, "studiomeyer-crew");
+    plantCommandPlugin(dir);
+    const h = readHooks(dir, FIXTURE);
     h.hooks.SessionStart[0].hooks.push({ type: "prompt", prompt: "hi", timeout: 10 });
-    writeHooks(dir, "studiomeyer-crew", h);
+    writeHooks(dir, FIXTURE, h);
   },
 );
 

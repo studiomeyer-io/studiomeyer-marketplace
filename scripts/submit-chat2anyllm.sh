@@ -44,7 +44,7 @@ if "studiomeyer-marketplace" in data:
     raise SystemExit(0)
 data["studiomeyer-marketplace"] = {
     "name": "studiomeyer-marketplace",
-    "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools), GEO (30 tools), Crew (13 personas) and the Academy (29 public tools). Memory tools depend on your profile and permissions. The Memory server and database run in Nuremberg, Germany.",
+    "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools) and the Academy (29 public tools). Memory tools depend on your profile and permissions. The Memory server and database run in Nuremberg, Germany.",
     "enabled": True,
     "type": "marketplace",
     "repoOwner": "studiomeyer-io",
@@ -56,11 +56,11 @@ print("added")
 PY
 
 git add "${FILE}"
-git -c user.name="StudioMeyer" -c user.email="hello@studiomeyer.io" commit -q -m "Add studiomeyer-marketplace (Memory, CRM, GEO, Crew, Academy)"
+git -c user.name="StudioMeyer" -c user.email="hello@studiomeyer.io" commit -q -m "Add studiomeyer-marketplace (Memory, CRM, Academy)"
 git push -u origin "${BRANCH}"
 
 gh pr create --repo "${UPSTREAM}" --base main --head "${MY_LOGIN}:${BRANCH}" \
-  --title "Add studiomeyer-marketplace (Memory, CRM, GEO, Crew, Academy)" \
+  --title "Add studiomeyer-marketplace (Memory, CRM, Academy)" \
   --body-file - <<'EOF'
 Adds the StudioMeyer marketplace to `plugin_repos.json`.
 
@@ -69,11 +69,9 @@ Adds the StudioMeyer marketplace to `plugin_repos.json`.
 **Contents:**
 - `studiomeyer-memory`: search your knowledge graph and recall earlier sessions. Memory tools depend on your profile and permissions.
 - `studiomeyer-crm`: 37 tools, MCP-native CRM with companies, deals, pipeline, Stripe sync
-- `studiomeyer-geo`: 30 tools, Generative Engine Optimization across 8 LLM platforms
-- `studiomeyer-crew`: 13 agent personas + 3 multi-persona workflows
 - `studiomeyer-academy`: 29 public tools in the npm CLI; personal access requires hosted OAuth. Open source, npm `mcp-academy`
 
-**Total:** 31 slash commands, 5 skills, 3 subagents and 5 hooks across 5 plugins. Hooks ship inside the plugins and load when one is enabled, so there is nothing to paste into settings.
+**Total:** 22 slash commands, 3 skills, 2 subagents and 4 hooks across 3 plugins. Hooks ship inside the plugins and load when one is enabled, so there is nothing to paste into settings.
 
 **Auth:** OAuth 2.1 + Magic Link (no passwords)
 **Memory hosting** at Hetzner in Nuremberg, Germany.

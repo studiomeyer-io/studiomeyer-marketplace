@@ -97,7 +97,7 @@ async function qoS(input) {
 if (!evaluator) { log(`Hook if condition "${rule}" cannot be evaluated for non-tool event ${event}`); return false; }
 ```
 
-`return false` drops the hook. The GEO plugin's only hook carried an `if` on `Stop`, so it
+`return false` drops the hook. The former GEO plugin's only hook carried an `if` on `Stop`, so it
 never ran. Its own README asked users to verify the filter with `claude --debug` because we
 were not sure it worked. Nobody ran the check.
 
@@ -140,8 +140,6 @@ required parameter, or a substitution aimed at a non-string field, all fail.
 | memory | `SessionEnd` | `nex_session_end` | one write, no arguments |
 | crm | `UserPromptSubmit` | `crm_search` | one read, your tenant |
 | academy | `PostToolUse` after `academy_progress_complete` | `academy_quiz` | one read, needs a key |
-| crew | `SessionStart` | local shell script | nothing, no server call |
-| geo | none | | |
 
 Memory and CRM send every prompt you type to their server, into your own tenant. That is
 the feature, and each plugin README says so at the top rather than in a footnote.
@@ -173,7 +171,7 @@ node tests/smoke.mjs            # the hosted endpoints answer
 node tests/verify-facts-live.mjs  # facts.json against the running servers
 ```
 
-The live check compares Memory prices, account limits and the MCP endpoint with the public service manifest. Memory tools depend on your profile and permissions. The same check reads the published counts for CRM, GEO and Crew and starts the Academy CLI to inspect its public tools.
+The live check compares Memory prices, account limits and the MCP endpoint with the public service manifest. Memory tools depend on your profile and permissions. The same check reads the published count for CRM and starts the Academy CLI to inspect its public tools.
 
 `selftest-hooks.mjs` is the one that matters. It copies the repository, plants each of the
 six faults above plus ten more of the same shape, and fails if the validator stays green. A

@@ -151,8 +151,6 @@ async function main() {
   const mcpizeUrls = {
     "studiomeyer-memory": "https://studiomeyer-memory.mcpize.run/health",
     "studiomeyer-crm": "https://studiomeyer-crm.mcpize.run/health",
-    "studiomeyer-geo": "https://studiomeyer-geo.mcpize.run/health",
-    "studiomeyer-crew": "https://studiomeyer-crew.mcpize.run/health",
   };
   for (const [name, url] of Object.entries(mcpizeUrls)) {
     try {

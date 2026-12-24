@@ -6,6 +6,14 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ## [Unreleased]
 
+### Removed
+
+- The `studiomeyer-geo` and `studiomeyer-crew` plugins. StudioMeyer retired both products
+  in December 2026 and no longer lists them. If you installed one of them, uninstall it
+  from the `/plugin` menu.
+- The hook self-test no longer borrows the Crew plugin as its command-hook example. It
+  plants its own fixture, so the command rules stay proven without a shipped script hook.
+
 ### Fixed
 
 - Measured Academy's current npm CLI over MCP stdio on 2026-11-15: **29 public tool
