@@ -81,36 +81,6 @@
       ],
       "liveVersion": "2.17.1"
     },
-    "geo": {
-      "toolCount": 30,
-      "measuredHow": "tools/list against geo.studiomeyer.io/mcp, authenticated",
-      "pricing": {
-        "free": "0",
-        "currency": "EUR"
-      },
-      "surfaces": [
-        ".claude-plugin/marketplace.json",
-        "plugins/studiomeyer-geo/.claude-plugin/plugin.json",
-        "README.md",
-        "ECOSYSTEM.md",
-        "docs/pricing.md"
-      ]
-    },
-    "crew": {
-      "personaCount": 13,
-      "measuredHow": "persona registry on crew.studiomeyer.io. The tool count moves between releases and is deliberately not pinned anywhere.",
-      "pricing": {
-        "free": "0",
-        "currency": "EUR"
-      },
-      "surfaces": [
-        ".claude-plugin/marketplace.json",
-        "plugins/studiomeyer-crew/.claude-plugin/plugin.json",
-        "README.md",
-        "ECOSYSTEM.md",
-        "docs/pricing.md"
-      ]
-    },
     "academy": {
       "toolCountPublic": 29,
       "measuredHow": "Measured 2026-11-15 with npx -y mcp-academy@latest (0.6.0), initialize and tools/list over stdio in an environment without credentials. The default CLI exposes 29 public tool names, including compatibility aliases. An explicitly invalid synthetic ACADEMY_API_KEY returns the identical public list and grants no personal access. Personal tools require hosted OAuth and depend on granted scopes; no authenticated total was measured or is claimed.",

@@ -39,4 +39,4 @@ Uninstalling the plugin drops the local token. Server-side, the refresh token ro
 
 ## Multiple plugins, one account
 
-Sign in to each hosted plugin separately. Memory and CRM have separate [subscriptions](./pricing.md). Crew is free and tenant-agnostic, no auth friction.
+Sign in to each hosted plugin separately. Memory and CRM have separate [subscriptions](./pricing.md).

@@ -41,7 +41,7 @@ Copy-Paste Content fuer manuelle Submissions wo CLI/API nicht erlaubt ist.
 ```json
 "studiomeyer-marketplace": {
   "name": "studiomeyer-marketplace",
-  "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools), GEO (30 tools), Crew (13 personas) and the Academy (29 public tools). Memory tools depend on your profile and permissions. The Memory server and database run in Nuremberg, Germany.",
+  "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools) and the Academy (29 public tools). Memory tools depend on your profile and permissions. The Memory server and database run in Nuremberg, Germany.",
   "enabled": true,
   "type": "marketplace",
   "repoOwner": "studiomeyer-io",
@@ -58,13 +58,13 @@ Copy-Paste Content fuer manuelle Submissions wo CLI/API nicht erlaubt ist.
 **Wichtig:** Es gibt KEINEN PR-Workflow. Muss im Browser gemacht werden.
 **Aktuelle Verzoegerung:** Issue #997 (shidoyu/scout, 2026-03-23) zeigt dass Reviews Wochen dauern koennen.
 
-### Submission-Content (Copy-Paste für jedes der 4 Plugins separat)
+### Submission-Content (Copy-Paste für jedes der 2 Plugins separat)
 
 Submit **jedes Plugin einzeln**. Anthropic's Form erwartet pro-Plugin Metadaten.
 
 ---
 
-### Plugin 1/4: studiomeyer-memory
+### Plugin 1/2: studiomeyer-memory
 
 - **Name:** `studiomeyer-memory`
 - **Display Name:** StudioMeyer Memory
@@ -84,7 +84,7 @@ Submit **jedes Plugin einzeln**. Anthropic's Form erwartet pro-Plugin Metadaten.
 
 ---
 
-### Plugin 2/4: studiomeyer-crm
+### Plugin 2/2: studiomeyer-crm
 
 - **Name:** `studiomeyer-crm`
 - **Display Name:** StudioMeyer CRM
@@ -101,49 +101,9 @@ Submit **jedes Plugin einzeln**. Anthropic's Form erwartet pro-Plugin Metadaten.
 - **Repository:** https://github.com/studiomeyer-io/studiomeyer-marketplace
 - **Author Email:** hello@studiomeyer.io
 
----
-
-### Plugin 3/4: studiomeyer-geo
-
-- **Name:** `studiomeyer-geo`
-- **Display Name:** StudioMeyer GEO
-- **Marketplace Source:** `studiomeyer-io/studiomeyer-marketplace`
-- **Category:** Marketing / SEO / AI Visibility
-- **Short Description (1 line):**
-  > Generative Engine Optimization across 8 LLM platforms. 30 tools, most of them without API keys. Free.
-- **Full Description:**
-  > StudioMeyer GEO measures and improves AI visibility across ChatGPT, Gemini, Perplexity, Claude, Grok, DeepSeek, Meta AI, and Microsoft Copilot. 30 tools including robots.txt audit, llms.txt validator, JSON-LD audit with schema generator, entity consistency scanner (detects fragmented brand names), content freshness checker, citation source analysis, 10-dimension content audit based on the KDD 2024 GEO paper, and simulated GEO scoring without any LLM API calls. Most tools work without any LLM API key, which keeps onboarding friction-free. OAuth 2.1 with Magic Link verification. Supabase EU Frankfurt (dedicated project). GEO is free in full: all 30 tools, no paid tier to buy today. The four tools that store history need a signed-in account rather than a payment.
-- **Plugin includes:** 4 slash commands (`/geo-check`, `/geo-robots`, `/geo-citations`, `/geo-discovery`), 1 skill (geo-optimization playbook with fix-tier prioritization and platform biases), 1 subagent (geo-auditor for deep audits with ranked fix lists and copy-paste schema generation), full MCP server with 30 tools plus 5 MCP prompts (`/geo_full_audit`, `/geo_quick_wins`, `/geo_before_launch`, `/geo_competitor_intel`, `/geo_track_over_time`).
-- **Authentication:** OAuth 2.1 + Magic Link
-- **License:** MIT
-- **Homepage:** https://geo.studiomeyer.io
-- **Repository:** https://github.com/studiomeyer-io/studiomeyer-marketplace
-- **Author Email:** hello@studiomeyer.io
-
----
-
-### Plugin 4/4: studiomeyer-crew
-
-- **Name:** `studiomeyer-crew`
-- **Display Name:** StudioMeyer Crew
-- **Marketplace Source:** `studiomeyer-io/studiomeyer-marketplace`
-- **Category:** Productivity / Agent Personas
-- **Short Description (1 line):**
-  > 13 expert agent personas: 8 standard roles (CEO, CFO, CMO, CTO, PM, Analyst, Creative, Support) plus 5 specialists, and 3 multi-persona workflows. Free.
-- **Full Description:**
-  > StudioMeyer Crew turns Claude into a specialist on demand. 13 built-in agent personas: 8 standard roles (CEO, CFO, CMO, CTO, PM, Research Analyst, Creative Director, Support Lead) plus 5 specialists (Data Scientist, DevRel, Legal Advisor, Sales Engineer, UX Researcher), each with domain frameworks (DORA, AARRR, RICE/ICE, SWOT, Porter's Five Forces), few-shot examples, anti-patterns, and cross-persona handoff instructions. 3 multi-persona workflows: strategy-review (CEO→CFO→CTO), content-pipeline (CMO→Analyst→Creative), product-launch (Analyst→PM→CEO→CMO→CTO). Memory Bridge auto-loads relevant context via `nex_search` when paired with StudioMeyer Memory. Custom personas can be created with `crew_create` and saved to `~/.mcp-crew/personas/`. Zero extra API cost: everything runs inside your Claude subscription. OAuth 2.1. Free forever.
-- **Plugin includes:** 5 slash commands (`/crew-activate`, `/crew-list`, `/crew-status`, `/crew-deactivate`, `/crew-workflow`), 1 skill (persona-usage decision tree with anti-patterns and Memory Bridge integration), full MCP server with 10 tools and 8 MCP prompts.
-- **Authentication:** OAuth 2.1 (free tier open)
-- **License:** MIT
-- **Homepage:** https://crew.studiomeyer.io
-- **Repository:** https://github.com/studiomeyer-io/studiomeyer-marketplace
-- **Author Email:** hello@studiomeyer.io
-
 ### Submission-Reihenfolge
-1. studiomeyer-crew (lowest risk, free tier)
-2. studiomeyer-geo (stable v2.0.3, 299 tests)
-3. studiomeyer-crm (stable v2.5.0, 245 tests)
-4. studiomeyer-memory (flagship product)
+1. studiomeyer-crm (stable v2.5.0, 245 tests)
+2. studiomeyer-memory (flagship product)
 
 Reviews dauern laut Issue #997 mehrere Wochen. Nicht blockieren.
 
@@ -161,7 +121,7 @@ Reviews dauern laut Issue #997 mehrere Wochen. Nicht blockieren.
 - **Category:** Agent Skills (oder neu: "Plugin Marketplaces" falls verfuegbar)
 - **Primary URL:** https://github.com/studiomeyer-io/studiomeyer-marketplace
 - **Author GitHub:** studiomeyer-io
-- **Short Description:** StudioMeyer MCP Suite: five Claude Code plugins (Memory, CRM, GEO, Crew, Academy). 31 slash commands, 5 skills, 3 subagents, and hooks that ship inside the plugins and need no setup. Memory supports Magic Link sign-in and offers a free plan.
+- **Short Description:** StudioMeyer MCP Suite: three Claude Code plugins (Memory, CRM, Academy). 22 slash commands, 3 skills, 2 subagents, and hooks that ship inside the plugins and need no setup. Memory supports Magic Link sign-in and offers a free plan.
 - **Installation instructions:**
   ```bash
   /plugin marketplace add studiomeyer-io/studiomeyer-marketplace
@@ -172,8 +132,8 @@ Reviews dauern laut Issue #997 mehrere Wochen. Nicht blockieren.
   /plugin uninstall studiomeyer-memory@studiomeyer
   /plugin marketplace remove studiomeyer
   ```
-- **Network requests:** Yes. The plugins are thin clients that connect to hosted MCP endpoints at `memory.studiomeyer.io`, `crm.studiomeyer.io`, `geo.studiomeyer.io`, `crew.studiomeyer.io`. All HTTPS, OAuth 2.1 with Magic Link verification.
-- **Differentiator:** The only hosted multi-tenant MCP suite with Knowledge Graph memory, CRM, GEO, and agent personas bundled as one installable marketplace. Most existing memory plugins (claude-mem, claude-code-buddy, memory-store-plugin, claude-memory-plugin, nowledge-mem) are local-first SQLite/file-based for solo use. Ours is production-grade hosted SaaS with OAuth, import from 5 platforms, contradiction detection, and cross-client support.
+- **Network requests:** Yes. The plugins are thin clients that connect to hosted MCP endpoints at `memory.studiomeyer.io` and `crm.studiomeyer.io`. All HTTPS, OAuth 2.1 with Magic Link verification.
+- **Differentiator:** The only hosted multi-tenant MCP suite with Knowledge Graph memory and CRM bundled as one installable marketplace. Most existing memory plugins (claude-mem, claude-code-buddy, memory-store-plugin, claude-memory-plugin, nowledge-mem) are local-first SQLite/file-based for solo use. Ours is production-grade hosted SaaS with OAuth, import from 5 platforms, contradiction detection, and cross-client support.
 - **Auto-update:** No. Users update with `/plugin marketplace update studiomeyer`.
 - **Elevated permissions:** No.
 - The plugin code is MIT-licensed. Memory uses OAuth, with primary hosting in Nuremberg, Germany.
@@ -186,23 +146,21 @@ Reviews dauern laut Issue #997 mehrere Wochen. Nicht blockieren.
 **Account:** u/studiomeyer_io
 **Best Tag:** "Launch" oder "Resources"
 **Titel-Optionen:**
-1. "Released: StudioMeyer Marketplace, 4 Claude Code plugins (Memory, CRM, GEO, Agent Personas)"
+1. "Released: StudioMeyer Marketplace, Claude Code plugins for Memory, CRM and the Academy"
 2. "Search the decisions behind a project with StudioMeyer Memory for Claude Code"
-3. "StudioMeyer Marketplace is live: five Claude Code plugins, and the hooks actually work"
+3. "StudioMeyer Marketplace is live: Claude Code plugins with hooks that actually work"
 
 **Body (draft):**
 
 ```
 Hey r/ClaudeAI,
 
-I just published a Claude Code marketplace with four plugins we've been running internally for months:
+I just published a Claude Code marketplace with two plugins we've been running internally for months:
 
 - **studiomeyer-memory:** search your knowledge graph and recall earlier sessions. Memory tools depend on your profile and permissions.
 - **studiomeyer-crm:** 37 tools, headless CRM for Claude Code (companies, deals, pipeline, Stripe sync, health scores)
-- **studiomeyer-geo:** 30 tools, Generative Engine Optimization across 8 LLM platforms (ChatGPT, Gemini, Perplexity, Claude, Grok, DeepSeek, Meta AI, Copilot), most of which work without any LLM API key
-- **studiomeyer-crew:** 13 expert personas (8 standard roles plus 5 specialists) (CEO, CFO, CMO, CTO, PM, Analyst, Creative, Support) + 3 multi-persona workflows, zero extra API cost
 
-Total: 31 slash commands, 5 skills, 3 subagents (memory-curator, lead-qualifier, geo-auditor) and five hooks that load with the plugins. CRM offers 37 tools, GEO 30 and the Academy CLI 29 public tools. Crew's count moves between releases and is deliberately not pinned.
+Total: 22 slash commands, 3 skills, 2 subagents (memory-curator, lead-qualifier) and four hooks that load with the plugins. CRM offers 37 tools and the Academy CLI 29 public tools.
 
 Install:
 /plugin marketplace add studiomeyer-io/studiomeyer-marketplace

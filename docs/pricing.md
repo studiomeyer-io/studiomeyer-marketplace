@@ -36,18 +36,6 @@ All 37 tools are available in every tier. Stripe checkout live for Pro and Team.
 
 All 18 tools are available across read, write and upload OAuth scopes. Start for free at `https://rag.studiomeyer.io/mcp` without a credit card.
 
-## GEO: geo.studiomeyer.io
-
-| Tier | Price | What you get |
-|---|---|---|
-| Free | EUR 0 | All 30 tools. No paid tier today: GEO is free in full. |
-
-Paid GEO tiers are planned but not bookable, so we do not list a price or a date for them. Managed monitoring and a full GEO service are available as a project, quoted individually.
-
-## Crew: crew.studiomeyer.io
-
-Free. All 13 personas (8 standard roles plus 5 specialists) and all 3 workflows. The tool count still moves between releases, so we do not pin it here. Zero extra API cost because personas run inside your own Claude subscription.
-
 ## Academy (studiomeyer.academy)
 
 Free, and there is nothing to buy. All 6 levels and the whole lesson tree are open without an account. The current npm CLI exposes 29 public tools, including compatibility aliases. A legacy Academy API key does not enable personal tools; those require hosted OAuth and depend on granted scopes. Of the 88 recipes, 58 are written and free to read. The other 30 are not on sale either: 25 are placeholders for phases 11 to 15 that still have to be written, and 5 stay internal on purpose. Nothing here sits behind a payment. An account only buys you saved progress, quizzes and certificates.
@@ -57,9 +45,6 @@ The MCP server behind it is open source (npm `mcp-academy`, MIT), so this one yo
 ## What a hook costs you
 
 Memory runs one search per prompt and closes the Memory session when Claude Code ends. CRM runs one search per prompt. These requests count toward the applicable quota.
-
-GEO ships no hooks, because `geo_check` in search mode costs 0.30 to 0.50 US dollars a run
-at the provider. A tool that spends money should not fire without you asking for it.
 
 ## How to upgrade
 

@@ -10,7 +10,7 @@
 ![License](https://img.shields.io/github/license/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=22c55e&label=license)
 ![Last commit](https://img.shields.io/github/last-commit/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=88c0d0&label=updated)
 ![GitHub stars](https://img.shields.io/github/stars/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=ffd700&logo=github&label=stars)
-<!-- /badges -->Six MCP plugins for Claude Code: Memory, CRM, RAG, GEO, Crew, Academy. One command installs the full suite. The hooks ship inside the plugins and work the moment you enable one, with nothing to paste into your settings. Magic Link authentication. Memory primary hosting in Hetzner Nuremberg.
+<!-- /badges -->Four MCP plugins for Claude Code: Memory, CRM, RAG, Academy. One command installs the full suite. The hooks ship inside the plugins and work the moment you enable one, with nothing to paste into your settings. Magic Link authentication. Memory primary hosting in Hetzner Nuremberg.
 
 For supported Claude chat and OpenAI plugin installations, use the separate
 [Memory chat package](./plugins/studiomeyer-memory-chat). Its four skills share
@@ -35,8 +35,6 @@ From a small studio in Palma de Mallorca.
 /plugin install studiomeyer-memory@studiomeyer
 /plugin install studiomeyer-crm@studiomeyer
 /plugin install studiomeyer-rag@studiomeyer
-/plugin install studiomeyer-geo@studiomeyer
-/plugin install studiomeyer-crew@studiomeyer
 /plugin install studiomeyer-academy@studiomeyer
 ```
 
@@ -49,8 +47,6 @@ Or install just what you need. Each plugin works standalone.
 | [studiomeyer-memory](./plugins/studiomeyer-memory) | By profile and permissions | Search past decisions, save project knowledge and resume sessions | Recall on each prompt and close the session at the end | Free EUR 0, Pro EUR 19, Team EUR 59 per month, Custom on request |
 | [studiomeyer-crm](./plugins/studiomeyer-crm) | 37 | Headless CRM: contacts, companies, deals, pipeline, follow-ups, Stripe sync, health scores | 1: look up the customer behind every prompt | Free / 9 EUR / 19 EUR |
 | [studiomeyer-rag](./plugins/studiomeyer-rag) | 18 | Document archive and citation-verified RAG: search text, PDFs and images with exact version and PDF page citations | none | Free / 9 EUR / 19 EUR |
-| [studiomeyer-geo](./plugins/studiomeyer-geo) | 30 | Generative Engine Optimization across 8 LLM platforms: discovery stack audits, schema generator, citation analysis | none, on purpose: an audit costs money, so it stays a command | Free |
-| [studiomeyer-crew](./plugins/studiomeyer-crew) | 13 personas | 8 standard roles (CEO, CFO, CMO, CTO, PM, Analyst, Creative, Support) plus 5 specialists and 3 multi-persona workflows | 1: suggests a persona from your working directory, local only | Free |
 | [studiomeyer-academy](./plugins/studiomeyer-academy) | 29 public | Memory-First AI Operator School: lessons, quizzes, recipes, knowledge graph, certificates, AI tutor. Open source npm: mcp-academy | 1 legacy quiz hook, inactive in the public CLI | Free |
 
 See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Existing subscriptions and lifetime licenses keep their terms. Each hosted plugin connects to its own service. Academy is available on npm.
@@ -94,8 +90,6 @@ Each plugin is a thin installer. The actual servers are hosted MCP endpoints on 
 
 - `https://memory.studiomeyer.io/mcp-base`
 - `https://crm.studiomeyer.io/mcp`
-- `https://geo.studiomeyer.io/mcp`
-- `https://crew.studiomeyer.io/mcp`
 
 Academy is the exception. It is the open source npm package `mcp-academy`, spawned over stdio through `npx`.
 
@@ -110,10 +104,10 @@ No passwords. No credit card for the free tier. Tokens rotate automatically.
 
 ## What you get
 
-- **Slash commands:** `/memory-search`, `/crm-dashboard`, `/geo-check`, `/crew-activate`, `/academy-lesson` and more.
-- **Skills:** domain playbooks (Memory workflow, import guide, CRM workflow, GEO optimization, persona usage) that Claude draws on automatically.
-- **Subagents:** specialized helpers (Memory Curator, Lead Qualifier, GEO Auditor) invoked for deeper tasks.
-- Memory tools depend on your profile and permissions. Use MCP `tools/list` to see what your connection offers. CRM has 37 tools and GEO has 30. The Academy CLI lists 29 public tools, including compatibility aliases. Personal access requires hosted OAuth and the appropriate permissions.
+- **Slash commands:** `/memory-search`, `/crm-dashboard`, `/academy-lesson` and more.
+- **Skills:** domain playbooks (Memory workflow, import guide, CRM workflow) that Claude draws on automatically.
+- **Subagents:** specialized helpers (Memory Curator, Lead Qualifier) invoked for deeper tasks.
+- Memory tools depend on your profile and permissions. Use MCP `tools/list` to see what your connection offers. CRM has 37 tools. The Academy CLI lists 29 public tools, including compatibility aliases. Personal access requires hosted OAuth and the appropriate permissions.
 
 See [docs/pricing.md](./docs/pricing.md) for tier details and [docs/magic-link-setup.md](./docs/magic-link-setup.md) for the auth flow.
 
@@ -122,7 +116,7 @@ See [docs/pricing.md](./docs/pricing.md) for tier details and [docs/magic-link-s
 You can. Plugins add three things on top:
 
 1. **Slash commands** that pre-frame Claude for common tasks, so you do not have to remember tool names.
-2. **Skills** that Claude loads automatically for relevant work: CRM flow, memory curation, GEO audit.
+2. **Skills** that Claude loads automatically for relevant work: CRM flow, memory curation.
 3. **Subagents** for multi-step jobs that would otherwise pollute your main context.
 
 The bare MCP URL gives you the tools. The plugin gives you the workflow around them.

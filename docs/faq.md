@@ -16,8 +16,6 @@ Not today. The hosted servers are closed source. If you want an on-premise or se
 
 - **Memory:** The memories you create, the knowledge graph entities you observe, the sessions you start. Tenant-scoped primary storage at Hetzner Nuremberg, Germany. Enabled AI features can send selected content to configured model providers; see the Memory plugin README and privacy policy.
 - **CRM:** Contacts, companies, deals, notes, interactions you write. All tenant-isolated.
-- **GEO:** Brands you track, check results, trend history. Only if you are signed in, because those four tools write to a database. Without an account nothing is persisted. This is not a paid feature: GEO has no paid tier today.
-- **Crew:** No per-user state. Persona activations are ephemeral in the session.
 - **Academy:** Nothing, unless you create an account. Then your progress, quiz results and certificates.
 
 See the current [privacy policy](https://studiomeyer.io/en/privacy) for processing, provider and retention details.
@@ -34,10 +32,8 @@ All clients on one Memory account share a default limit of 60 MCP requests per m
 
 - **Memory** if you want Claude to remember things across sessions.
 - **CRM** if you run sales or account management and want Claude to manage contacts and deals.
-- **GEO** if you care whether ChatGPT and Gemini mention your brand.
-- **Crew** if you want instant role-playing personas (CEO, CFO, CTO) without paying extra.
 
-All four are free to try. Start with whichever matches the problem you have today.
+Both are free to try. Start with whichever matches the problem you have today.
 
 ## I found a bug.
 

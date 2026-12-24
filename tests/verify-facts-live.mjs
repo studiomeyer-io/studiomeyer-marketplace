@@ -70,8 +70,6 @@ if (response === null) {
 
 const hosted = [
   ["crm", "https://crm.studiomeyer.io/llms.txt", "toolCount", "tools"],
-  ["geo", "https://geo.studiomeyer.io/llms.txt", "toolCount", "tools"],
-  ["crew", "https://crew.studiomeyer.io/llms.txt", "personaCount", "personas"],
 ];
 
 for (const [product, url, field, noun] of hosted) {
