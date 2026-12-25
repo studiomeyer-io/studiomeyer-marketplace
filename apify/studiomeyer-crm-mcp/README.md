@@ -6,12 +6,12 @@ Connect any MCP-compatible AI assistant (Claude, Cursor, Windsurf, or your own a
 
 ## Why use StudioMeyer CRM MCP?
 
-- **38 AI-native CRM tools** — manage contacts, companies, deals, pipeline stages, notes, tasks, follow-ups, and lead scoring directly from chat.
-- **No bloated dashboards** — talk to your CRM naturally from Claude, Cursor, or any MCP-compatible assistant.
-- **EU-hosted & GDPR-ready** — multi-tenant Postgres hosted in Nuremberg, Germany.
-- **Free tier included** — connect in seconds with your own API key.
+- **37 AI-native CRM tools**. Manage contacts, companies, deals, pipeline stages, notes, tasks, follow-ups, and lead scoring directly from chat.
+- **No bloated dashboards**. Talk to your CRM naturally from Claude, Cursor, or any MCP-compatible assistant.
+- **EU-hosted & GDPR-ready**. Multi-tenant Postgres hosted in Nuremberg, Germany.
+- **Free tier included**. Connect in seconds with your own API key.
 
-**Included tools:** 38 headless CRM tools (contacts, companies, deals, weighted pipeline, follow-ups, notes, lead scoring, and health checks).
+**Included tools:** 37 headless CRM tools (contacts, companies, deals, weighted pipeline, follow-ups, notes, lead scoring, and health checks).
 
 ## Quick Setup
 
@@ -60,7 +60,7 @@ If your MCP client always puts your Apify token in `Authorization`, pass your up
 
 ## Pricing & Privacy
 
-- **Free Apify Actor (Pay per usage, Single-tenant):** Runs in your own Apify account with zero markup from StudioMeyer — you only pay standard Apify compute.
+- **Free Apify Actor (Pay per usage, Single-tenant):** Runs in your own Apify account with zero markup from StudioMeyer. You only pay standard Apify compute.
 - **Your data stays yours:** This Actor is a stateless Streamable HTTP reverse proxy. Every request authenticates directly against the hosted multi-tenant service with **your own** credentials.
 
 ## Links

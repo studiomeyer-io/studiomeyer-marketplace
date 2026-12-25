@@ -1,14 +1,14 @@
 # StudioMeyer Ecosystem
 
-The Marketplace bundles all StudioMeyer MCP products as Claude Code plugins. Six plugins (plus the Memory chat package). Hooks ship inside the plugins and load when you enable one.
+The Marketplace bundles all StudioMeyer MCP products as Claude Code plugins. Four plugins (plus the Memory chat package). Hooks ship inside the plugins and load when you enable one.
 
 ## MCP Server Products
 
 | Product | Tools | Connect | Hooks | Pricing |
 |---------|-------|---------|-------|---------|
 | **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | By profile and permissions | https://memory.studiomeyer.io/mcp-base | 2 (UserPromptSubmit recall, SessionEnd close) | Free EUR 0, Pro EUR 19, Team EUR 59 per month, Custom on request |
-| **[CRM](https://github.com/studiomeyer-io/studiomeyer-crm)** | 37 | `crm.studiomeyer.io/mcp` | 1 (UserPromptSubmit lookup) | Free / 9 EUR / 19 EUR |
-| **[RAG](https://github.com/studiomeyer-io/studiomeyer-rag)** | 18 | `rag.studiomeyer.io/mcp` | none | Free / 9 EUR / 19 EUR |
+| **[CRM](https://github.com/studiomeyer-io/studiomeyer-crm)** | 37 | `https://crm.studiomeyer.io/mcp` | 1 (UserPromptSubmit lookup) | Free / 9 EUR / 19 EUR |
+| **[RAG](https://github.com/studiomeyer-io/studiomeyer-rag)** | 18 | `https://rag.studiomeyer.io/mcp` | none | Free / 9 EUR / 19 EUR |
 | **[Academy](https://github.com/studiomeyer-io/mcp-academy)** | 29 public | npm: `mcp-academy` (stdio) | 1 legacy quiz hook, inactive in the public CLI | Free |
 
 See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Existing subscriptions and lifetime licenses keep their terms.

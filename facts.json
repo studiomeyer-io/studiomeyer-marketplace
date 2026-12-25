@@ -13,9 +13,10 @@
   ],
   "products": {
     "memory": {
-      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest. Use tools/list on the authorized connection to see its tools.",
+      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest (admin catalog). Verify the public connector URL against its OAuth resource metadata. Use tools/list on the authorized connection to see its tools.",
       "pricingUrl": "https://studiomeyer.io/en/services/memory#pricing",
       "mcpUrl": "https://memory.studiomeyer.io/mcp-base",
+      "manifestAdminUrl": "https://memory.studiomeyer.io/mcp",
       "toolAccess": "profile_and_permissions",
       "pricing": {
         "free": "0",
@@ -61,7 +62,7 @@
         "SUBMISSIONS.md",
         "scripts/submit-chat2anyllm.sh"
       ],
-      "liveVersion": "3.74.7"
+      "liveVersion": "3.80.0"
     },
     "crm": {
       "toolCount": 37,
@@ -79,7 +80,7 @@
         "ECOSYSTEM.md",
         "docs/pricing.md"
       ],
-      "liveVersion": "2.17.1"
+      "liveVersion": "2.20.0"
     },
     "academy": {
       "toolCountPublic": 29,

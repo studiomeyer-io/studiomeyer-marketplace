@@ -6,10 +6,10 @@ Connect any MCP-compatible AI assistant (Claude, Cursor, Windsurf, or your own a
 
 ## Why use StudioMeyer Memory MCP?
 
-- **10 focused core Knowledge Graph tools** — remember facts, connect entities, search context, and supersede outdated knowledge cleanly.
-- **Works across every MCP client** — bring your own memory to Claude, Cursor, Windsurf, or custom AI agents.
-- **EU-hosted & GDPR-ready** — multi-tenant Postgres hosted in Nuremberg, Germany.
-- **Free tier included** — 5,000 API calls/day, no credit card required.
+- **10 focused core Knowledge Graph tools**. Remember facts, connect entities, search context, and supersede outdated knowledge cleanly.
+- **Works across every MCP client**. Bring your own memory to Claude, Cursor, Windsurf, or custom AI agents.
+- **EU-hosted & GDPR-ready**. Multi-tenant Postgres hosted in Nuremberg, Germany.
+- **Free tier included**. 5,000 API calls/day, no credit card required.
 
 **Included tools:** 10 core Knowledge Graph memory tools (entities, facts, relations, search, session context, and fact updates).
 
@@ -60,7 +60,7 @@ If your MCP client always puts your Apify token in `Authorization`, pass your up
 
 ## Pricing & Privacy
 
-- **Free Apify Actor (Pay per usage, Single-tenant):** Runs in your own Apify account with zero markup from StudioMeyer — you only pay standard Apify compute.
+- **Free Apify Actor (Pay per usage, Single-tenant):** Runs in your own Apify account with zero markup from StudioMeyer. You only pay standard Apify compute.
 - **Your data stays yours:** This Actor is a stateless Streamable HTTP reverse proxy. Every request authenticates directly against the hosted multi-tenant service with **your own** credentials.
 
 ## Links

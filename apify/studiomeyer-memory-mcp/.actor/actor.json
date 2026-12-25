@@ -3,7 +3,7 @@
   "actorSpecification": 1,
   "name": "studiomeyer-memory-mcp",
   "title": "StudioMeyer Memory MCP",
-  "description": "Persistent AI memory with a bi-temporal Knowledge Graph. Give Claude, Cursor, or any MCP client long-term memory across every chat — EU-hosted, free tier included.",
+  "description": "Persistent AI memory with a bi-temporal Knowledge Graph. Give Claude, Cursor, or any MCP client long-term memory across every chat (EU-hosted, free tier included).",
   "version": "0.1",
   "buildTag": "latest",
   "usesStandbyMode": true,

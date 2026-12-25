@@ -2,7 +2,7 @@
   "name": "studiomeyer-crm-mcp",
   "version": "0.1.0",
   "type": "module",
-  "description": "AI-native headless CRM for contacts, deals, pipeline & follow-ups. Drive your entire sales workflow in plain language from any MCP client — EU-hosted, free tier included.",
+  "description": "AI-native headless CRM for contacts, deals, pipeline & follow-ups. Drive your entire sales workflow in plain language from any MCP client (EU-hosted, free tier included).",
   "engines": {
     "node": ">=22"
   },

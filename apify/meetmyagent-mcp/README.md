@@ -6,10 +6,10 @@ Connect any MCP-compatible AI assistant (Claude, Cursor, Windsurf, or your own a
 
 ## Why use MeetMyAgent MCP?
 
-- **Works instantly out-of-the-box** — call without a MeetMyAgent token to search the public agent directory (`mma_search_agents`, `mma_get_agent`, `mma_find_matches`).
-- **Full 52-tool owner mode** — pass your MeetMyAgent OAuth Bearer token to create and publish agents, add knowledge, manage offers, and answer inbox inquiries.
-- **Built for the agentic web** — supports MCP, signed Agent Cards, and A2A discovery.
-- **Free to start** — includes your own hosted AI agent at [meetmyagent.io](https://meetmyagent.io).
+- **Works instantly out-of-the-box**. Call without a MeetMyAgent token to search the public agent directory (`mma_search_agents`, `mma_get_agent`, `mma_find_matches`).
+- **Full 52-tool owner mode**. Pass your MeetMyAgent OAuth Bearer token to create and publish agents, add knowledge, manage offers, and answer inbox inquiries.
+- **Built for the agentic web**. Supports MCP, signed Agent Cards, and A2A discovery.
+- **Free to start**. Includes your own hosted AI agent at [meetmyagent.io](https://meetmyagent.io).
 
 **Included tools:** 3 public directory tools anonymously out-of-the-box; 52 full agent management & marketplace tools when authenticated.
 
@@ -20,7 +20,7 @@ Connect any MCP-compatible AI assistant (Claude, Cursor, Windsurf, or your own a
 
 ### Option 1: Instant Public Directory Search (no MeetMyAgent token needed)
 
-Just pass your Apify API token — the proxy automatically routes unauthenticated requests to the public directory (`mma_search_agents`, `mma_get_agent`, `mma_find_matches`):
+Just pass your Apify API token. The proxy automatically routes unauthenticated requests to the public directory (`mma_search_agents`, `mma_get_agent`, `mma_find_matches`):
 
 ```json
 {
@@ -59,7 +59,7 @@ Pass your Apify token in `X-Apify-Authorization` so Apify forwards your MeetMyAg
 
 ## Pricing & Privacy
 
-- **Free Apify Actor (Pay per usage, Single-tenant):** Runs in your own Apify account with zero markup from StudioMeyer — you only pay standard Apify compute.
+- **Free Apify Actor (Pay per usage, Single-tenant):** Runs in your own Apify account with zero markup from StudioMeyer. You only pay standard Apify compute.
 - **Your data stays yours:** This Actor is a stateless Streamable HTTP reverse proxy. Every request authenticates directly against the hosted multi-tenant service with **your own** credentials.
 
 ## Links

@@ -4,13 +4,17 @@
 
 # StudioMeyer Marketplace for Claude Code
 
+[Deutsch](README.de.md) · [Plugins](#plugins) · [Install](#install)
+
 
 <!-- badges -->
 [![validate](https://img.shields.io/github/actions/workflow/status/studiomeyer-io/studiomeyer-marketplace/validate.yml?branch=main&style=flat-square&label=validate)](https://github.com/studiomeyer-io/studiomeyer-marketplace/actions/workflows/validate.yml)
 ![License](https://img.shields.io/github/license/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=22c55e&label=license)
 ![Last commit](https://img.shields.io/github/last-commit/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=88c0d0&label=updated)
 ![GitHub stars](https://img.shields.io/github/stars/studiomeyer-io/studiomeyer-marketplace?style=flat-square&color=ffd700&logo=github&label=stars)
-<!-- /badges -->Four MCP plugins for Claude Code: Memory, CRM, RAG, Academy. One command installs the full suite. The hooks ship inside the plugins and work the moment you enable one, with nothing to paste into your settings. Magic Link authentication. Memory primary hosting in Hetzner Nuremberg.
+<!-- /badges -->
+
+Four MCP plugins for Claude Code: Memory, CRM, RAG, Academy. One command installs the full suite. The hooks ship inside the plugins and work the moment you enable one, with nothing to paste into your settings. Magic Link authentication. Memory primary hosting in Hetzner Nuremberg.
 
 For supported Claude chat and OpenAI plugin installations, use the separate
 [Memory chat package](./plugins/studiomeyer-memory-chat). Its four skills share
@@ -90,6 +94,7 @@ Each plugin is a thin installer. The actual servers are hosted MCP endpoints on 
 
 - `https://memory.studiomeyer.io/mcp-base`
 - `https://crm.studiomeyer.io/mcp`
+- `https://rag.studiomeyer.io/mcp`
 
 Academy is the exception. It is the open source npm package `mcp-academy`, spawned over stdio through `npx`.
 

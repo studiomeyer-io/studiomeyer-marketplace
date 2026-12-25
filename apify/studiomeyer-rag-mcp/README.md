@@ -6,10 +6,10 @@ Connect any MCP-compatible AI assistant (Claude, Cursor, Windsurf, or your own a
 
 ## Why use StudioMeyer RAG MCP?
 
-- **17 hybrid RAG tools** — upload PDFs, docs, and notes, then run semantic + keyword search with exact source and page citations.
-- **Zero guesswork** — pull verified excerpts or full document chunks straight into your AI's context.
-- **EU-hosted & GDPR-ready** — hosted in Germany with strict per-tenant isolation.
-- **Free tier included** — get started in minutes with your own API key.
+- **17 hybrid RAG tools**. Upload PDFs, docs, and notes, then run semantic + keyword search with exact source and page citations.
+- **Zero guesswork**. Pull verified excerpts or full document chunks straight into your AI's context.
+- **EU-hosted & GDPR-ready**. Hosted in Germany with strict per-tenant isolation.
+- **Free tier included**. Get started in minutes with your own API key.
 
 **Included tools:** 17 document & RAG tools (hybrid search, exact citation retrieval, uploads, collections, and document management).
 
@@ -60,7 +60,7 @@ If your MCP client always puts your Apify token in `Authorization`, pass your up
 
 ## Pricing & Privacy
 
-- **Free Apify Actor (Pay per usage, Single-tenant):** Runs in your own Apify account with zero markup from StudioMeyer — you only pay standard Apify compute.
+- **Free Apify Actor (Pay per usage, Single-tenant):** Runs in your own Apify account with zero markup from StudioMeyer. You only pay standard Apify compute.
 - **Your data stays yours:** This Actor is a stateless Streamable HTTP reverse proxy. Every request authenticates directly against the hosted multi-tenant service with **your own** credentials.
 
 ## Links

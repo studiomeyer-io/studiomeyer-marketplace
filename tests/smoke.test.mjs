@@ -29,7 +29,8 @@ test('PR raw manifest checks the immutable PR head instead of public main or mer
 test('Memory checks monthly prices and account quotas independently of tool count', () => {
   const { products: { memory } } = JSON.parse(readFileSync(new URL('../facts.json', import.meta.url), 'utf8'));
   const product = {
-    connection: { endpoint: 'https://memory.studiomeyer.io/mcp-base' },
+    defaultProfile: 'admin',
+    connection: { endpoint: 'https://memory.studiomeyer.io/mcp' },
     currency: 'EUR', billingInterval: 'month', burstLimit: { defaultRequestsPerMinute: 60 },
     plans: {
       free: { monthlyEur: 0, limits: { maxApiCallsPerDay: 5000, maxEntities: 100, maxObservations: 500, maxLearnings: 1000 } },
@@ -44,6 +45,8 @@ test('Memory checks monthly prices and account quotas independently of tool coun
     p => { p.plans.pro.limits.maxObservations = 20000; },
     p => { p.burstLimit.defaultRequestsPerMinute = 300; },
     p => { p.connection.endpoint += '-directory'; },
+    p => { p.connection.endpoint = memory.mcpUrl; },
+    p => { p.defaultProfile = 'kern'; },
   ]) {
     const changed = structuredClone(product);
     mutation(changed);

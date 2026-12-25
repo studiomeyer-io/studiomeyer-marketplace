@@ -62,9 +62,26 @@ if (response === null) {
 } else {
   try {
     checkMemoryManifest(memory, JSON.parse(response).product);
-    ok("Memory prices, limits and MCP endpoint match the public manifest");
+    ok("Memory prices, limits and admin catalog endpoint match the public manifest");
   } catch (error) {
     fail("Memory public manifest mismatch: " + error.message);
+  }
+}
+
+const resourceUrl = new URL("/.well-known/oauth-protected-resource" + new URL(memory.mcpUrl).pathname, memory.mcpUrl);
+const resource = await get(resourceUrl);
+if (resource === null) {
+  skip("Memory public connector OAuth metadata unreachable");
+} else {
+  try {
+    const metadata = JSON.parse(resource);
+    if (metadata.resource !== memory.mcpUrl) {
+      fail("Memory public connector OAuth resource does not match facts.json");
+    } else {
+      ok("Memory public connector URL matches OAuth resource metadata");
+    }
+  } catch (error) {
+    fail("Memory public connector metadata invalid: " + error.message);
   }
 }
 

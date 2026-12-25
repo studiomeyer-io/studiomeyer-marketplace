@@ -2,7 +2,7 @@
   "name": "studiomeyer-memory-mcp",
   "version": "0.1.0",
   "type": "module",
-  "description": "Persistent AI memory with a bi-temporal Knowledge Graph. Give Claude, Cursor, or any MCP client long-term memory across every chat — EU-hosted, free tier included.",
+  "description": "Persistent AI memory with a bi-temporal Knowledge Graph. Give Claude, Cursor, or any MCP client long-term memory across every chat (EU-hosted, free tier included).",
   "engines": {
     "node": ">=22"
   },
