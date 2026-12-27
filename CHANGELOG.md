@@ -13,7 +13,7 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ### Changed
 
-- The Memory chat package now carries the five skills that work on every plan, copied from
+- The Memory chat package now carries the five skills that are part of every plan, copied from
   Memory 3.83.2. The skill for recording a project status has a new, English name:
   `memory-record-status`. The sync script stops when the server adds a skill that nobody has
   assigned to a plan yet.
