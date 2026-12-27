@@ -86,7 +86,7 @@ Every write is recorded in the `CrmAuditLog` with who, what, when. Use `crm_audi
 
 ## Event system
 
-When a deal moves to another stage, or is marked won or lost, the CRM sends that event to the webhook URL and the Telegram chat the account owner set up with `crm_connect`. Nothing is sent if neither is configured. Overdue follow-ups, hot leads and falling health scores are not pushed. `crm_attention` shows them.
+When a deal moves to another stage, or is marked won or lost, the CRM sends that event to the webhook URL and the Telegram chat the account owner set up with `crm_connect`. Nothing is sent if neither is configured. Overdue follow-ups, hot leads and falling health scores are not pushed. `crm_attention` shows overdue follow-ups and hot leads, `crm_dashboard` shows health scores.
 
 ## Deleting and access
 
