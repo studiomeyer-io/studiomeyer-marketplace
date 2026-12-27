@@ -5,7 +5,7 @@ description: Use when the user is working with StudioMeyer CRM and you need to p
 
 # StudioMeyer CRM Workflow
 
-The CRM has 33 tools. This skill is the map.
+The CRM has 37 tools. This skill is the map.
 
 ## The core flow
 
@@ -86,4 +86,10 @@ Every write is recorded in the `CrmAuditLog` with who, what, when. Use `crm_audi
 
 ## Event system
 
-Deal stage changes, won/lost events, and hot leads fire webhooks + Telegram notifications automatically. The user does not need to poll. The CRM pushes when something matters. Do not try to rebuild this with polling.
+When a deal moves to another stage, or is marked won or lost, the CRM sends that event to the webhook URL and the Telegram chat the account owner set up with `crm_connect`. Nothing is sent if neither is configured. Overdue follow-ups, hot leads and falling health scores are not pushed. `crm_attention` shows them.
+
+## Deleting and access
+
+- Before any delete, call the delete tool with `dryRun: true`, show the user what would be removed or unlinked, and delete only after they confirm. `crm_company_delete` also removes the company's contacts, deals, notes, interactions, follow-ups, revenue entries and saved searches.
+- `crm_gdpr` with `action: "erase"` erases a whole company account. Preview it with `dryRun: true` first.
+- To remove stored integration keys, use `crm_connect` with `action: "disconnect"`, then check `action: "status"`.

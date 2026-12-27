@@ -3,7 +3,7 @@
   "name": "studiomeyer-crm",
   "displayName": "StudioMeyer CRM",
   "version": "1.2.0",
-  "description": "Nobody likes clicking through ten CRM tabs after a call. StudioMeyer CRM gives your AI 37 MCP tools to manage companies, contacts, deals, follow-ups, pipeline forecasts, and Stripe sync straight from chat. Drop in a note, import from HubSpot or Pipedrive, or ask who needs a follow-up today. Your AI handles the busywork while your data stays safe on dedicated PostgreSQL in Germany (EU). Connect via OAuth and start free, no credit card required.",
+  "description": "StudioMeyer CRM lets your AI manage companies, contacts, deals, leads and follow-ups from chat, with 37 tools on a hosted server in Germany. Delete tools show with dryRun what they would remove before they delete anything. crm_gdpr exports the data of one person or a company account and can erase a company account after a preview. If you set up a webhook or Telegram, deal stage changes send a notification there. crm_connect stores integration keys through a one-time browser link, and disconnect removes them. The CRM sends no emails to your customers and starts no payments.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",

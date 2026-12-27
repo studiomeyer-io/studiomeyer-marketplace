@@ -6,6 +6,13 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ## [Unreleased]
 
+### Changed
+
+- The CRM plugin says what deletes, sends or changes access: what each delete tool removes or
+  keeps and how `dryRun` previews it, when the CRM notifies a webhook or Telegram, and how
+  `crm_connect` stores and removes integration keys. The README lists all 37 tools, the skill
+  no longer says 33 and names the events the CRM really sends.
+
 ### Removed
 
 - The `studiomeyer-geo` and `studiomeyer-crew` plugins. StudioMeyer retired both products
