@@ -6,8 +6,17 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ## [Unreleased]
 
+### Added
+
+- Memory chat package 0.4.0 has two new skills: `memory-onboarding` leads from a fresh
+  connection to a first knowledge graph, `answer-from-memory` answers from stored facts.
+
 ### Changed
 
+- The Memory chat package now carries the five skills that work on every plan, copied from
+  Memory 3.83.2. The skill for recording a project status has a new, English name:
+  `memory-record-status`. The sync script stops when the server adds a skill that nobody has
+  assigned to a plan yet.
 - The CRM plugin says what deletes, sends or changes access: what each delete tool removes or
   keeps and how `dryRun` previews it, when the CRM notifies a webhook or Telegram, and how
   `crm_connect` stores and removes integration keys. The README lists all 37 tools, the skill
@@ -16,6 +25,8 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ### Removed
 
+- `memory-hygiene` from the Memory chat package. It has grown into the curator skill of the Pro
+  and Team plans, and the server provides it to those accounts.
 - The `studiomeyer-geo` and `studiomeyer-crew` plugins. StudioMeyer retired both products
   in December 2026 and no longer lists them. If you installed one of them, uninstall it
   from the `/plugin` menu.

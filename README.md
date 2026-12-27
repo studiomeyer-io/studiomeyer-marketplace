@@ -17,7 +17,7 @@
 Four MCP plugins for Claude Code: Memory, CRM, RAG, Academy. One command installs the full suite. The hooks ship inside the plugins and work the moment you enable one, with nothing to paste into your settings. Magic Link authentication. Memory primary hosting in Hetzner Nuremberg.
 
 For supported Claude chat and OpenAI plugin installations, use the separate
-[Memory chat package](./plugins/studiomeyer-memory-chat). Its four skills share
+[Memory chat package](./plugins/studiomeyer-memory-chat). Its five skills share
 the MCP server's canonical source. A direct MCP connection does not install
 those skills, and directory publication remains a separate review step.
 

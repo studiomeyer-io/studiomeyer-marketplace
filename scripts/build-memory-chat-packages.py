@@ -14,10 +14,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / 'plugins' / 'studiomeyer-memory-chat'
 COMMON = [
     'LICENSE', 'README.md', 'assets/icon.png', 'skills-source.json',
+    'skills/memory-onboarding/SKILL.md',
     'skills/use-studiomeyer-memory/SKILL.md',
     'skills/memory-context-start/SKILL.md',
-    'skills/memory-lagestand/SKILL.md',
-    'skills/memory-hygiene/SKILL.md',
+    'skills/answer-from-memory/SKILL.md',
+    'skills/memory-record-status/SKILL.md',
 ]
 FILES = {
     'claude': ['.claude-plugin/plugin.json', '.mcp.json', *COMMON],
@@ -179,7 +180,7 @@ def selftest(content, kind):
     for label, mutation in [
         ('unexpected-file', lambda c: c.update({'unexpected.env': b'test'})),
         ('skill-name', lambda c: c.update({'skills/use-studiomeyer-memory/SKILL.md': c['skills/use-studiomeyer-memory/SKILL.md'].replace(b'name: use-studiomeyer-memory', b'name: different-skill')})),
-        ('skill-content-drift', lambda c: c.update({'skills/memory-hygiene/SKILL.md': c['skills/memory-hygiene/SKILL.md'] + b'\nChanged after approval.\n'})),
+        ('skill-content-drift', lambda c: c.update({'skills/memory-record-status/SKILL.md': c['skills/memory-record-status/SKILL.md'] + b'\nChanged after approval.\n'})),
         ('uncommitted-source', lambda c: c.update({'skills-source.json': json.dumps({**json.loads(c['skills-source.json']), 'sourceDirty': True}).encode()})),
         ('private-key', lambda c: c.update({'README.md': b'-----BEGIN PRIVATE KEY-----'})),
         ('duplicate-secret-field', lambda c: c.update({('mcp.json' if kind == 'openai' else '.mcp.json'): b'{"access_token":"synthetic-test-only"}'})),
@@ -199,7 +200,7 @@ def canonical_selftest(content, source_root):
         changed = dict(content)
         metadata = json.loads(changed['skills-source.json'])
         if label == 'coordinated-tampering':
-            name = 'skills/memory-hygiene/SKILL.md'
+            name = 'skills/memory-record-status/SKILL.md'
             changed[name] += b'\nUnreviewed synthetic mutation.\n'
             metadata['files'][name] = {'sha256': hashlib.sha256(changed[name]).hexdigest(), 'size': len(changed[name])}
         elif label == 'wrong-version':

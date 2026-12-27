@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the four reviewed Memory skills from the server release; check byte parity."""
+"""Copy the Memory skills of every plan from the server release; check byte parity."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'plugins/studiomeyer-memory-chat'
-NAMES = ('use-studiomeyer-memory', 'memory-context-start', 'memory-lagestand', 'memory-hygiene')
+NAMES = ('memory-onboarding', 'use-studiomeyer-memory', 'memory-context-start', 'answer-from-memory', 'memory-record-status')
+# Pro and Team only (MIN_PLAN in the server's skill-catalog.ts). The server hides their
+# text from Free accounts, so it must not reach this public repository.
+PAID = ('memory-knowledge-graph', 'memory-hygiene')
 
 
 def git(source, *args):
@@ -23,6 +26,8 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     source = args.source_root.resolve()
+    if {path.name for path in (source / 'skills').iterdir()} != {*NAMES, *PAID}:
+        raise ValueError('Server skill list changed: add each new skill to NAMES or PAID')
     content = {}
     for name in NAMES:
         path = source / 'skills' / name / 'SKILL.md'
@@ -62,7 +67,7 @@ def main():
         path = DEST / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
-    print('Synchronized four Memory skills; sourceDirty=' + str(metadata['sourceDirty']))
+    print(f'Synchronized {len(NAMES)} Memory skills; sourceDirty=' + str(metadata['sourceDirty']))
 
 
 if __name__ == '__main__':
