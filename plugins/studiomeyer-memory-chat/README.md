@@ -16,7 +16,7 @@ See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new su
 
 Install the plugin, connect its `studiomeyer-memory` MCP server, and sign in through the browser. A connector connection and a skill-plugin installation are separate operations. Claude loads an installed skill when it considers the task relevant; the plugin cannot guarantee a server call at the beginning of every chat. A standing instruction can establish a start-of-work workflow. The separate `studiomeyer-memory` plugin in this marketplace includes Claude Code hooks; those hooks do not run in Claude chat.
 
-The four skills cover tool choice (`use-studiomeyer-memory`), session briefings (`memory-context-start`), durable project status (`memory-lagestand`), and scoped cleanup (`memory-hygiene`). They preserve existing authorization and a current opt-out. Their canonical source is the `skills/` directory in [mcp-nex](https://github.com/madetocreate/mcp-nex); this plugin carries the release's copy.
+The five skills cover the first setup (`memory-onboarding`), tool choice (`use-studiomeyer-memory`), session briefings (`memory-context-start`), answers from stored facts (`answer-from-memory`), and durable project status (`memory-record-status`). They are part of every plan and preserve existing authorization and a current opt-out. Two more skills, for building and curating the knowledge graph, belong to the Pro and Team plans. The server provides them to those accounts and this package does not contain them. Their canonical source is the `skills/` directory in [mcp-nex](https://github.com/madetocreate/mcp-nex); this plugin carries the release's copy.
 
 ## Use in OpenAI clients
 
@@ -26,7 +26,7 @@ OpenAI's [MCP skill import](https://developers.openai.com/plugins/build/mcp-serv
 
 ## Data and changes
 
-The full server can create and update knowledge, import a user-supplied conversation export, merge entities, archive entries, and delete selected data. These actions follow the user's request or an agreed workflow. Some maintenance tools have write effects even when their names sound like a scan: `nex_deduplicate` can automatically merge high-confidence matches. The hygiene skill uses supported reads with `readOnly: true` and, where exposed, `trackUsage: false` instead. These controls prevent Memory writes and session bookkeeping, not service metering or configured provider processing.
+The full server can create and update knowledge, import a user-supplied conversation export, merge entities, archive entries, and delete selected data. These actions follow the user's request or an agreed workflow. Some maintenance tools have write effects even when their names sound like a scan: `nex_deduplicate` can automatically merge high-confidence matches. For a preview, the skills use supported reads with `readOnly: true` and, where exposed, `trackUsage: false` instead. These controls prevent Memory writes and session bookkeeping, not service metering or configured provider processing.
 
 Clients should pass a stable `conversationId` on every call that exposes it, with a distinct ID for each conversation. A project or agent label does not isolate conversations. If an imported connector schema lacks these fields, the skills disclose the limitation instead of sending unsupported arguments or promising isolation and write-free previews. Refreshing a server deployment does not prove that a client has refreshed its tool definitions.
 

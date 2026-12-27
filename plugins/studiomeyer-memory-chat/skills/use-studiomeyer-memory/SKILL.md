@@ -15,6 +15,7 @@ Follow the client's available tool schema. If `conversationId` is missing, do no
 
 ## Choose the operation
 
+- A narrow connection lists ten tools. There `nex_recall` and `nex_entity_search` are operations of `nex_search`, `nex_learn_update` of `nex_learn` and `nex_flush` of `nex_session_end`: name the `operation` and put its arguments into `params`.
 - Use `nex_recall` for compact recall; use `nex_search` for project, type, tag, or date filters. A limited result set is not a complete inventory.
 - Use `nex_entity_search` with `entityType` for an optional type filter, then `nex_entity_open` with `name` or `names`. Inspect history when the user asks what changed.
 - Use `nex_learn` for a durable fact or lesson. Identical learning content may be skipped; similar but different content is preserved. Correct a known learning with `nex_learn_update` and its exact `id`, then check the result.

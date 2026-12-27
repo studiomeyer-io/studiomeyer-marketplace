@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "studiomeyer-memory-full",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Connect your StudioMeyer Memory account with OAuth. Search past decisions, resume sessions and review your knowledge graph. Available tools depend on your profile and permissions.",
   "author": {
     "name": "StudioMeyer",
@@ -100,7 +100,7 @@
         "demo_recording_url": "https://studiomeyer.io/videos/studiomeyer-memory-full-review-20261014.mp4"
       },
       "publication": {
-        "release_notes": "Version 0.3.0 shares four reviewed skill sources with the Memory MCP server. Guidance covers conversation isolation, write-free previews, explicit corrections and authorized workflows. Updated tool schemas require a connector rescan; skill changes require a new plugin version."
+        "release_notes": "Version 0.4.0 shares five reviewed skill sources with the Memory MCP server. New are a guided first setup and a skill for answering from stored facts. The skill for recording a project status is now called memory-record-status. The cleanup skill is no longer part of the package, the server provides it on paid plans. Updated tool schemas require a connector rescan; skill changes require a new plugin version."
       }
     }
   }
