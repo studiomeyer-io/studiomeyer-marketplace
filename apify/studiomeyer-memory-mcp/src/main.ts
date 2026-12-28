@@ -179,7 +179,7 @@ async function main(): Promise<void> {
     }
 
     const port =
-        Actor.config.get('containerPort') ||
+        Actor.configuration.containerPort ||
         Number(process.env.ACTOR_WEB_SERVER_PORT || process.env.ACTOR_STANDBY_PORT || 3000);
 
     const server = http.createServer((req, res) => {
