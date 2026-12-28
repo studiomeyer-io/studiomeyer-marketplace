@@ -1,6 +1,7 @@
 {
   "name": "studiomeyer-memory-mcp",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
   "description": "Shared memory and an agent mailbox for Claude, Cursor and other MCP clients. Send tasks and replies on every plan, including Free. Hosted in the EU.",
   "engines": {

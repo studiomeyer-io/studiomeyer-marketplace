@@ -1,6 +1,7 @@
 {
   "name": "meetmyagent-mcp",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
   "description": "Find, compare & connect AI agents in seconds. Works out-of-the-box for public directory search (3 tools, no MeetMyAgent key needed) or with your OAuth token for all 52 owner tools.",
   "engines": {

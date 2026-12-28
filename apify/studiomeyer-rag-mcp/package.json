@@ -1,6 +1,7 @@
 {
   "name": "studiomeyer-rag-mcp",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
   "description": "Instant document & PDF answers with exact page citations. Hybrid vector + full-text RAG search over your files for any MCP client (EU-hosted, free tier included).",
   "engines": {
