@@ -72,10 +72,10 @@ for (const [product, spec] of Object.entries(facts.products)) {
 // Check Memory in its own section. CRM still lists its own monthly rates.
 const memory = facts.products.memory;
 const prices = memory.pricing;
-const tiers = ["free", "pro", "team"];
+const tiers = ["free", "pro", "max"];
 const read = file => readFileSync(join(ROOT, file), "utf8");
 const check = (condition, name) => condition ? ok(name) : fail(name);
-const number = n => n === -1 ? "Unlimited" : n.toLocaleString("en-US");
+const number = n => n === null ? "[See plans](" + memory.pricingUrl + ")" : n === -1 ? "Unlimited" : n.toLocaleString("en-US");
 const market = JSON.parse(read(".claude-plugin/marketplace.json"));
 const plugin = name => market.plugins.find(entry => entry.name === name).description;
 
@@ -90,33 +90,53 @@ for (const path of memory.surfaces) {
     : path.startsWith("plugins/") ? text
     : text.split("\n").filter(line => /memory/i.test(line)).map(line => line.split(" CRM offers ")[0]).join("\n");
   const retired = /\b(?:Pro\s*(?:[|:] *)?(?:EUR\s*|€\s*)?9|Team\s*(?:[|:] *)?(?:EUR\s*|€\s*)?19)\b|Free\s*\/\s*9(?:\s*EUR)?\s*\/\s*19\b/i;
-  check(!retired.test(scoped), path + " has no retired Memory price");
+  const retiredTeam = /\bTeam\s*(?:[|:] *)?(?:EUR\s*|€\s*)?59\b|(?:EUR\s*|€\s*)59\b[^\n]{0,20}\bTeam\b|Free\s*\/\s*(?:EUR\s*)?19\s*\/\s*(?:EUR\s*)?59\b/i;
+  check(!retired.test(scoped) && !retiredTeam.test(scoped), path + " has no retired Memory price");
   check(/profile and permissions/i.test(text) && !/\b56\b/.test(text), path + " explains Memory tool access");
 }
+const annualPrice = (p, id) => p.currency + " " + p.annual[id].perMonth + " (" + p.currency + " " + number(Number(p.annual[id].perYear)) + "/year)";
+const paidPrice = (p, id, label) => label + " " + p.currency + " " + p[id] + "/month, or " +
+  p.currency + " " + p.annual[id].perMonth + "/month billed annually (" + p.currency + " " +
+  number(Number(p.annual[id].perYear)) + "/year)";
+
+check(prices.team === "on request" && prices.custom === "on request" &&
+  ["pro", "max"].every(id => Number(prices.annual[id].perYear) === 12 * Number(prices.annual[id].perMonth)),
+  "Memory annual totals are consistent and Team and Custom are on request");
+
 for (const file of ["README.md", "ECOSYSTEM.md"]) {
   const lines = read(file).split("\n");
   for (const key of ["memory", "crm"]) {
     const row = lines.find(line => line.startsWith("|") && line.includes("studiomeyer-" + key + ")"));
     const p = facts.products[key].pricing;
-    const price = key === "memory"
-      ? "Free EUR " + p.free + ", Pro EUR " + p.pro + ", Team EUR " + p.team + " per month, Custom " + p.custom
-      : "Free / " + p.pro + " EUR / " + p.team + " EUR";
+    let price;
+    if (file === "README.md") {
+      price = key === "memory"
+        ? "Free, Pro, Max; Team and Custom " + p.custom + ". [Details](" + memory.pricingUrl + ")"
+        : "[Pricing](https://studiomeyer.io/en/services/crm#pricing)";
+    } else {
+      price = key === "memory"
+        ? "Free " + p.currency + " " + p.free + "; " + paidPrice(p, "pro", "Pro") + "; " + paidPrice(p, "max", "Max") + "; Team and Custom " + p.custom
+        : "Free / " + p.pro + " EUR / " + p.team + " EUR";
+    }
     check(row?.split("|").at(-2).trim() === price, file + " has the correct " + key + " rates");
   }
 }
 for (const file of ["docs/pricing.md", "plugins/studiomeyer-memory/README.md"]) {
   const section = read(file).split(/^## (?:Memory|Pricing)$/m).at(-1).split(/^## /m)[0];
-  const rows = section.split("\n").filter(line => /^\| (Free|Pro|Team) \|/.test(line));
+  const rows = section.split("\n").filter(line => /^\| (Free|Pro|Max|Team|Custom) \|/.test(line));
   check(rows.length === tiers.length, file + " shows one row per plan");
+  check(section.includes("| Plan | Monthly billing (per month) | Annual billing (per month) | Calls per day | Entities | Active facts | Learnings |"),
+    file + " distinguishes monthly and annual billing");
   for (const [i, id] of tiers.entries()) {
     const limits = memory.limits[id];
     const label = id[0].toUpperCase() + id.slice(1);
-    const cells = [label, prices.currency + " " + prices[id], ...[
+    const annual = id === "free" ? prices.currency + " " + prices.free : annualPrice(prices, id);
+    const cells = [label, prices.currency + " " + prices[id], annual, ...[
       limits.maxApiCallsPerDay, limits.maxEntities, limits.maxObservations, limits.maxLearnings
     ].map(number)];
     check(rows[i] === "| " + cells.join(" | ") + " |", file + " matches " + label + " price and limits");
   }
-  check(section.includes("Custom " + prices.custom) && section.includes(memory.defaultRequestsPerMinute + " MCP requests per minute")
+  check(section.includes("Team and Custom " + prices.custom) && section.includes(memory.defaultRequestsPerMinute + " MCP requests per minute")
     && !/\d+ API keys?/i.test(section), file + " matches Memory account limits");
 }
 for (const file of ["README.md", "ECOSYSTEM.md", "docs/pricing.md", "plugins/studiomeyer-memory/README.md", "plugins/studiomeyer-memory-chat/README.md"]) {
@@ -124,16 +144,22 @@ for (const file of ["README.md", "ECOSYSTEM.md", "docs/pricing.md", "plugins/stu
   check(text.includes(memory.pricingUrl) && text.includes(memory.mcpUrl) && text.includes("Existing subscriptions and lifetime licenses keep their terms"),
     file + " links the offer and endpoint and protects existing plans");
 }
+// Prices belong in pricing fields; descriptions name the plans without prices.
+const hasMoney = text => /(?:€|\$|EUR\s*|USD\s*)\d|\d[\d.,]*\s*(?:€|EUR\b|USD\b|euros?\b|dollars\b)/i.test(text);
 for (const [name, text] of [
   ["marketplace", market.description],
   ["Memory entry", plugin("studiomeyer-memory")],
   ["Memory manifest", JSON.parse(read("plugins/studiomeyer-memory/.claude-plugin/plugin.json")).description],
+  ["Memory generic manifest", JSON.parse(read("plugins/studiomeyer-memory/plugin.json")).description],
   ["submission", read("SUBMISSIONS.md").split("### Plugin 2/")[0]],
 ]) {
-  const expected = "New Memory subscriptions cost EUR " + prices.free + " for Free, EUR " + prices.pro +
-    " for Pro and EUR " + prices.team + " for Team per month. Custom " + prices.custom + ".";
-  check(text.includes(expected) && text.includes("Existing subscriptions and lifetime licenses keep their terms"),
-    name + " states the Memory subscription terms");
+  const plans = /(?:Memory plans|Plans): Free, Pro and Max\. Team and Custom on request\./i;
+  check(plans.test(text) && !hasMoney(text), name + " states the Memory plans without prices");
+}
+check(read("SUBMISSIONS.md").split("### Plugin 2/")[0].includes("Existing subscriptions and lifetime licenses keep their terms"),
+  "submission protects existing subscriptions");
+for (const file of ["plugins/studiomeyer-memory/.claude-plugin/plugin.json", "plugins/studiomeyer-memory/plugin.json", "plugins/studiomeyer-memory-chat/.claude-plugin/plugin.json", "plugins/studiomeyer-memory-chat/plugin.json", "plugin.json"]) {
+  check(!hasMoney(read(file)), file + " contains no prices");
 }
 check(/profile and permissions/i.test(plugin("studiomeyer-memory-chat")), "Chat entry explains tool access");
 for (const file of ["plugins/studiomeyer-memory/.mcp.json", "plugins/studiomeyer-memory-chat/.mcp.json", "plugins/studiomeyer-memory-chat/mcp.json"]) {

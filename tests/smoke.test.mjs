@@ -34,14 +34,16 @@ test('Memory checks monthly prices and account quotas independently of tool coun
     currency: 'EUR', billingInterval: 'month', burstLimit: { defaultRequestsPerMinute: 60 },
     plans: {
       free: { monthlyEur: 0, limits: { maxApiCallsPerDay: 5000, maxEntities: 100, maxObservations: 500, maxLearnings: 1000 } },
-      pro: { monthlyEur: 19, limits: { maxApiCallsPerDay: 50000, maxEntities: 1000, maxObservations: 10000, maxLearnings: 25000 } },
-      team: { monthlyEur: 59, limits: { maxApiCallsPerDay: -1, maxEntities: -1, maxObservations: -1, maxLearnings: -1 } },
+      pro: { monthlyEur: 29, limits: { maxApiCallsPerDay: 50000, maxEntities: 1000, maxObservations: 10000, maxLearnings: 25000 } },
+      max: { monthlyEur: 149, limits: { maxApiCallsPerDay: -1, maxEntities: -1, maxObservations: -1, maxLearnings: -1 } },
     },
   };
   checkMemoryManifest(memory, product);
   for (const mutation of [
     p => { p.plans.pro.monthlyEur = 9; },
-    p => { p.plans.team.monthlyEur = 19; },
+    p => { p.plans.pro.monthlyEur = 19; },
+    p => { p.plans.max.monthlyEur = 59; },
+    p => { delete p.plans.max; },
     p => { p.plans.pro.limits.maxObservations = 20000; },
     p => { p.burstLimit.defaultRequestsPerMinute = 300; },
     p => { p.connection.endpoint += '-directory'; },

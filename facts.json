@@ -13,19 +13,30 @@
   ],
   "products": {
     "memory": {
-      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest (admin catalog). Verify the public connector URL against its OAuth resource metadata. Use tools/list on the authorized connection to see its tools.",
+      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest (admin catalog). Plans, prices and Max quotas updated on 2026-12-29 from the approved 2027 plans and the new Memory pricing page; null means the quota is not specified there. Verify the public connector URL against its OAuth resource metadata. Use tools/list on the authorized connection to see its tools.",
       "pricingUrl": "https://studiomeyer.io/en/services/memory#pricing",
       "mcpUrl": "https://memory.studiomeyer.io/mcp-base",
       "manifestAdminUrl": "https://memory.studiomeyer.io/mcp",
       "toolAccess": "profile_and_permissions",
       "pricing": {
         "free": "0",
-        "pro": "19",
-        "team": "59",
+        "pro": "29",
+        "max": "149",
+        "team": "on request",
         "custom": "on request",
         "currency": "EUR",
         "interval": "month",
-        "scope": "new subscriptions"
+        "scope": "new subscriptions",
+        "annual": {
+          "pro": {
+            "perMonth": "19",
+            "perYear": "228"
+          },
+          "max": {
+            "perMonth": "99",
+            "perYear": "1188"
+          }
+        }
       },
       "limits": {
         "free": {
@@ -40,11 +51,11 @@
           "maxObservations": 10000,
           "maxLearnings": 25000
         },
-        "team": {
-          "maxApiCallsPerDay": -1,
+        "max": {
+          "maxApiCallsPerDay": null,
           "maxEntities": -1,
           "maxObservations": -1,
-          "maxLearnings": -1
+          "maxLearnings": null
         }
       },
       "defaultRequestsPerMinute": 60,
@@ -167,13 +178,13 @@
       {
         "pattern": "29 USD",
         "product": "memory",
-        "why": "new Memory Pro subscriptions cost EUR 19 per month",
+        "why": "new Memory Pro subscriptions cost EUR 29 per month, or EUR 19 per month billed annually",
         "foundIn": "marketplace.json"
       },
       {
         "pattern": "49 USD",
         "product": "memory",
-        "why": "new Memory Team subscriptions cost EUR 59 per month",
+        "why": "Memory Team subscriptions are available on request",
         "foundIn": "marketplace.json"
       },
       {

@@ -6,7 +6,7 @@ The Marketplace bundles all StudioMeyer MCP products as Claude Code plugins. Fou
 
 | Product | Tools | Connect | Hooks | Pricing |
 |---------|-------|---------|-------|---------|
-| **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | By profile and permissions | https://memory.studiomeyer.io/mcp-base | 2 (UserPromptSubmit recall, SessionEnd close) | Free EUR 0, Pro EUR 19, Team EUR 59 per month, Custom on request |
+| **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | By profile and permissions | https://memory.studiomeyer.io/mcp-base | 2 (UserPromptSubmit recall, SessionEnd close) | Free EUR 0; Pro EUR 29/month, or EUR 19/month billed annually (EUR 228/year); Max EUR 149/month, or EUR 99/month billed annually (EUR 1,188/year); Team and Custom on request |
 | **[CRM](https://github.com/studiomeyer-io/studiomeyer-crm)** | 37 | `https://crm.studiomeyer.io/mcp` | 1 (UserPromptSubmit lookup) | Free / 9 EUR / 19 EUR |
 | **[RAG](https://github.com/studiomeyer-io/studiomeyer-rag)** | 18 | `https://rag.studiomeyer.io/mcp` | none | Free / 9 EUR / 19 EUR |
 | **[Academy](https://github.com/studiomeyer-io/mcp-academy)** | 29 public | npm: `mcp-academy` (stdio) | 1 legacy quiz hook, inactive in the public CLI | Free |
