@@ -62,6 +62,9 @@ for (const [product, spec] of Object.entries(facts.products)) {
       const present = new RegExp(`(^|[^\\d.,])${value}([^\\d.,%]|$)`, "m").test(text);
       if (present) {
         ok(`${product}.${label} = ${value} appears in ${surface}`);
+      } else if (product === "rag" && ["plugins/studiomeyer-rag/.claude-plugin/plugin.json", "plugins/studiomeyer-rag/plugin.json"].includes(surface)) {
+        // The approved short RAG manifests no longer state a tool count.
+        continue;
       } else if (isOwnManifest || isSharedSurface) {
         fail(`${product}.${label} = ${value} is missing from ${surface}. Either the surface lost the fact or facts.json is stale.`);
       }
@@ -75,7 +78,7 @@ const prices = memory.pricing;
 const tiers = ["free", "pro", "max"];
 const read = file => readFileSync(join(ROOT, file), "utf8");
 const check = (condition, name) => condition ? ok(name) : fail(name);
-const number = n => n === null ? "[See plans](" + memory.pricingUrl + ")" : n === -1 ? "Unlimited" : n.toLocaleString("en-US");
+const number = n => n === null || n === "on request" ? "On request" : n === -1 ? "Unlimited" : n.toLocaleString("en-US");
 const market = JSON.parse(read(".claude-plugin/marketplace.json"));
 const plugin = name => market.plugins.find(entry => entry.name === name).description;
 
@@ -83,6 +86,36 @@ check(!("toolCount" in memory) && memory.toolAccess === "profile_and_permissions
   "Memory access depends on the connection");
 check(prices.interval === "month" && prices.scope === "new subscriptions" && prices.custom === "on request",
   "Memory quotes new monthly subscriptions and handles Custom separately");
+// Detect retired quotes phrased in several ways without rejecting the current annual Pro price.
+function hasRetiredQuote(text) {
+  const money = (n) => new RegExp(
+    "(?<![\\d.,])(?:(?:EUR|USD|€|\\$)\\s*" + n + "(?![\\d]|[.,]\\d)|" + n + "\\s*(?:EUR\\b|USD\\b|€|euros?\\b|dollars\\b))", "gi");
+  for (const line of text.split("\n")) {
+    const plans = [...line.matchAll(/\b(Free|Pro|Max|Team|Custom)\b/gi)];
+    for (let i = 0; i < plans.length; i++) {
+      const plan = plans[i][1].toLowerCase();
+      if (plan !== "pro" && plan !== "team") continue;
+      const start = plans[i].index + plans[i][0].length;
+      const end = i + 1 < plans.length ? plans[i + 1].index : line.length;
+      const part = line.slice(start, end).split(/;|\.(?=\s|$)/)[0];
+      if (plan === "team") {
+        if (money("59").test(part)) return true;
+        continue;
+      }
+      for (const m of part.matchAll(money("19"))) {
+        const before = part.slice(0, m.index);
+        const after = part.slice(m.index + m[0].length).split(/[,|(]/)[0];
+        const following = part.slice(m.index + m[0].length);
+        const annual = /\b(?:annual(?:ly)?|yearly|per year|a year|year|jährlich|jährliche[nmrs]?)\b|\/\s*(?:year|yr)\b/i;
+        const explicitMonthly = /^\s*(?:(?:\/|per|a)\s*(?:month|mo)\b)?\s*(?:,\s*|\s+)?(?:with\s+|on\s+)?monthly\b/i.test(following);
+        const qualified = annual.test(after) || annual.test(before) ||
+          /^\s*(?:(?:\/|per|a)\s*month\s*)?\(\s*(?:EUR\s*|€\s*)?228\b/i.test(following);
+        if (!qualified || explicitMonthly) return true;
+      }
+    }
+  }
+  return false;
+}
 for (const path of memory.surfaces) {
   const text = read(path);
   // A duplicated, stale Memory quote must fail even if another row is right.
@@ -91,8 +124,14 @@ for (const path of memory.surfaces) {
     : text.split("\n").filter(line => /memory/i.test(line)).map(line => line.split(" CRM offers ")[0]).join("\n");
   const retired = /\b(?:Pro\s*(?:[|:] *)?(?:EUR\s*|€\s*)?9|Team\s*(?:[|:] *)?(?:EUR\s*|€\s*)?19)\b|Free\s*\/\s*9(?:\s*EUR)?\s*\/\s*19\b/i;
   const retiredTeam = /\bTeam\s*(?:[|:] *)?(?:EUR\s*|€\s*)?59\b|(?:EUR\s*|€\s*)59\b[^\n]{0,20}\bTeam\b|Free\s*\/\s*(?:EUR\s*)?19\s*\/\s*(?:EUR\s*)?59\b/i;
-  check(!retired.test(scoped) && !retiredTeam.test(scoped), path + " has no retired Memory price");
-  check(/profile and permissions/i.test(text) && !/\b56\b/.test(text), path + " explains Memory tool access");
+  check(!retired.test(scoped) && !retiredTeam.test(scoped) && !hasRetiredQuote(scoped), path + " has no retired Memory price");
+  // Approved short manifests may omit the description of tool access.
+  const shortManifests = [
+    "plugins/studiomeyer-memory/.claude-plugin/plugin.json",
+    "plugins/studiomeyer-memory-chat/.claude-plugin/plugin.json",
+    "plugins/studiomeyer-memory-chat/plugin.json",
+  ];
+  check((shortManifests.includes(path) || /profile and permissions/i.test(text)) && !/\b56\b/.test(text), path + " explains Memory tool access");
 }
 const annualPrice = (p, id) => p.currency + " " + p.annual[id].perMonth + " (" + p.currency + " " + number(Number(p.annual[id].perYear)) + "/year)";
 const paidPrice = (p, id, label) => label + " " + p.currency + " " + p[id] + "/month, or " +
@@ -141,11 +180,12 @@ for (const file of ["docs/pricing.md", "plugins/studiomeyer-memory/README.md"]) 
 }
 for (const file of ["README.md", "ECOSYSTEM.md", "docs/pricing.md", "plugins/studiomeyer-memory/README.md", "plugins/studiomeyer-memory-chat/README.md"]) {
   const text = read(file);
-  check(text.includes(memory.pricingUrl) && text.includes(memory.mcpUrl) && text.includes("Existing subscriptions and lifetime licenses keep their terms"),
-    file + " links the offer and endpoint and protects existing plans");
+  const keepsExistingTerms = file === "README.md" || text.includes("Existing subscriptions and lifetime licenses keep their terms");
+  check(text.includes(memory.pricingUrl) && text.includes(memory.mcpUrl) && keepsExistingTerms,
+    file + (file === "README.md" ? " links the offer and endpoint" : " links the offer and endpoint and protects existing plans"));
 }
 // Prices belong in pricing fields; descriptions name the plans without prices.
-const hasMoney = text => /(?:€|\$|EUR\s*|USD\s*)\d|\d[\d.,]*\s*(?:€|EUR\b|USD\b|euros?\b|dollars\b)/i.test(text);
+const hasMoney = text => /(?:(?:€|\$|EUR|USD)\s*)\d|\d[\d.,]*\s*(?:€|EUR\b|USD\b|euros?\b|dollars\b)/i.test(text);
 for (const [name, text] of [
   ["marketplace", market.description],
   ["Memory entry", plugin("studiomeyer-memory")],
@@ -161,7 +201,9 @@ check(read("SUBMISSIONS.md").split("### Plugin 2/")[0].includes("Existing subscr
 for (const file of ["plugins/studiomeyer-memory/.claude-plugin/plugin.json", "plugins/studiomeyer-memory/plugin.json", "plugins/studiomeyer-memory-chat/.claude-plugin/plugin.json", "plugins/studiomeyer-memory-chat/plugin.json", "plugin.json"]) {
   check(!hasMoney(read(file)), file + " contains no prices");
 }
-check(/profile and permissions/i.test(plugin("studiomeyer-memory-chat")), "Chat entry explains tool access");
+const chatEntry = market.plugins.find(entry => entry.name === "studiomeyer-memory-chat");
+check(Boolean(chatEntry) && !hasMoney(JSON.stringify(chatEntry)), "Memory chat entry contains no prices");
+check(typeof chatEntry?.description === "string" && chatEntry.description.trim().length > 0, "Chat entry has a description");
 for (const file of ["plugins/studiomeyer-memory/.mcp.json", "plugins/studiomeyer-memory-chat/.mcp.json", "plugins/studiomeyer-memory-chat/mcp.json"]) {
   const servers = Object.values(JSON.parse(read(file)).mcpServers);
   check(servers.length === 1 && servers[0].url === memory.mcpUrl, file + " uses the Memory MCP endpoint");

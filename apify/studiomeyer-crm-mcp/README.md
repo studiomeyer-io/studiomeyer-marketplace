@@ -6,7 +6,7 @@ Connect any MCP-compatible AI assistant (Claude, Cursor, Windsurf, or your own a
 
 ## Why use StudioMeyer CRM MCP?
 
-- **37 AI-native CRM tools**. Manage contacts, companies, deals, pipeline stages, notes, tasks, follow-ups, and lead scoring directly from chat.
+- **37 CRM tools over MCP**. Manage contacts, companies, deals, pipeline stages, notes, tasks, follow-ups, and lead scoring directly from chat.
 - **No bloated dashboards**. Talk to your CRM naturally from Claude, Cursor, or any MCP-compatible assistant.
 - **EU-hosted & GDPR-ready**. Multi-tenant Postgres hosted in Nuremberg, Germany.
 - **Free tier included**. Connect in seconds with your own API key.

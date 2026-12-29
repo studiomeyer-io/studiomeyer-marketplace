@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'plugins/studiomeyer-memory-chat'
 NAMES = ('memory-onboarding', 'use-studiomeyer-memory', 'memory-context-start', 'answer-from-memory', 'memory-record-status')
-# Pro and Team only (MIN_PLAN in the server's skill-catalog.ts). The server hides their
+# Pro and Max only (MIN_PLAN in the server's skill-catalog.ts). The server hides their
 # text from Free accounts, so it must not reach this public repository.
 PAID = ('memory-knowledge-graph', 'memory-hygiene')
 

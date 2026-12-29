@@ -70,13 +70,13 @@ session on `Stop` would close it after every single answer, not at the end of yo
 
 ## Pricing
 
-These monthly prices apply to new [Memory plans](https://studiomeyer.io/en/services/memory#pricing). Existing subscriptions and lifetime licenses keep their terms.
+These prices apply to new [Memory plans](https://studiomeyer.io/en/services/memory#pricing). Existing subscriptions and lifetime licenses keep their terms.
 
 | Plan | Monthly billing (per month) | Annual billing (per month) | Calls per day | Entities | Active facts | Learnings |
 |---|---:|---:|---:|---:|---:|---:|
 | Free | EUR 0 | EUR 0 | 5,000 | 100 | 500 | 1,000 |
 | Pro | EUR 29 | EUR 19 (EUR 228/year) | 50,000 | 1,000 | 10,000 | 25,000 |
-| Max | EUR 149 | EUR 99 (EUR 1,188/year) | [See plans](https://studiomeyer.io/en/services/memory#pricing) | Unlimited | Unlimited | [See plans](https://studiomeyer.io/en/services/memory#pricing) |
+| Max | EUR 149 | EUR 99 (EUR 1,188/year) | On request | Unlimited | Unlimited | On request |
 
 Team and Custom on request. All clients on one Memory account share a default limit of 60 MCP requests per minute. Available tools depend on your profile and permissions. Use MCP `tools/list` to check your connection.
 

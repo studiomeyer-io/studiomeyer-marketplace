@@ -13,7 +13,7 @@ export function checkMemoryManifest(memory, product) {
     assert.ok(plan, tier + " plan is missing");
     assert.equal(plan.monthlyEur, Number(memory.pricing[tier]), tier + " monthly price");
     for (const [field, limit] of Object.entries(memory.limits[tier])) {
-      if (limit === null) continue;
+      if (limit === null || limit === "on request") continue;
       assert.equal(plan.limits[field], limit, tier + " " + field);
     }
   }

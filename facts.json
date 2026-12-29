@@ -13,7 +13,7 @@
   ],
   "products": {
     "memory": {
-      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest (admin catalog). Plans, prices and Max quotas updated on 2026-12-29 from the approved 2027 plans and the new Memory pricing page; null means the quota is not specified there. Verify the public connector URL against its OAuth resource metadata. Use tools/list on the authorized connection to see its tools.",
+      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest (admin catalog). Plans, prices and Max quotas updated on 2026-12-29 from the approved 2027 plans and the new Memory pricing page; on request means no confirmed quota is published there; checked against the new website pricing data and mcp-nex. Verify the public connector URL against its OAuth resource metadata. Use tools/list on the authorized connection to see its tools.",
       "pricingUrl": "https://studiomeyer.io/en/services/memory#pricing",
       "mcpUrl": "https://memory.studiomeyer.io/mcp-base",
       "manifestAdminUrl": "https://memory.studiomeyer.io/mcp",
@@ -52,10 +52,10 @@
           "maxLearnings": 25000
         },
         "max": {
-          "maxApiCallsPerDay": null,
+          "maxApiCallsPerDay": "on request",
           "maxEntities": -1,
           "maxObservations": -1,
-          "maxLearnings": null
+          "maxLearnings": "on request"
         }
       },
       "defaultRequestsPerMinute": 60,
@@ -178,7 +178,7 @@
       {
         "pattern": "29 USD",
         "product": "memory",
-        "why": "new Memory Pro subscriptions cost EUR 29 per month, or EUR 19 per month billed annually",
+        "why": "Memory subscriptions are priced in EUR; see the current Memory pricing",
         "foundIn": "marketplace.json"
       },
       {
