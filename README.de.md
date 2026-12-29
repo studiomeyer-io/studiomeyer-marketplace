@@ -38,3 +38,7 @@ Die öffentliche Memory-Verbindung nutzt `/mcp-base`. Der Hauptserver und die Da
 [StudioMeyer](https://studiomeyer.io) betreibt die gehosteten Dienste. Für die Plugin-Manifeste, Befehle, Skills und Subagenten in diesem Repository gilt die [MIT-Lizenz](LICENSE).
 
 [Anmeldung](docs/magic-link-setup.md) · [Tarife](docs/pricing.md) · [Änderungen](CHANGELOG.md) · [Sicherheit melden](SECURITY.md)
+
+---
+
+StudioMeyer · Ein Gehirn für deine KI · [studiomeyer.io](https://studiomeyer.io)

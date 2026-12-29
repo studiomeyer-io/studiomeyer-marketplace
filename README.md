@@ -1,5 +1,7 @@
 <!-- studiomeyer-mcp-stack-banner:start -->
-> **Part of the [StudioMeyer MCP Stack](https://studiomeyer.io)**. Built in Mallorca 🌴 · ⭐ if you use it
+> **[More than memory. A brain for your AI.](https://studiomeyer.io)** · [studiomeyer.io](https://studiomeyer.io)
+>
+> Connects the dots. Learns from mistakes. Catches contradictions.
 <!-- studiomeyer-mcp-stack-banner:end -->
 
 # StudioMeyer Marketplace for Claude Code
@@ -22,16 +24,6 @@ the MCP server's canonical source. A direct MCP connection does not install
 those skills, and directory publication remains a separate review step.
 
 
-## A note from us
-
-We have been building tools and systems for ourselves for the past two years. The fact that this repo is small and has few stars is not because it is new. It is because we only just decided to share what we have built. It is not a fresh experiment, it is a long story with a recent commit.
-
-We love building things and sharing them. We do not love social media tactics, growth hacks, or chasing stars and followers. So this repo is small. The code is real, it gets used, issues get answered. Judge for yourself.
-
-If it helps you, sharing, testing, and feedback help us. If it could be better, an issue is more useful. If you build something with it, tell us at hello@studiomeyer.io. That genuinely makes our day.
-
-From a small studio in Palma de Mallorca.
-
 ## Install
 
 ```bash
@@ -44,16 +36,25 @@ From a small studio in Palma de Mallorca.
 
 Or install just what you need. Each plugin works standalone.
 
+
+## A note from us
+
+We have been building tools and systems for ourselves for the past two years. The fact that this repo is small and has few stars is not because it is new. It is because we only just decided to share what we have built. It is not a fresh experiment, it is a long story with a recent commit.
+
+We love building things and sharing them. We do not love social media tactics, growth hacks, or chasing stars and followers. So this repo is small. The code is real, it gets used, issues get answered. Judge for yourself.
+
+If it helps you, sharing, testing, and feedback help us. If it could be better, an issue is more useful. If you build something with it, tell us at hello@studiomeyer.io. That genuinely makes our day.
+
 ## Plugins
 
 | Plugin | Tools | What it does | Hooks | Pricing |
 |---|---|---|---|---|
-| [studiomeyer-memory](./plugins/studiomeyer-memory) | By profile and permissions | Search past decisions, save project knowledge and resume sessions | Recall on each prompt and close the session at the end | Free EUR 0, Pro EUR 19, Team EUR 59 per month, Custom on request |
-| [studiomeyer-crm](./plugins/studiomeyer-crm) | 37 | Headless CRM: contacts, companies, deals, pipeline, follow-ups, Stripe sync, health scores | 1: look up the customer behind every prompt | Free / 9 EUR / 19 EUR |
-| [studiomeyer-rag](./plugins/studiomeyer-rag) | 18 | Document archive and citation-verified RAG: search text, PDFs and images with exact version and PDF page citations | none | Free / 9 EUR / 19 EUR |
+| [studiomeyer-memory](./plugins/studiomeyer-memory) | By profile and permissions | Search past decisions, save project knowledge and resume sessions | Recall on each prompt and close the session at the end | Free, Pro, Max; Team and Custom on request. [Details](https://studiomeyer.io/en/services/memory#pricing) |
+| [studiomeyer-crm](./plugins/studiomeyer-crm) | 37 | Headless CRM: contacts, companies, deals, pipeline, follow-ups, Stripe sync, health scores | 1: look up the customer behind every prompt | [Pricing](https://studiomeyer.io/en/services/crm#pricing) |
+| [studiomeyer-rag](./plugins/studiomeyer-rag) | 18 | Document archive and citation-verified RAG: search text, PDFs and images with exact version and PDF page citations | none | [Pricing](https://studiomeyer.io/en/services/rag#pricing) |
 | [studiomeyer-academy](./plugins/studiomeyer-academy) | 29 public | Memory-First AI Operator School: lessons, quizzes, recipes, knowledge graph, certificates, AI tutor. Open source npm: mcp-academy | 1 legacy quiz hook, inactive in the public CLI | Free |
 
-See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Existing subscriptions and lifetime licenses keep their terms. Each hosted plugin connects to its own service. Academy is available on npm.
+See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Each hosted plugin connects to its own service. Academy is available on npm.
 
 ## Hooks
 
@@ -90,7 +91,7 @@ Full detail, including how to verify a hook actually fired: [docs/hooks.md](./do
 
 ## How it works
 
-Each plugin is a thin installer. The actual servers are hosted MCP endpoints on our infrastructure:
+Each plugin is a thin installer. The actual servers are hosted separately and offer these MCP endpoints:
 
 - `https://memory.studiomeyer.io/mcp-base`
 - `https://crm.studiomeyer.io/mcp`
@@ -126,7 +127,7 @@ You can. Plugins add three things on top:
 
 The bare MCP URL gives you the tools. The plugin gives you the workflow around them.
 
-## Infrastructure
+## Hosting
 
 - **Memory hosting:** Hetzner Nuremberg (Germany) for the primary server and database. Model processing and backup locations are described in the [Memory privacy policy](https://studiomeyer.io/en/privacy).
 - **Auth:** OAuth 2.1 + PKCE S256 + Magic Link email verification (Resend SMTP)
@@ -142,7 +143,7 @@ The bare MCP URL gives you the tools. The plugin gives you the workflow around t
 
 ## About StudioMeyer
 
-[StudioMeyer](https://studiomeyer.io) is an AI and design studio based in Palma de Mallorca, working with clients worldwide. We build custom websites and AI infrastructure for small and medium businesses. Production stack on Claude Agent SDK, MCP and n8n, with Sentry, Langfuse and LangGraph for observability and an in-house guard layer.
+StudioMeyer · A brain for your AI · [studiomeyer.io](https://studiomeyer.io)
 
 ## License
 

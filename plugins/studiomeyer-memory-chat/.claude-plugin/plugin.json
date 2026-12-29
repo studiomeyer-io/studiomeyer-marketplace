@@ -2,7 +2,7 @@
   "name": "studiomeyer-memory-chat",
   "displayName": "StudioMeyer Memory",
   "version": "0.4.0",
-  "description": "Connect your StudioMeyer Memory account with OAuth. Search past decisions, resume sessions and review your knowledge graph. Available tools depend on your profile and permissions.",
+  "description": "A brain for your AI. Connects your projects, people and decisions and catches contradictions across ChatGPT, Claude and more.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
