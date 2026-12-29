@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { checkMemoryManifest } from './memory-manifest.mjs';
 import { test } from 'node:test';
 import { healthUrlFor, isMcpAliveStatus, rawManifestTarget } from './smoke.mjs';
+import './retired-prices.test.mjs';
 
 test('directory and full MCP routes map to the actual sibling health endpoint', () => {
   assert.equal(healthUrlFor('https://memory.studiomeyer.io/mcp-directory'), 'https://memory.studiomeyer.io/health');
@@ -30,7 +31,7 @@ test('Memory checks monthly prices and account quotas independently of tool coun
   const { products: { memory } } = JSON.parse(readFileSync(new URL('../facts.json', import.meta.url), 'utf8'));
   const product = {
     defaultProfile: 'admin',
-    connection: { endpoint: 'https://memory.studiomeyer.io/mcp' },
+    connection: { endpoint: 'https://memory.studiomeyer.io/mcp-base' },
     currency: 'EUR', billingInterval: 'month', burstLimit: { defaultRequestsPerMinute: 60 },
     plans: {
       free: { monthlyEur: 0, limits: { maxApiCallsPerDay: 5000, maxEntities: 100, maxObservations: 500, maxLearnings: 1000 } },
@@ -47,7 +48,7 @@ test('Memory checks monthly prices and account quotas independently of tool coun
     p => { p.plans.pro.limits.maxObservations = 20000; },
     p => { p.burstLimit.defaultRequestsPerMinute = 300; },
     p => { p.connection.endpoint += '-directory'; },
-    p => { p.connection.endpoint = memory.mcpUrl; },
+    p => { p.connection.endpoint = 'https://memory.studiomeyer.io/mcp'; },
     p => { p.defaultProfile = 'kern'; },
   ]) {
     const changed = structuredClone(product);

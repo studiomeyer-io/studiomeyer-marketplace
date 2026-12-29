@@ -62,7 +62,7 @@ if (response === null) {
 } else {
   try {
     checkMemoryManifest(memory, JSON.parse(response).product);
-    ok("Memory prices, limits and admin catalog endpoint match the public manifest");
+    ok("Memory prices, limits and mcp-base endpoint match the public manifest");
   } catch (error) {
     fail("Memory public manifest mismatch: " + error.message);
   }

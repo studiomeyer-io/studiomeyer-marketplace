@@ -26,7 +26,7 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 ### Removed
 
 - `memory-hygiene` from the Memory chat package. It has grown into the curator skill of the Pro
-  and Team plans, and the server provides it to those accounts.
+  and Max plans, and the server provides it to those accounts.
 - The `studiomeyer-geo` and `studiomeyer-crew` plugins. StudioMeyer retired both products
   in December 2026 and no longer lists them. If you installed one of them, uninstall it
   from the `/plugin` menu.
