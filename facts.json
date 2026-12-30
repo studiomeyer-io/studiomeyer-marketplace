@@ -76,7 +76,7 @@
         "SUBMISSIONS.md",
         "scripts/submit-chat2anyllm.sh"
       ],
-      "liveVersion": "3.80.0"
+      "liveVersion": "3.89.0"
     },
     "crm": {
       "toolCount": 37,
