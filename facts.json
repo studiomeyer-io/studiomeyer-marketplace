@@ -13,10 +13,13 @@
   ],
   "products": {
     "memory": {
-      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest (admin catalog). Plans, prices and Max quotas updated on 2026-12-29 from the approved 2027 plans and the new Memory pricing page; on request means no confirmed quota is published there; checked against the new website pricing data and mcp-nex. Verify the public connector URL against its OAuth resource metadata. Use tools/list on the authorized connection to see its tools.",
+      "measuredHow": "Check the monthly rates on the Memory pricing page. Compare pricing, account quotas and the default request rate with the public Memory service manifest. Compare each subscription profile and mailbox with the shared endpoint. Plans, prices and Max quotas updated on 2026-12-29 from the approved 2027 plans and the new Memory pricing page; on request means no confirmed quota is published there; checked against the new website pricing data and mcp-nex. Verify the public connector URL against its OAuth resource metadata. Use tools/list on the authorized connection to see its tools.",
       "pricingUrl": "https://studiomeyer.io/en/services/memory#pricing",
       "mcpUrl": "https://memory.studiomeyer.io/mcp-base",
-      "manifestAdminUrl": "https://memory.studiomeyer.io/mcp-base",
+      "profiles": {
+        "kern": { "count": 11, "withApps": 13 },
+        "pflege": { "count": 19, "withApps": 21 }
+      },
       "toolAccess": "profile_and_permissions",
       "pricing": {
         "free": "0",

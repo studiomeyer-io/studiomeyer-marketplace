@@ -93,7 +93,7 @@ Full detail, including how to verify a hook actually fired: [docs/hooks.md](./do
 
 Each plugin is a thin installer. The actual servers are hosted separately and offer these MCP endpoints:
 
-- `https://memory.studiomeyer.io/mcp-base`
+- `https://memory.studiomeyer.io/mcp-base` includes the shared agent mailbox on every plan, including Free.
 - `https://crm.studiomeyer.io/mcp`
 - `https://rag.studiomeyer.io/mcp`
 

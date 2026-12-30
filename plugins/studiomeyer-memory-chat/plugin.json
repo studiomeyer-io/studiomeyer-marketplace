@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "studiomeyer-memory-full",
   "version": "0.4.0",
-  "description": "A brain for your AI. Connects your projects, people and decisions and catches contradictions across ChatGPT, Claude and more.",
+  "description": "A brain for your AI. Connect your projects and decisions across ChatGPT and Claude. Every plan includes an agent mailbox.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "StudioMeyer Memory",
         "shortDescription": "Remember decisions in any chat",
-        "longDescription": "A brain for your AI. Connects your projects, people and decisions and catches contradictions across ChatGPT, Claude and more. Connect your account to search past decisions and continue earlier work. Import a conversation export only when you explicitly ask. Some tools can update, merge, archive or delete records. The bundled skills help you review affected items before making changes.",
+        "longDescription": "A brain for your AI. Connect your projects and decisions across ChatGPT and Claude. Every plan includes an agent mailbox. Connect your account to search past decisions and continue earlier work. Import a conversation export only when you explicitly ask. Some tools can update, merge, archive or delete records. The bundled skills help you review affected items before making changes.",
         "developerName": "StudioMeyer",
         "category": "Productivity",
         "capabilities": [

@@ -165,7 +165,7 @@ for (const [name, text] of [
   ["Memory generic manifest", JSON.parse(read("plugins/studiomeyer-memory/plugin.json")).description],
   ["submission", read("SUBMISSIONS.md").split("### Plugin 2/")[0]],
 ]) {
-  const plans = /(?:Memory plans|Plans): Free, Pro and Max\. Team and Custom on request\./i;
+  const plans = /(?:Memory plans:|Plans:|Plans include) Free, Pro and Max\. Team and Custom on request\./i;
   check(plans.test(text) && !hasMoney(text), name + " states the Memory plans without prices");
 }
 check(read("SUBMISSIONS.md").split("### Plugin 2/")[0].includes("Existing subscriptions and lifetime licenses keep their terms"),
@@ -176,8 +176,14 @@ for (const file of ["plugins/studiomeyer-memory/.claude-plugin/plugin.json", "pl
 const chatEntry = market.plugins.find(entry => entry.name === "studiomeyer-memory-chat");
 check(Boolean(chatEntry) && !hasMoney(JSON.stringify(chatEntry)), "Memory chat entry contains no prices");
 check(typeof chatEntry?.description === "string" && chatEntry.description.trim().length > 0, "Chat entry has a description");
-check(memory.mcpUrl === "https://memory.studiomeyer.io/mcp-base" && memory.manifestAdminUrl === memory.mcpUrl,
-  "Memory manifest and public plugins use the same mcp-base endpoint");
+check(memory.mcpUrl === "https://memory.studiomeyer.io/mcp-base",
+  "Memory uses the shared mcp-base endpoint");
+for (const path of ["plugins/studiomeyer-memory/README.md", "plugins/studiomeyer-memory-chat/README.md", "SUBMISSIONS.md", "apify/studiomeyer-memory-mcp/README.md"]) {
+  const text = read(path);
+  const {kern, pflege} = memory.profiles;
+  check(text.includes(`Free offers ${kern.count} tools. Pro and Max offer ${pflege.count} each.`) &&
+    text.includes("nex_delegate"), path + " lists the plan catalogs and mailbox");
+}
 for (const file of ["plugins/studiomeyer-memory/.mcp.json", "plugins/studiomeyer-memory-chat/.mcp.json", "plugins/studiomeyer-memory-chat/mcp.json"]) {
   const servers = Object.values(JSON.parse(read(file)).mcpServers);
   check(servers.length === 1 && servers[0].url === memory.mcpUrl, file + " uses the Memory MCP endpoint");

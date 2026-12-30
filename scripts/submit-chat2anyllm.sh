@@ -67,7 +67,7 @@ Adds the StudioMeyer marketplace to `plugin_repos.json`.
 **Repo:** https://github.com/studiomeyer-io/studiomeyer-marketplace
 
 **Contents:**
-- `studiomeyer-memory`: search your knowledge graph and recall earlier sessions. Memory tools depend on your profile and permissions.
+- `studiomeyer-memory`: search your knowledge graph, recall earlier sessions and send tasks between agents on every plan. Memory tools depend on your profile and permissions.
 - `studiomeyer-crm`: 37 tools, MCP-native CRM with companies, deals, pipeline, Stripe sync
 - `studiomeyer-academy`: 29 public tools in the npm CLI; personal access requires hosted OAuth. Open source, npm `mcp-academy`
 

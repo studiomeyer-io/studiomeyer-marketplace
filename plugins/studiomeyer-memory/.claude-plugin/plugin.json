@@ -3,7 +3,7 @@
   "name": "studiomeyer-memory",
   "displayName": "StudioMeyer Memory",
   "version": "1.2.2",
-  "description": "More than memory. A brain for your AI. StudioMeyer Memory keeps your projects, people, decisions and lessons connected, so you don't have to explain them again in every chat. It points out when two statements contradict each other. Use the same knowledge in ChatGPT, Claude, Grok Bot, Cursor and other assistants. When a decision changes, the history stays available. Plans: Free, Pro and Max. Team and Custom on request.",
+  "description": "More than memory. A brain for your AI. StudioMeyer Memory keeps your projects, people, decisions and lessons connected, so you don't have to explain them again in every chat. It points out when two statements contradict each other. Use the same knowledge in ChatGPT, Claude, Grok Bot, Cursor and other assistants. When a decision changes, the history stays available. Every plan includes a mailbox for sending tasks between agents. Plans: Free, Pro and Max. Team and Custom on request.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",

@@ -16,18 +16,11 @@ First tool call triggers OAuth 2.1 + Magic Link. Check your inbox, click the lin
 ## What you get
 
 ### MCP server
-Connect to `https://memory.studiomeyer.io/mcp-base`. Available tools depend on your profile and permissions. Here are some examples.
+Connect to `https://memory.studiomeyer.io/mcp-base`. Available tools depend on your profile and permissions.
 
-- **Search:** `nex_search` (semantic + trigram + FTS with temporal decay + RRF fusion), `nex_entity_search`, `nex_recall`
-- **Write:** `nex_learn`, `nex_decide`, `nex_entity_create`, `nex_entity_observe`, `nex_entity_relate`
-- **Session:** `nex_session_start`, `nex_proactive`, `nex_sprint`, `nex_session_end`, `nex_summarize`
-- **Knowledge Graph:** `nex_entity_graph`, `nex_entity_open`, `nex_entity_history`, `nex_entity_merge`
-- **Visualization (MCP Apps spec 2026-01-26, renders inline in claude.ai / VS Code Copilot Chat / Goose / Postman / MCPJam):** `nex_graph_view` (interactive 3D force-graph with cinema-mode + time-travel slider), `nex_recall_timeline` (vertical chronological timeline of learnings + decisions + sessions), `nex_session_replay` (step-by-step walkthrough of any session)
-- **Intelligence:** `nex_contradictions`, `nex_synthesize`, `nex_reflect`, `nex_insights`, `nex_deduplicate`
-- **Import:** `nex_import` (ChatGPT, Claude, Gemini, Copilot, Perplexity conversation exports)
-- **Maintenance:** `nex_decay`, `nex_consolidate`, `nex_learn_archive`, `nex_health`
+Free offers 11 tools. Pro and Max offer 19 each. Every plan includes the agent mailbox (`nex_delegate`). Send a task to another assistant on the same account. At the next session start the recipient sees open mail and can reply on the task. Anyone with read access to that account can see the messages. Sending and replying require write access.
 
-Run `nex_guide` inside Claude to see the full reference. Hosts without UI-resource support (Claude Code CLI, Cursor) see the structured JSON response, fully backward-compatible.
+Use `nex_search` to find facts, `nex_learn` to save a lesson and `nex_decide` to record a decision. A connection with maintenance access can also check history and merge entries. Keep the same address when changing plans and refresh the tool list. Your existing permissions still apply.
 
 ### Slash commands
 - `/memory-session-start`: load last session context and proactive suggestions

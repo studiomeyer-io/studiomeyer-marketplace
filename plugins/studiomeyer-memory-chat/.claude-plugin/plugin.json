@@ -2,7 +2,7 @@
   "name": "studiomeyer-memory-chat",
   "displayName": "StudioMeyer Memory",
   "version": "0.4.0",
-  "description": "A brain for your AI. Connects your projects, people and decisions and catches contradictions across ChatGPT, Claude and more.",
+  "description": "A brain for your AI. Connect your projects and decisions across ChatGPT and Claude. Every plan includes an agent mailbox.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",

@@ -27,16 +27,21 @@ test('PR raw manifest checks the immutable PR head instead of public main or mer
   assert.throws(() => rawManifestTarget({}, null, 'main'), /immutable/);
 });
 
-test('Memory checks monthly prices and account quotas independently of tool count', () => {
+test('Memory checks plan profiles, mailbox, monthly prices and account quotas', () => {
   const { products: { memory } } = JSON.parse(readFileSync(new URL('../facts.json', import.meta.url), 'utf8'));
+  const profile = count => {
+    const names = ['nex_delegate', ...Array.from({ length: count - 1 }, (_, i) => 'tool_' + i)];
+    return { count, names, withApps: { count: count + 2, names: [...names, 'graph', 'timeline'] } };
+  };
+  const profiles = { kern: profile(11), pflege: profile(19) };
   const product = {
-    defaultProfile: 'admin',
+    defaultProfile: 'kern', profiles, tools: profiles.kern,
     connection: { endpoint: 'https://memory.studiomeyer.io/mcp-base' },
     currency: 'EUR', billingInterval: 'month', burstLimit: { defaultRequestsPerMinute: 60 },
     plans: {
-      free: { monthlyEur: 0, limits: { maxApiCallsPerDay: 5000, maxEntities: 100, maxObservations: 500, maxLearnings: 1000 } },
-      pro: { monthlyEur: 29, limits: { maxApiCallsPerDay: 50000, maxEntities: 1000, maxObservations: 10000, maxLearnings: 25000 } },
-      max: { monthlyEur: 149, limits: { maxApiCallsPerDay: -1, maxEntities: -1, maxObservations: -1, maxLearnings: -1 } },
+      free: { baseProfile: 'kern', monthlyEur: 0, limits: { maxApiCallsPerDay: 5000, maxEntities: 100, maxObservations: 500, maxLearnings: 1000 } },
+      pro: { baseProfile: 'pflege', monthlyEur: 29, limits: { maxApiCallsPerDay: 50000, maxEntities: 1000, maxObservations: 10000, maxLearnings: 25000 } },
+      max: { baseProfile: 'pflege', monthlyEur: 149, limits: { maxApiCallsPerDay: -1, maxEntities: -1, maxObservations: -1, maxLearnings: -1 } },
     },
   };
   checkMemoryManifest(memory, product);
@@ -49,7 +54,14 @@ test('Memory checks monthly prices and account quotas independently of tool coun
     p => { p.burstLimit.defaultRequestsPerMinute = 300; },
     p => { p.connection.endpoint += '-directory'; },
     p => { p.connection.endpoint = 'https://memory.studiomeyer.io/mcp'; },
-    p => { p.defaultProfile = 'kern'; },
+    p => { p.defaultProfile = 'admin'; },
+    p => { p.tools = p.profiles.pflege; },
+    p => { p.plans.free.baseProfile = 'pflege'; },
+    p => { p.plans.max.baseProfile = 'kern'; },
+    p => { p.profiles.kern.names[0] = 'other'; },
+    p => { p.profiles.pflege.withApps.names[0] = 'other'; },
+    p => { p.profiles.pflege.count = 18; },
+    p => { p.profiles.kern.withApps.count = 12; },
   ]) {
     const changed = structuredClone(product);
     mutation(changed);

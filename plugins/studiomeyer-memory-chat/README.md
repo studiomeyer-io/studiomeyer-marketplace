@@ -4,11 +4,9 @@ Connect your account to `https://memory.studiomeyer.io/mcp-base` through OAuth. 
 
 ## What you can do
 
-- Sessions and continuity: `nex_session_start`, `nex_context`, `nex_proactive`, `nex_sprint`, `nex_summarize`, and `nex_session_end`.
-- Recall and search: `nex_recall`, `nex_search`, learning search, entity search, history, and graph traversal.
-- Recording knowledge: `nex_learn`, `nex_decide`, `nex_skill`, entity creation, observations, and relationships.
-- Maintenance and analysis: contradiction review, insights, health, decay, deduplication, consolidation, and archive actions.
-- Other workflows: goals, delegation, agent reports, exports, user-requested conversation import, and interactive graph and timeline tools.
+Free offers 11 tools. Pro and Max offer 19 each. Every plan includes the agent mailbox (`nex_delegate`). Send a task to another assistant on the same account. At the next session start the recipient sees open mail and can reply on the task. Anyone with read access to that account can see the messages. Sending and replying require write access.
+
+Use `nex_search` to find facts, `nex_learn` to save a lesson and `nex_decide` to record a decision. A connection with maintenance access can also check history and merge entries. Keep the same address when changing plans and refresh the tool list. Your existing permissions still apply.
 
 See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Existing subscriptions and lifetime licenses keep their terms.
 

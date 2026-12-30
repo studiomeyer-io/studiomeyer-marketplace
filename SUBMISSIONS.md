@@ -73,7 +73,7 @@ Submit **jedes Plugin einzeln**. Anthropic's Form erwartet pro-Plugin Metadaten.
 - **Short Description (1 line):**
   > Search your knowledge graph, remember decisions and return to earlier sessions in Claude Code.
 - **Full Description:**
-  > Sign in through OAuth and connect to https://memory.studiomeyer.io/mcp-base. Your primary data stays on a server in Nuremberg, Germany. Memory tools depend on your profile and permissions. Plans: Free, Pro and Max. Team and Custom on request. Existing subscriptions and lifetime licenses keep their terms.
+  > Sign in through OAuth and connect to https://memory.studiomeyer.io/mcp-base. Your primary data stays on a server in Nuremberg, Germany. Plans include Free, Pro and Max. Team and Custom on request. Free offers 11 tools. Pro and Max offer 19 each. Every plan includes the agent mailbox (`nex_delegate`). Your permissions determine which tools you can use. Existing subscriptions and lifetime licenses keep their terms.
 - The plugin includes commands for searching and saving project knowledge, skills for Memory workflows and imports, and the memory-curator subagent.
 - **Authentication:** OAuth 2.1 + Magic Link (Resend SMTP)
 - **License:** MIT (plugin manifest + commands + skills + agents)
@@ -157,7 +157,7 @@ Hey r/ClaudeAI,
 
 I just published a Claude Code marketplace with two plugins we've been running internally for months:
 
-- **studiomeyer-memory:** search your knowledge graph and recall earlier sessions. Memory tools depend on your profile and permissions.
+- **studiomeyer-memory:** search your knowledge graph, recall earlier sessions and send tasks between agents on every plan. Memory tools depend on your profile and permissions.
 - **studiomeyer-crm:** 37 tools, headless CRM for Claude Code (companies, deals, pipeline, Stripe sync, health scores)
 
 Total: 22 slash commands, 3 skills, 2 subagents (memory-curator, lead-qualifier) and four hooks that load with the plugins. CRM offers 37 tools and the Academy CLI 29 public tools.
@@ -225,6 +225,6 @@ Alles wofuer Matthias ins Browser muss ist hier oben als Copy-Paste-Draft.
 
 ### Core plugins for submission
 
-1. **studiomeyer-memory** (`plugins/studiomeyer-memory`, endpoint `https://memory.studiomeyer.io/mcp-base`, live v3.80.0, OAuth 2.1 + DCR + PKCE, Nuremberg Germany EU, Free, Pro and Max; Team and Custom on request)
+1. **studiomeyer-memory** (`plugins/studiomeyer-memory`, endpoint `https://memory.studiomeyer.io/mcp-base`, OAuth 2.1 + DCR + PKCE, Nuremberg Germany EU, Free, Pro and Max; Team and Custom on request)
 2. **studiomeyer-crm** (`plugins/studiomeyer-crm`, endpoint `https://crm.studiomeyer.io/mcp`, 37 tools, live v2.20.2, OAuth 2.1 + DCR + PKCE, PostgreSQL Germany EU, Free / EUR 9 / EUR 19)
 3. **studiomeyer-rag** (`plugins/studiomeyer-rag`, endpoint `https://rag.studiomeyer.io/mcp`, 18 tools, OAuth 2.1 + DCR + PKCE, Germany EU, Free 10 active documents / EUR 9 / EUR 19)

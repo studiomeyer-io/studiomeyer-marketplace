@@ -31,7 +31,7 @@ Für unterstützte Claude-Chat- und OpenAI-Plugin-Installationen gibt es das sep
 
 Wenn du die Plugins aktivierst, lädt Claude Code auch deren Hooks. Memory sucht bei jeder Eingabe nach relevantem Wissen und schließt die Sitzung am Ende. CRM sucht bei jeder Eingabe nach dem passenden Kundenkontext. Die Eingaben gehen an den jeweiligen Dienst deines Kontos. Mehr dazu in der [Hook-Dokumentation](docs/hooks.md).
 
-Die öffentliche Memory-Verbindung nutzt `/mcp-base`. Der Hauptserver und die Datenbank von Memory laufen bei Hetzner in Nürnberg, Deutschland. Modellverarbeitung und weitere Datenverarbeitung sind in der [Datenschutzerklärung](https://studiomeyer.io/de/privacy) beschrieben.
+Die Memory-Verbindung nutzt `/mcp-base`. Der gemeinsame KI-Briefkasten ist in allen Tarifen enthalten, auch in Free. Der Hauptserver und die Datenbank von Memory laufen bei Hetzner in Nürnberg, Deutschland. Modellverarbeitung und weitere Datenverarbeitung sind in der [Datenschutzerklärung](https://studiomeyer.io/de/privacy) beschrieben.
 
 ## Über das Projekt
 

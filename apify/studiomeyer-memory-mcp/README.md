@@ -6,12 +6,12 @@ Connect any MCP-compatible AI assistant (Claude, Cursor, Windsurf, or your own a
 
 ## Why use StudioMeyer Memory MCP?
 
-- **10 focused core Knowledge Graph tools**. Remember facts, connect entities, search context, and supersede outdated knowledge cleanly.
+- **Shared memory and an agent mailbox on every plan.** Remember facts, connect entities and send tasks between assistants.
 - **Works across every MCP client**. Bring your own memory to Claude, Cursor, Windsurf, or custom AI agents.
 - **EU-hosted & GDPR-ready**. Multi-tenant Postgres hosted in Nuremberg, Germany.
 - **Free tier included**. 5,000 API calls/day, no credit card required.
 
-**Included tools:** 10 core Knowledge Graph memory tools (entities, facts, relations, search, session context, and fact updates).
+Free offers 11 tools. Pro and Max offer 19 each. Every plan includes the agent mailbox (`nex_delegate`). Your API key determines which tools you can use. After a plan change, keep the same address and refresh the tool list.
 
 ## Quick Setup
 
