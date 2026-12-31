@@ -39,6 +39,10 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ### Fixed
 
+- The Academy CLI lists 25 public tools since `mcp-academy` 0.7.0, not 29. Every surface and
+  `facts.json` carry the new number, measured on 2027-01-01.
+- `/academy-start` calls `academy_start` and `academy_path`. It still named two tools that the
+  CLI no longer lists, so Claude Code could not call them.
 - Measured Academy's current npm CLI over MCP stdio on 2026-11-15: **29 public tool
   names**, including compatibility aliases. An explicitly invalid synthetic legacy API
   key returns the identical list and grants no personal access. Updated every Academy
