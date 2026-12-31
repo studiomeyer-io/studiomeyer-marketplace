@@ -76,7 +76,7 @@
         "SUBMISSIONS.md",
         "scripts/submit-chat2anyllm.sh"
       ],
-      "liveVersion": "3.90.0"
+      "liveVersion": "3.91.0"
     },
     "crm": {
       "toolCount": 37,
@@ -121,7 +121,7 @@
       "toolCount": 18,
       "toolCountFree": 17,
       "toolCountReadOnly": 10,
-      "serverVersion": "0.7.0",
+      "serverVersion": "0.8.0",
       "measuredHow": "Tools counted on 2026-12-31: tools/list without a token returns the 17 tools of the Free plan. Pro and Max add request_ocr, 18 in total (README of studiomeyer-rag, 10 of them read-only). Prices, documents and AI calls from https://rag.studiomeyer.io/docs and the pricing section of the product page.",
       "mcpUrl": "https://rag.studiomeyer.io/mcp",
       "pricingUrl": "https://studiomeyer.io/en/services/rag#pricing",
