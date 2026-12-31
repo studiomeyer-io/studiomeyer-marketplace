@@ -156,6 +156,33 @@ for (const file of ["README.md", "ECOSYSTEM.md", "docs/pricing.md", "plugins/stu
   check(text.includes(memory.pricingUrl) && text.includes(memory.mcpUrl) && keepsExistingTerms,
     file + (file === "README.md" ? " links the offer and endpoint" : " links the offer and endpoint and protects existing plans"));
 }
+// RAG changed its plans on 2026-12-30. This repository kept the old ones for a day because
+// only the tool count was checked, so its rates and limits are held against facts.json too.
+const rag = facts.products.rag;
+const ragPrice = (id) => id === "free" ? rag.pricing.currency + " 0" : annualPrice(rag.pricing, id);
+for (const file of ["docs/pricing.md", "plugins/studiomeyer-rag/README.md"]) {
+  const section = read(file).split(/^## (?:RAG: rag\.studiomeyer\.io|Pricing)$/m).at(-1).split(/^## /m)[0];
+  const rows = section.split("\n").filter(line => /^\| (Free|Pro|Max|Team|Custom) \|/.test(line));
+  check(rows.length === 3, file + " shows one row per RAG plan");
+  for (const [i, id] of ["free", "pro", "max"].entries()) {
+    const limits = rag.limits[id], label = id[0].toUpperCase() + id.slice(1);
+    const cells = rows[i]?.split("|").map(cell => cell.trim()) ?? [];
+    const expected = [label, rag.pricing.currency + " " + rag.pricing[id], ragPrice(id), number(limits.activeDocuments),
+      limits.aiCallsPerMonth ? number(limits.aiCallsPerMonth) : "None"];
+    check(expected.every((value, n) => cells[n + 1] === value) && cells[8] === String(1 + (limits.additionalMembers ?? 0)),
+      file + " matches RAG " + label + " price and limits");
+  }
+  check(section.includes("Team and Custom " + rag.pricing.custom) && section.includes("Existing subscriptions keep their terms"),
+    file + " names the RAG plans on request and protects existing ones");
+}
+check(read("ECOSYSTEM.md").split("\n").find(line => line.includes("studiomeyer-rag)"))?.split("|").at(-2).trim() ===
+  "Free " + rag.pricing.currency + " 0; " + paidPrice(rag.pricing, "pro", "Pro") + "; " + paidPrice(rag.pricing, "max", "Max") + "; Team and Custom " + rag.pricing.custom,
+  "ECOSYSTEM.md has the correct RAG rates");
+for (const file of rag.surfaces) {
+  const text = read(file);
+  const lines = file.startsWith("plugins/studiomeyer-rag/") ? text : text.split("\n").filter(line => /\bRAG\b|studiomeyer-rag/i.test(line)).join("\n");
+  check(!/\b10 active documents\b|\b(?:EUR\s*9|9\s*EUR)\b/i.test(lines), file + " has no retired RAG price or limit");
+}
 // Prices belong in pricing fields; descriptions name the plans without prices.
 const hasMoney = text => /(?:(?:€|\$|EUR|USD)\s*)\d|\d[\d.,]*\s*(?:€|EUR\b|USD\b|euros?\b|dollars\b)/i.test(text);
 for (const [name, text] of [

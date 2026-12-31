@@ -226,5 +226,5 @@ Alles wofuer Matthias ins Browser muss ist hier oben als Copy-Paste-Draft.
 ### Core plugins for submission
 
 1. **studiomeyer-memory** (`plugins/studiomeyer-memory`, endpoint `https://memory.studiomeyer.io/mcp-base`, OAuth 2.1 + DCR + PKCE, Nuremberg Germany EU, Free, Pro and Max; Team and Custom on request)
-2. **studiomeyer-crm** (`plugins/studiomeyer-crm`, endpoint `https://crm.studiomeyer.io/mcp`, 37 tools, live v2.20.2, OAuth 2.1 + DCR + PKCE, PostgreSQL Germany EU, Free / EUR 9 / EUR 19)
-3. **studiomeyer-rag** (`plugins/studiomeyer-rag`, endpoint `https://rag.studiomeyer.io/mcp`, 18 tools, OAuth 2.1 + DCR + PKCE, Germany EU, Free 10 active documents / EUR 9 / EUR 19)
+2. **studiomeyer-crm** (`plugins/studiomeyer-crm`, endpoint `https://crm.studiomeyer.io/mcp`, 37 tools, live v2.22.3, OAuth 2.1 + DCR + PKCE, PostgreSQL Germany EU, Free / EUR 9 / EUR 19)
+3. **studiomeyer-rag** (`plugins/studiomeyer-rag`, endpoint `https://rag.studiomeyer.io/mcp`, 18 tools, OAuth 2.1 + DCR + PKCE, Germany EU, Free 50 active documents / Pro EUR 19 / Max EUR 49)
