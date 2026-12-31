@@ -76,7 +76,7 @@
         "SUBMISSIONS.md",
         "scripts/submit-chat2anyllm.sh"
       ],
-      "liveVersion": "3.89.0"
+      "liveVersion": "3.90.0"
     },
     "crm": {
       "toolCount": 37,
@@ -119,24 +119,44 @@
     },
     "rag": {
       "toolCount": 18,
-      "serverVersion": "0.6.0",
-      "measuredHow": "Counted from studiomeyer-rag product-manifest.json (10 documents:read + 5 documents:write + 3 uploads:write = 18 tools) and verified against rag.studiomeyer.io OAuth scopes",
+      "toolCountFree": 17,
+      "toolCountReadOnly": 10,
+      "serverVersion": "0.7.0",
+      "measuredHow": "Tools counted on 2026-12-31: tools/list without a token returns the 17 tools of the Free plan. Pro and Max add request_ocr, 18 in total (README of studiomeyer-rag, 10 of them read-only). Prices, documents and AI calls from https://rag.studiomeyer.io/docs and the pricing section of the product page.",
       "mcpUrl": "https://rag.studiomeyer.io/mcp",
+      "pricingUrl": "https://studiomeyer.io/en/services/rag#pricing",
       "pricing": {
         "free": "0",
-        "pro": "9",
-        "team": "19",
-        "currency": "EUR"
+        "pro": "19",
+        "max": "49",
+        "team": "on request",
+        "custom": "on request",
+        "currency": "EUR",
+        "interval": "month",
+        "scope": "new subscriptions",
+        "annual": {
+          "pro": {
+            "perMonth": "14.99",
+            "perYear": "179.88"
+          },
+          "max": {
+            "perMonth": "35",
+            "perYear": "420"
+          }
+        }
       },
       "limits": {
         "free": {
-          "activeDocuments": 10
+          "activeDocuments": 50
         },
         "pro": {
-          "activeDocuments": 1500
+          "activeDocuments": 1500,
+          "aiCallsPerMonth": 2000
         },
-        "team": {
-          "activeDocuments": 1500
+        "max": {
+          "activeDocuments": 5000,
+          "aiCallsPerMonth": 6000,
+          "additionalMembers": 3
         }
       },
       "surfaces": [

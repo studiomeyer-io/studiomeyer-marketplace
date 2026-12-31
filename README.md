@@ -51,7 +51,7 @@ If it helps you, sharing, testing, and feedback help us. If it could be better, 
 |---|---|---|---|---|
 | [studiomeyer-memory](./plugins/studiomeyer-memory) | By profile and permissions | Search past decisions, save project knowledge and resume sessions | Recall on each prompt and close the session at the end | Free, Pro, Max; Team and Custom on request. [Details](https://studiomeyer.io/en/services/memory#pricing) |
 | [studiomeyer-crm](./plugins/studiomeyer-crm) | 37 | Headless CRM: contacts, companies, deals, pipeline, follow-ups, Stripe sync, health scores | 1: look up the customer behind every prompt | [Pricing](https://studiomeyer.io/en/services/crm#pricing) |
-| [studiomeyer-rag](./plugins/studiomeyer-rag) | 18 | Document archive and citation-verified RAG: search text, PDFs and images with exact version and PDF page citations | none | [Pricing](https://studiomeyer.io/en/services/rag#pricing) |
+| [studiomeyer-rag](./plugins/studiomeyer-rag) | 18 | Document archive and citation-verified RAG: search PDF, PowerPoint, Excel, images and text with the exact version and source | none | [Pricing](https://studiomeyer.io/en/services/rag#pricing) |
 | [studiomeyer-academy](./plugins/studiomeyer-academy) | 29 public | Memory-First AI Operator School: lessons, quizzes, recipes, knowledge graph, certificates, AI tutor. Open source npm: mcp-academy | 1 legacy quiz hook, inactive in the public CLI | Free |
 
 See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Each hosted plugin connects to its own service. Academy is available on npm.

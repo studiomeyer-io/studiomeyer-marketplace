@@ -8,7 +8,7 @@ The Marketplace bundles all StudioMeyer MCP products as Claude Code plugins. Fou
 |---------|-------|---------|-------|---------|
 | **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | By profile and permissions | https://memory.studiomeyer.io/mcp-base | 2 (UserPromptSubmit recall, SessionEnd close) | Free EUR 0; Pro EUR 29/month, or EUR 19/month billed annually (EUR 228/year); Max EUR 149/month, or EUR 99/month billed annually (EUR 1,188/year); Team and Custom on request |
 | **[CRM](https://github.com/studiomeyer-io/studiomeyer-crm)** | 37 | `https://crm.studiomeyer.io/mcp` | 1 (UserPromptSubmit lookup) | Free / 9 EUR / 19 EUR |
-| **[RAG](https://github.com/studiomeyer-io/studiomeyer-rag)** | 18 | `https://rag.studiomeyer.io/mcp` | none | Free / 9 EUR / 19 EUR |
+| **[RAG](https://github.com/studiomeyer-io/studiomeyer-rag)** | 18 | `https://rag.studiomeyer.io/mcp` | none | Free EUR 0; Pro EUR 19/month, or EUR 14.99/month billed annually (EUR 179.88/year); Max EUR 49/month, or EUR 35/month billed annually (EUR 420/year); Team and Custom on request |
 | **[Academy](https://github.com/studiomeyer-io/mcp-academy)** | 29 public | npm: `mcp-academy` (stdio) | 1 legacy quiz hook, inactive in the public CLI | Free |
 
 See [Memory plans](https://studiomeyer.io/en/services/memory#pricing) for new subscriptions. Existing subscriptions and lifetime licenses keep their terms.

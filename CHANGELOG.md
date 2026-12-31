@@ -13,6 +13,10 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ### Changed
 
+- RAG shows the plans that apply since 2026-12-30: Free with 50 documents, Pro for EUR 19 and
+  Max for EUR 49 per month, both also billed annually, Team and Custom on request. The pricing
+  page, the plugin README and the overview still listed the previous plans. The fact checker
+  now holds RAG prices and limits against `facts.json`, as it does for Memory.
 - The Memory chat package now carries the five skills that are part of every plan, copied from
   Memory 3.83.2. The skill for recording a project status has a new, English name:
   `memory-record-status`. The sync script stops when the server adds a skill that nobody has
