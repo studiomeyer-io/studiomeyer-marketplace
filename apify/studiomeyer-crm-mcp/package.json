@@ -1,17 +1,18 @@
 {
   "name": "studiomeyer-crm-mcp",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
   "description": "AI-native headless CRM for contacts, deals, pipeline & follow-ups. Drive your entire sales workflow in plain language from any MCP client (EU-hosted, free tier included).",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.15"
   },
   "scripts": {
     "build": "tsc",
     "start": "node dist/main.js"
   },
   "dependencies": {
-    "apify": "^3.4.2"
+    "apify": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
