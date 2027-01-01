@@ -13,6 +13,10 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ### Changed
 
+- RAG shows the plans that apply since 2026-12-30: Free with 50 documents, Pro for EUR 19 and
+  Max for EUR 49 per month, both also billed annually, Team and Custom on request. The pricing
+  page, the plugin README and the overview still listed the previous plans. The fact checker
+  now holds RAG prices and limits against `facts.json`, as it does for Memory.
 - The Memory chat package now carries the five skills that are part of every plan, copied from
   Memory 3.83.2. The skill for recording a project status has a new, English name:
   `memory-record-status`. The sync script stops when the server adds a skill that nobody has
@@ -35,6 +39,10 @@ All notable changes to the StudioMeyer Marketplace are documented here. The form
 
 ### Fixed
 
+- The Academy CLI lists 25 public tools since `mcp-academy` 0.7.0, not 29. Every surface and
+  `facts.json` carry the new number, measured on 2027-01-01.
+- `/academy-start` calls `academy_start` and `academy_path`. It still named two tools that the
+  CLI no longer lists, so Claude Code could not call them.
 - Measured Academy's current npm CLI over MCP stdio on 2026-11-15: **29 public tool
   names**, including compatibility aliases. An explicitly invalid synthetic legacy API
   key returns the identical list and grants no personal access. Updated every Academy

@@ -76,7 +76,7 @@
         "SUBMISSIONS.md",
         "scripts/submit-chat2anyllm.sh"
       ],
-      "liveVersion": "3.89.0"
+      "liveVersion": "3.91.0"
     },
     "crm": {
       "toolCount": 37,
@@ -97,8 +97,8 @@
       "liveVersion": "2.22.3"
     },
     "academy": {
-      "toolCountPublic": 29,
-      "measuredHow": "Measured 2026-11-15 with npx -y mcp-academy@latest (0.6.0), initialize and tools/list over stdio in an environment without credentials. The default CLI exposes 29 public tool names, including compatibility aliases. An explicitly invalid synthetic ACADEMY_API_KEY returns the identical public list and grants no personal access. Personal tools require hosted OAuth and depend on granted scopes; no authenticated total was measured or is claimed.",
+      "toolCountPublic": 25,
+      "measuredHow": "Measured 2027-01-01 with npx -y mcp-academy@latest (0.7.0), initialize and tools/list over stdio in an environment without credentials. The default CLI exposes 25 public tool names. The older names it no longer lists (among them academy_welcome, academy_levels, academy_lessons and academy_tutor_context) still answer, but clients only offer listed tools. An explicitly invalid synthetic ACADEMY_API_KEY returns the identical public list and grants no personal access. Personal tools require hosted OAuth and depend on granted scopes; no authenticated total was measured or is claimed.",
       "pricing": {
         "free": "0",
         "currency": "EUR"
@@ -119,24 +119,44 @@
     },
     "rag": {
       "toolCount": 18,
-      "serverVersion": "0.6.0",
-      "measuredHow": "Counted from studiomeyer-rag product-manifest.json (10 documents:read + 5 documents:write + 3 uploads:write = 18 tools) and verified against rag.studiomeyer.io OAuth scopes",
+      "toolCountFree": 17,
+      "toolCountReadOnly": 10,
+      "serverVersion": "0.8.0",
+      "measuredHow": "Tools counted on 2026-12-31: tools/list without a token returns the 17 tools of the Free plan. Pro and Max add request_ocr, 18 in total (README of studiomeyer-rag, 10 of them read-only). Prices, documents and AI calls from https://rag.studiomeyer.io/docs and the pricing section of the product page.",
       "mcpUrl": "https://rag.studiomeyer.io/mcp",
+      "pricingUrl": "https://studiomeyer.io/en/services/rag#pricing",
       "pricing": {
         "free": "0",
-        "pro": "9",
-        "team": "19",
-        "currency": "EUR"
+        "pro": "19",
+        "max": "49",
+        "team": "on request",
+        "custom": "on request",
+        "currency": "EUR",
+        "interval": "month",
+        "scope": "new subscriptions",
+        "annual": {
+          "pro": {
+            "perMonth": "14.99",
+            "perYear": "179.88"
+          },
+          "max": {
+            "perMonth": "35",
+            "perYear": "420"
+          }
+        }
       },
       "limits": {
         "free": {
-          "activeDocuments": 10
+          "activeDocuments": 50
         },
         "pro": {
-          "activeDocuments": 1500
+          "activeDocuments": 1500,
+          "aiCallsPerMonth": 2000
         },
-        "team": {
-          "activeDocuments": 1500
+        "max": {
+          "activeDocuments": 5000,
+          "aiCallsPerMonth": 6000,
+          "additionalMembers": 3
         }
       },
       "surfaces": [
@@ -157,19 +177,25 @@
       {
         "pattern": "23 tools",
         "product": "academy",
-        "why": "current Academy stdio discovery exposes 29 public tools; the old 23-tool claim is not current",
+        "why": "current Academy stdio discovery exposes 25 public tools; the old 23-tool claim is not current",
         "foundIn": "plugin.json, README.md, CHANGELOG.md"
+      },
+      {
+        "pattern": "29 public",
+        "product": "academy",
+        "why": "mcp-academy 0.7.0 no longer lists the older tool names; its stdio discovery exposes 25 public tools",
+        "foundIn": "marketplace.json, plugin.json, README.md, ECOSYSTEM.md, SUBMISSIONS.md, docs, hooks"
       },
       {
         "pattern": "12 public tools",
         "product": "academy",
-        "why": "current Academy stdio discovery exposes 29 public tools",
+        "why": "current Academy stdio discovery exposes 25 public tools",
         "foundIn": "marketplace.json, plugin.json, hooks/tools.json"
       },
       {
         "pattern": "21 with a key",
         "product": "academy",
-        "why": "the current CLI exposes 29 public tools and a legacy API key grants no personal access",
+        "why": "the current CLI exposes 25 public tools and a legacy API key grants no personal access",
         "foundIn": "README.md, ECOSYSTEM.md, SUBMISSIONS.md, scripts/submit-chat2anyllm.sh"
       },
       {
