@@ -17,18 +17,18 @@ The plugin spawns the npm package over stdio, so the first call downloads it thr
 
 ### Tools
 
-**29 public tools in the current npm CLI**, including compatibility aliases:
+**25 public tools in the current npm CLI**:
 
 | Area | Tools |
 |---|---|
-| Start, paths and modules | `academy_start`, `academy_welcome`, `academy_paths`, `academy_path`, `academy_module` |
-| Lessons and teaching | `academy_lesson`, `academy_teach`, `academy_tutor_context` |
+| Start, paths and modules | `academy_start`, `academy_paths`, `academy_path`, `academy_module` |
+| Lessons and teaching | `academy_lesson`, `academy_teach` |
 | Library and prompts | `academy_library`, `academy_prompts`, `academy_prompt` |
 | Playbooks, recipes and concepts | `academy_playbooks`, `academy_playbook`, `academy_recipes`, `academy_recipe`, `academy_concepts` |
 | Glossary and coaching | `academy_glossary`, `academy_glossary_term`, `academy_coaching` |
 | Search and suggestions | `academy_search`, `search`, `fetch`, `academy_suggest` |
 | Catalog and previews | `academy_premium_catalog`, `academy_premium_preview` |
-| Legacy curriculum and aliases | `academy_legacy_levels`, `academy_levels`, `academy_legacy_lessons`, `academy_lessons` |
+| Legacy curriculum | `academy_legacy_levels`, `academy_legacy_lessons` |
 
 The legacy API-key setting returns the same public tool list. It does not add personal tools. Personal access uses hosted OAuth, so no fixed account-tool total is claimed here.
 
@@ -36,7 +36,7 @@ The legacy API-key setting returns the same public tool list. It does not add pe
 
 | Command | What it does |
 |---|---|
-| `/academy-start` | What the Academy is, the six levels, where to begin |
+| `/academy-start` | What the Academy is, the four learning paths, where to begin |
 | `/academy-search <topic>` | Find lessons, recipes and playbooks on a subject |
 | `/academy-lesson <slug or topic>` | Open one lesson and get taught it, not shown it |
 | `/academy-recipes [topic]` | List the hands-on guides, or walk through one |

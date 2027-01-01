@@ -3,7 +3,7 @@
   "name": "studiomeyer-academy",
   "displayName": "StudioMeyer Academy",
   "version": "1.2.0",
-  "description": "Memory-First AI Operator School. 29 public tools in the npm CLI. Personal access requires hosted OAuth; the legacy API-key setting does not grant it. Lessons, quizzes, recipes, knowledge graph, certificates, AI tutor. Open source MCP server (npm mcp-academy, MIT). Free.",
+  "description": "Memory-First AI Operator School. 25 public tools in the npm CLI. Personal access requires hosted OAuth; the legacy API-key setting does not grant it. Lessons, quizzes, recipes, knowledge graph, certificates, AI tutor. Open source MCP server (npm mcp-academy, MIT). Free.",
   "author": {
     "name": "StudioMeyer",
     "email": "hello@studiomeyer.io",
@@ -26,7 +26,7 @@
     "ACADEMY_API_KEY": {
       "type": "string",
       "title": "Academy API key",
-      "description": "Legacy optional setting. The current npm CLI exposes 29 public tools; this key does not grant personal access. For personal learning use the hosted OAuth connection documented at https://github.com/studiomeyer-io/mcp-academy",
+      "description": "Legacy optional setting. The current npm CLI exposes 25 public tools; this key does not grant personal access. For personal learning use the hosted OAuth connection documented at https://github.com/studiomeyer-io/mcp-academy",
       "sensitive": true,
       "required": false
     }

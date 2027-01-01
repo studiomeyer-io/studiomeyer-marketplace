@@ -44,7 +44,7 @@ if "studiomeyer-marketplace" in data:
     raise SystemExit(0)
 data["studiomeyer-marketplace"] = {
     "name": "studiomeyer-marketplace",
-    "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools) and the Academy (29 public tools). Memory tools depend on your profile and permissions. The Memory server and database run in Nuremberg, Germany.",
+    "description": "StudioMeyer plugins for Claude Code include Memory, CRM (37 tools) and the Academy (25 public tools). Memory tools depend on your profile and permissions. The Memory server and database run in Nuremberg, Germany.",
     "enabled": True,
     "type": "marketplace",
     "repoOwner": "studiomeyer-io",
@@ -69,7 +69,7 @@ Adds the StudioMeyer marketplace to `plugin_repos.json`.
 **Contents:**
 - `studiomeyer-memory`: search your knowledge graph, recall earlier sessions and send tasks between agents on every plan. Memory tools depend on your profile and permissions.
 - `studiomeyer-crm`: 37 tools, MCP-native CRM with companies, deals, pipeline, Stripe sync
-- `studiomeyer-academy`: 29 public tools in the npm CLI; personal access requires hosted OAuth. Open source, npm `mcp-academy`
+- `studiomeyer-academy`: 25 public tools in the npm CLI; personal access requires hosted OAuth. Open source, npm `mcp-academy`
 
 **Total:** 22 slash commands, 3 skills, 2 subagents and 4 hooks across 3 plugins. Hooks ship inside the plugins and load when one is enabled, so there is nothing to paste into settings.
 
