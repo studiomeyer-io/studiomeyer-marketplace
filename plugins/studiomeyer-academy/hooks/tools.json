@@ -1,5 +1,5 @@
 {
-  "_comment": "Legacy input schemas retained for the Academy hook. The current npm CLI exposes 29 public tools and none of these personal tools. ACADEMY_API_KEY no longer grants personal access; the hosted OAuth connection is required.",
+  "_comment": "Legacy input schemas retained for the Academy hook. The current npm CLI exposes 25 public tools and none of these personal tools. ACADEMY_API_KEY no longer grants personal access; the hosted OAuth connection is required.",
   "academy_quiz": {
     "properties": {
       "slug": { "type": "string" },

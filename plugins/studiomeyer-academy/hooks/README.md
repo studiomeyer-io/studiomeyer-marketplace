@@ -10,7 +10,7 @@ One legacy hook ships with this plugin. It is loaded while the plugin is enabled
 
 Finish a lesson, get its quiz, without asking for it. That is the whole hook.
 
-The current npm CLI exposes 29 public tools. The legacy `ACADEMY_API_KEY` setting does
+The current npm CLI exposes 25 public tools. The legacy `ACADEMY_API_KEY` setting does
 not add personal tools, and `academy_progress_complete` is absent from this list. The
 matcher therefore does not fire in this CLI configuration. Personal tools require the
 hosted OAuth connection and depend on granted scopes.
